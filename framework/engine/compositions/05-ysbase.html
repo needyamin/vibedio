@@ -1,0 +1,275 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      color: #f5f5f7;
+    }
+    .rv-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 46% 42% at 24% 22%, rgba(45, 212, 191, 0.20) 0%, rgba(45, 212, 191, 0.05) 38%, rgba(0, 0, 0, 0) 68%),
+        radial-gradient(ellipse 28% 34% at 86% 18%, rgba(45, 212, 191, 0.20) 0%, rgba(0, 0, 0, 0) 65%);
+      pointer-events: none;
+    }
+    .rv-glow-r { display: none; }
+    .rv-head { position: absolute; left: 140px; top: 88px; width: 1280px; }
+    .rv-role {
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: #2dd4bf;
+      margin-bottom: 14px;
+    }
+    .rv-title { font-size: 118px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.02; color: #f5f5f7; }
+    .rv-tagline { margin-top: 16px; font-size: 38px; font-weight: 300; color: #c4c4d0; }
+    .rv-badge-col { position: absolute; right: 140px; top: 96px; width: 210px; display: flex; flex-direction: column; align-items: center; }
+    .rv-badge {
+      width: 164px;
+      height: 164px;
+      border-radius: 34px;
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: 2px solid rgba(45, 212, 191, 0.9);
+      outline-offset: 8px;
+      box-shadow: 0 0 54px rgba(45, 212, 191, 0.30);
+    }
+    .rv-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .rv-badge-label {
+      margin-top: 26px;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      color: #2dd4bf;
+      text-align: center;
+    }
+    .rv-stage {
+      position: absolute;
+      left: 140px;
+      top: 392px;
+      width: 1640px;
+      height: 380px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.034) 0%, rgba(255, 255, 255, 0.012) 100%);
+      overflow: hidden;
+    }
+    .yb-col-title {
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: #2dd4bf;
+    }
+    .yb-left { position: absolute; left: 72px; top: 44px; width: 350px; }
+    .yb-bars {
+      margin-top: 22px;
+      height: 215px;
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .yb-bar {
+      flex: 1;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.72) 0%, rgba(45, 212, 191, 0.18) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      transform-origin: bottom center;
+    }
+    .yb-sub {
+      margin-top: 16px;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: #a8a8b6;
+    }
+    .yb-stream { position: absolute; left: 430px; top: 160px; width: 210px; height: 60px; pointer-events: none; }
+    .yb-mid { position: absolute; left: 656px; top: 44px; width: 470px; }
+    .yb-records { margin-top: 28px; display: flex; flex-direction: column; gap: 20px; }
+    .yb-rec {
+      position: relative;
+      height: 58px;
+      border-radius: 10px;
+      border: 1px solid rgba(45, 212, 191, 0.36);
+      background: rgba(45, 212, 191, 0.045);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding-left: 22px;
+    }
+    .yb-rec-fill {
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      bottom: 5px;
+      width: 458px;
+      border-radius: 6px;
+      background: rgba(45, 212, 191, 0.22);
+      transform-origin: left center;
+    }
+    .yb-rec-txt {
+      position: relative;
+      z-index: 2;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      color: #e4e4ee;
+    }
+    .yb-right { position: absolute; left: 1188px; top: 52px; width: 386px; }
+    .yb-pills { display: flex; gap: 14px; }
+    .yb-pill {
+      flex: 1;
+      height: 48px;
+      border-radius: 24px;
+      border: 1.4px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      color: #9e9eaa;
+    }
+    .yb-claim-1 { margin-top: 76px; font-size: 24px; font-weight: 500; color: #f5f5f7; line-height: 1.3; }
+    .yb-claim-2 { margin-top: 14px; font-size: 20px; font-weight: 300; color: #b8b8c8; }
+
+    .rv-ideas { position: absolute; left: 140px; top: 816px; width: 1640px; display: flex; gap: 36px; }
+    .rv-idea {
+      flex: 1;
+      border-left: 3px solid #2dd4bf;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .rv-idea-t { font-size: 28px; font-weight: 500; color: #f5f5f7; }
+    .rv-idea-s { font-size: 18px; color: #a8a8b6; }
+  </style>
+  <div id="root" data-composition-id="ysbase" data-width="1920" data-height="1080">
+    <div id="yb-wrap" style="position:absolute;inset:0;">
+      <div class="rv-glow" data-layout-ignore></div>
+      <div class="rv-glow-r" data-layout-ignore></div>
+
+      <div id="yb-head" class="rv-head">
+        <div class="rv-role">THE MEMORY</div>
+        <div class="rv-title">YSBASE</div>
+        <div class="rv-tagline" data-var-text="tagline_ysbase">Your information. Fast, and safe.</div>
+      </div>
+
+      <div id="yb-badge" class="rv-badge-col">
+        <div class="rv-badge"><img src="assets/logos/ysbase.png" alt="YSBASE" /></div>
+        <div class="rv-badge-label">THE MEMORY</div>
+      </div>
+
+      <div id="yb-stage" class="rv-stage">
+        <div id="yb-left" class="yb-left">
+          <div class="yb-col-title">QUICK ANSWERS</div>
+          <div class="yb-bars">
+            <div class="yb-bar" id="yb-b0" style="height:105px;"></div>
+            <div class="yb-bar" id="yb-b1" style="height:152px;"></div>
+            <div class="yb-bar" id="yb-b2" style="height:126px;"></div>
+            <div class="yb-bar" id="yb-b3" style="height:188px;"></div>
+            <div class="yb-bar" id="yb-b4" style="height:140px;"></div>
+            <div class="yb-bar" id="yb-b5" style="height:172px;"></div>
+            <div class="yb-bar" id="yb-b6" style="height:118px;"></div>
+            <div class="yb-bar" id="yb-b7" style="height:198px;"></div>
+          </div>
+          <div class="yb-sub">INFORMATION CLOSE AT HAND</div>
+        </div>
+
+        <svg class="yb-stream" viewBox="0 0 210 60" data-layout-ignore>
+          <line id="yb-line" x1="8" y1="30" x2="202" y2="30" stroke="rgba(45,212,191,0.55)" stroke-width="2" stroke-dasharray="8 8" />
+          <circle id="yb-d0" cx="12" cy="30" r="5" fill="#2DD4BF" />
+          <circle id="yb-d1" cx="76" cy="30" r="5" fill="#99F6E4" />
+          <circle id="yb-d2" cx="140" cy="30" r="5" fill="#2DD4BF" />
+        </svg>
+
+        <div id="yb-mid" class="yb-mid">
+          <div class="yb-col-title">SAFE FOR THE LONG TERM</div>
+          <div class="yb-records">
+            <div class="yb-rec"><div class="yb-rec-fill" id="yb-rf0"></div><span class="yb-rec-txt">RECORDS KEPT SAFE</span></div>
+            <div class="yb-rec"><div class="yb-rec-fill" id="yb-rf1"></div><span class="yb-rec-txt">RECORDS KEPT SAFE</span></div>
+            <div class="yb-rec"><div class="yb-rec-fill" id="yb-rf2"></div><span class="yb-rec-txt">RECORDS KEPT SAFE</span></div>
+          </div>
+        </div>
+
+        <div id="yb-right" class="yb-right">
+          <div class="yb-pills">
+            <div class="yb-pill" id="yb-pl0">FAST</div>
+            <div class="yb-pill" id="yb-pl1">SAFE</div>
+            <div class="yb-pill" id="yb-pl2">BOTH</div>
+          </div>
+          <div id="yb-claim" class="yb-claim-1">SAFE EVEN IF THE<br/>POWER FAILS</div>
+          <div id="yb-claim2" class="yb-claim-2">One place for everything</div>
+        </div>
+      </div>
+
+      <div class="rv-ideas">
+        <div id="yb-i0" class="rv-idea"><div class="rv-idea-t">One home for your records</div><div class="rv-idea-s">And everyday activity</div></div>
+        <div id="yb-i1" class="rv-idea"><div class="rv-idea-t">Quick answers</div><div class="rv-idea-s">When speed matters</div></div>
+        <div id="yb-i2" class="rv-idea"><div class="rv-idea-t">Safe even when</div><div class="rv-idea-s">The power fails</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const driver = { p: 0 };
+    const bars = Array.from({ length: 8 }, (_, i) => document.getElementById("yb-b" + i));
+    const ds = [0, 1, 2].map(i => document.getElementById("yb-d" + i));
+    const ln = document.getElementById("yb-line");
+    const pills = [0, 1, 2].map(i => document.getElementById("yb-pl" + i));
+    const sync = () => {
+      const t = driver.p * 26.0;
+      for (let i = 0; i < 8; i++) {
+        const s = 0.86 + 0.14 * Math.sin(t * 2.1 + i * 0.85);
+        bars[i].style.transform = `scaleY(${s.toFixed(3)})`;
+      }
+      for (let k = 0; k < 3; k++) {
+        const q = (t * 0.55 + k * 0.33) % 1;
+        ds[k].setAttribute("cx", (10 + 190 * q).toFixed(1));
+      }
+      ln.setAttribute("stroke-dashoffset", (-t * 42).toFixed(1));
+      const active = Math.floor(t / 1.4) % 3;
+      for (let i = 0; i < 3; i++) {
+        const on = i === active;
+        pills[i].style.borderColor = on ? "#2DD4BF" : "rgba(255,255,255,0.20)";
+        pills[i].style.background = on ? "rgba(45,212,191,0.22)" : "rgba(255,255,255,0.03)";
+        pills[i].style.color = on ? "#F5F5F7" : "#9E9EAA";
+      }
+    };
+    sync();
+
+    tl.fromTo("#yb-wrap", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#yb-head", { opacity: 0, filter: "blur(8px)", x: -24 }, { opacity: 1, filter: "blur(0px)", x: 0, duration: 0.85, ease: "expo.out" }, 0.1);
+    tl.fromTo("#yb-badge", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "back.out(1.2)" }, 0.25);
+    tl.fromTo("#yb-stage", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.75);
+    tl.fromTo("#yb-left", { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.75, ease: "expo.out" }, 1.0);
+    tl.fromTo("#yb-mid", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.75, ease: "expo.out" }, 1.7);
+    tl.fromTo("#yb-rf0", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "power2.out" }, 2.2);
+    tl.fromTo("#yb-rf1", { scaleX: 0 }, { scaleX: 0.92, duration: 2.4, ease: "power2.out" }, 2.65);
+    tl.fromTo("#yb-rf2", { scaleX: 0 }, { scaleX: 0.78, duration: 2.6, ease: "power2.out" }, 3.1);
+    tl.fromTo("#yb-right", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 2.7);
+    tl.fromTo("#yb-claim", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.8 }, 4.6);
+    tl.fromTo("#yb-claim2", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 5.1);
+
+    tl.fromTo("#yb-i0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 2.9);
+    tl.fromTo("#yb-i1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 3.6);
+    tl.fromTo("#yb-i2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 4.3);
+
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 26.0, ease: "none", onUpdate: sync }, 1.2);
+    tl.to("#yb-wrap", { opacity: 0, filter: "blur(6px)", duration: 0.45, ease: "power2.in" }, 27.5);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["ysbase"] = tl;
+    tl.seek(0);
+  </script>
+</template>

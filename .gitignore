@@ -1,0 +1,35 @@
+# Rendered releases & generated media outputs
+videos/
+archive/
+renders/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+
+# HyperFrames, Chromium & build caches
+.hyperframes/
+.chrome-profile-*/
+chunks/
+**/audio/
+**/assets/audio/
+**/timings.js
+**/env.js
+**/transcript.txt
+node_modules/
+
+# Local agent memory, backups, trash & scratch files
+.workbuddy-ai/
+*.miora
+
+# Python, test reports, OS clutter & logs
+__pycache__/
+*.py[cod]
+framework/tests/reports/
+.DS_Store
+Thumbs.db
+*.log

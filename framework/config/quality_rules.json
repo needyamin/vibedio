@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "description": "Quality gates enforced by framework/tests/run_tests.py. Rule 1 (no footer) is permanent and non-negotiable.",
+  "no_footer": {
+    "enabled": true,
+    "visual_source": "index.html",
+    "compositions_glob": "compositions/*.html",
+    "source_patterns": [
+      "\\bfooter\\s*\\(",
+      "padStart\\(2",
+      "\\b1077\\b",
+      "\\b1006\\b",
+      "slideCounter",
+      "progressBar",
+      "progress_bar"
+    ],
+    "bottom_band_px": 80,
+    "bright_pixel_threshold": 110,
+    "max_bright_pixels": 100,
+    "preview_glob": "preview/scene_*.png",
+    "mp4_sample_times_seconds": [5, 20, 45, 70, 100, 130, 167, 190, 220, 240, 249]
+  },
+  "banned_copy": {
+    "enabled": true,
+    "scan_files": ["build/index.html", "build/timings.js", "build/transcript.txt", "build/audio.py"],
+    "scan_globs": ["build/compositions/*.html"],
+    "case_insensitive_patterns": [
+      "\\b(PostgreSQL|Redis|Docker|VS Code|Kubernetes|LLVM|WASM|YamGraph|Qwen|GGUF|Robin|Monaco|Ed25519|CRC32|OpenAPI|Core Ultra)\\b",
+      "\\b(syscall|tok/s|ops/s|p50)\\b"
+    ],
+    "case_sensitive_patterns": [
+      "\\b(TPM|VM|WAL|STRICT|TURBO|CACHE|PWA|MSIX|Store|MEASURED|C11|ORM|MIT|GPL|GB RAM)\\b",
+      "\\b(547,511|47.8|250,000|41,600|47800|47801|47810|47880)\\b",
+      "\\bv[0-9]+\\.[0-9]\\b"
+    ],
+    "named_comparison_patterns": [
+      "\\b(Redis|PostgreSQL|Docker|VS Code|Kubernetes|Microsoft Store|LLVM|Windows|MacOS|Linux)\\b"
+    ]
+  },
+  "timing": {
+    "expected_scene_count": 11,
+    "expected_scene_ids": ["cold", "thesis", "six", "spid3r", "yamos", "ysbase", "ide", "yconnect", "web", "one", "closing"],
+    "duration_tolerance_seconds": 0.08
+  },
+  "media_spec": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_seconds": 250.0,
+    "total_frames": 7500,
+    "duration_tolerance_seconds": 0.08,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "allowed_pix_fmts": ["yuv420p", "yuvj420p"]
+  },
+  "required_engine_files": ["index.html", "audio.py", "render.mjs", "assets.js", "build.sh", "hyperframes.json"],
+  "required_compositions": [
+    "00-cold.html",
+    "01-thesis.html",
+    "02-six.html",
+    "03-spid3r.html",
+    "04-yamos.html",
+    "05-ysbase.html",
+    "06-ide.html",
+    "07-yconnect.html",
+    "08-web.html",
+    "09-one.html",
+    "10-closing.html"
+  ],
+  "required_release_files": ["manifest.json"]
+}

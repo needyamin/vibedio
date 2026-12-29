@@ -1,0 +1,241 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      color: #f5f5f7;
+    }
+    .rv-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 46% 42% at 24% 22%, rgba(192, 132, 252, 0.20) 0%, rgba(192, 132, 252, 0.05) 38%, rgba(0, 0, 0, 0) 68%),
+        radial-gradient(ellipse 28% 34% at 86% 18%, rgba(192, 132, 252, 0.20) 0%, rgba(0, 0, 0, 0) 65%);
+      pointer-events: none;
+    }
+    .rv-glow-r { display: none; }
+    .rv-head { position: absolute; left: 140px; top: 88px; width: 1280px; }
+    .rv-role {
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: #c084fc;
+      margin-bottom: 14px;
+    }
+    .rv-title { font-size: 118px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.02; color: #f5f5f7; }
+    .rv-tagline { margin-top: 16px; font-size: 38px; font-weight: 300; color: #c4c4d0; }
+    .rv-badge-col { position: absolute; right: 140px; top: 96px; width: 210px; display: flex; flex-direction: column; align-items: center; }
+    .rv-badge {
+      width: 164px;
+      height: 164px;
+      border-radius: 34px;
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: 2px solid rgba(192, 132, 252, 0.9);
+      outline-offset: 8px;
+      box-shadow: 0 0 54px rgba(192, 132, 252, 0.30);
+    }
+    .rv-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .rv-badge-label {
+      margin-top: 26px;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      color: #c084fc;
+      text-align: center;
+    }
+    .rv-stage {
+      position: absolute;
+      left: 140px;
+      top: 392px;
+      width: 1640px;
+      height: 380px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.034) 0%, rgba(255, 255, 255, 0.012) 100%);
+      overflow: hidden;
+    }
+    .wb-nest {
+      position: absolute;
+      border-radius: 14px;
+      border: 1.2px solid rgba(192, 132, 252, 0.45);
+      background: rgba(192, 132, 252, 0.025);
+      padding: 10px 20px;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: #c4c4d2;
+    }
+    .wb-n0 { left: 66px; top: 30px; width: 1060px; height: 320px; }
+    .wb-n1 { left: 104px; top: 64px; width: 984px; height: 264px; border-color: rgba(192, 132, 252, 0.52); background: rgba(192, 132, 252, 0.035); }
+    .wb-n2 { left: 142px; top: 98px; width: 908px; height: 208px; border-color: rgba(192, 132, 252, 0.62); background: rgba(192, 132, 252, 0.045); }
+    .wb-n3 { left: 180px; top: 132px; width: 832px; height: 152px; border-color: rgba(192, 132, 252, 0.72); background: rgba(192, 132, 252, 0.055); }
+    .wb-n4 {
+      left: 218px;
+      top: 166px;
+      width: 756px;
+      height: 98px;
+      border-color: rgba(192, 132, 252, 0.92);
+      background: rgba(192, 132, 252, 0.09);
+      color: #f5f5f7;
+    }
+    .wb-split-svg { position: absolute; left: 240px; top: 190px; width: 700px; height: 120px; pointer-events: none; }
+    .wb-mono-box {
+      position: absolute;
+      left: 252px;
+      top: 204px;
+      width: 190px;
+      height: 46px;
+      border-radius: 9px;
+      border: 1.2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: #f5f5f7;
+    }
+    .wb-parts {
+      position: absolute;
+      left: 612px;
+      top: 208px;
+      display: flex;
+      gap: 14px;
+    }
+    .wb-part {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1.2px solid #c084fc;
+      background: rgba(192, 132, 252, 0.16);
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+    }
+    .wb-plain {
+      position: absolute;
+      left: 1188px;
+      top: 98px;
+      width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .wb-p-item {
+      border-left: 2.5px solid #c084fc;
+      padding-left: 20px;
+      font-size: 28px;
+      font-weight: 300;
+      color: #d8d8e4;
+    }
+    .wb-p-item.wb-first { color: #ffffff; font-weight: 500; }
+
+    .rv-ideas { position: absolute; left: 140px; top: 816px; width: 1640px; display: flex; gap: 36px; }
+    .rv-idea {
+      flex: 1;
+      border-left: 3px solid #c084fc;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .rv-idea-t { font-size: 28px; font-weight: 500; color: #f5f5f7; }
+    .rv-idea-s { font-size: 18px; color: #a8a8b6; }
+  </style>
+  <div id="root" data-composition-id="web" data-width="1920" data-height="1080">
+    <div id="wb-wrap" style="position:absolute;inset:0;">
+      <div class="rv-glow" data-layout-ignore></div>
+      <div class="rv-glow-r" data-layout-ignore></div>
+
+      <div id="wb-head" class="rv-head">
+        <div class="rv-role">THE WEB</div>
+        <div class="rv-title">Spid3rWeb</div>
+        <div class="rv-tagline" data-var-text="tagline_web">From your idea to the world.</div>
+      </div>
+
+      <div id="wb-badge" class="rv-badge-col">
+        <div class="rv-badge"><img src="assets/logos/web.svg" alt="Spid3rWeb" /></div>
+        <div class="rv-badge-label">THE WEB</div>
+      </div>
+
+      <div id="wb-stage" class="rv-stage">
+        <div id="wb-n0" class="wb-nest wb-n0">START SMALL</div>
+        <div id="wb-n1" class="wb-nest wb-n1">ADD A WEBSITE</div>
+        <div id="wb-n2" class="wb-nest wb-n2">ADD ACCOUNTS &amp; DATA</div>
+        <div id="wb-n3" class="wb-nest wb-n3">GROW TO MANY USERS</div>
+        <div id="wb-n4" class="wb-nest wb-n4">SHARE WITH THE WORLD</div>
+
+        <svg class="wb-split-svg" viewBox="0 0 700 120" data-layout-ignore>
+          <path id="wb-sp" d="M 202 37 C 280 37, 300 37, 372 37" fill="none" stroke="rgba(192,132,252,0.65)" stroke-width="1.6" stroke-dasharray="6 6" />
+          <circle id="wb-pd" cx="204" cy="37" r="4.5" fill="#C084FC" />
+        </svg>
+
+        <div id="wb-mb" class="wb-mono-box">ONE SIMPLE SITE</div>
+        <div class="wb-parts">
+          <div class="wb-part" id="wb-pt0">PART 1</div>
+          <div class="wb-part" id="wb-pt1">PART 2</div>
+          <div class="wb-part" id="wb-pt2">PART 3</div>
+        </div>
+
+        <div class="wb-plain">
+          <div class="wb-p-item wb-first" id="wb-pl0">Start small</div>
+          <div class="wb-p-item" id="wb-pl1">Grow without starting over</div>
+          <div class="wb-p-item" id="wb-pl2">Pay only for what you use</div>
+        </div>
+      </div>
+
+      <div class="rv-ideas">
+        <div id="wb-i0" class="rv-idea"><div class="rv-idea-t">From your idea</div><div class="rv-idea-s">To a website or online service</div></div>
+        <div id="wb-i1" class="rv-idea"><div class="rv-idea-t">Start small</div><div class="rv-idea-s">Add only what you need</div></div>
+        <div id="wb-i2" class="rv-idea"><div class="rv-idea-t">Grow without</div><div class="rv-idea-s">Starting over</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const driver = { p: 0 };
+    const sp = document.getElementById("wb-sp");
+    const pd = document.getElementById("wb-pd");
+    const sync = () => {
+      const t = driver.p * 18.0;
+      const q = (t * 0.65) % 1;
+      const x = 202 + (372 - 202) * q;
+      const y = 37;
+      pd.setAttribute("cx", x.toFixed(1));
+      pd.setAttribute("cy", y.toFixed(1));
+      sp.setAttribute("stroke-dashoffset", (-t * 28).toFixed(1));
+    };
+    sync();
+
+    tl.fromTo("#wb-wrap", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#wb-head", { opacity: 0, filter: "blur(8px)", x: -24 }, { opacity: 1, filter: "blur(0px)", x: 0, duration: 0.85, ease: "expo.out" }, 0.1);
+    tl.fromTo("#wb-badge", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "back.out(1.2)" }, 0.25);
+    tl.fromTo("#wb-stage", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.75);
+    for (let i = 0; i < 5; i++) {
+      tl.fromTo("#wb-n" + i, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.65, ease: "expo.out" }, 1.0 + i * 0.24);
+    }
+    tl.fromTo("#wb-mb", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 2.7);
+    for (let i = 0; i < 3; i++) {
+      tl.fromTo("#wb-pt" + i, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, 3.4 + i * 0.22);
+      tl.fromTo("#wb-pl" + i, { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 3.8 + i * 0.28);
+    }
+    tl.fromTo("#wb-i0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 2.9);
+    tl.fromTo("#wb-i1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 3.6);
+    tl.fromTo("#wb-i2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 4.3);
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 18.0, ease: "none", onUpdate: sync }, 2.8);
+    tl.to("#wb-wrap", { opacity: 0, filter: "blur(6px)", duration: 0.45, ease: "power2.in" }, 21.5);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["web"] = tl;
+    tl.seek(0);
+  </script>
+</template>

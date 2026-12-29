@@ -1,0 +1,212 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      color: #f5f5f7;
+    }
+    .th-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 56% 58% at 72% 62%, rgba(56, 189, 248, 0.16) 0%, rgba(167, 139, 250, 0.055) 40%, rgba(0, 0, 0, 0) 70%);
+      pointer-events: none;
+    }
+    .th-lines {
+      position: absolute;
+      left: 140px;
+      top: 120px;
+      width: 1640px;
+    }
+    .th-line {
+      font-weight: 300;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+    .th-l1 { font-size: 62px; color: #f5f5f7; }
+    .th-l2 { font-size: 58px; color: #b6b6c4; }
+    .th-l3 { font-size: 68px; color: #f5f5f7; margin-top: 8px; }
+    .th-l3 span { color: #38bdf8; }
+
+    .th-cards {
+      position: absolute;
+      left: 140px;
+      top: 472px;
+      width: 1640px;
+      height: 410px;
+      display: flex;
+      gap: 48px;
+    }
+    .th-card {
+      position: relative;
+      flex: 1;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      padding: 44px 52px;
+      overflow: hidden;
+    }
+    .th-card-owned {
+      border-color: rgba(56, 189, 248, 0.42);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+    }
+    .th-kicker {
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: #8e8e9c;
+    }
+    .th-card-owned .th-kicker {
+      color: #f5f5f7;
+    }
+    .th-lock-wrap {
+      margin-top: 46px;
+      display: flex;
+      align-items: center;
+      gap: 42px;
+    }
+    .th-rent-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .th-rent-title {
+      font-size: 32px;
+      font-weight: 400;
+      color: #d0d0dc;
+    }
+    .th-rent-sub {
+      font-size: 20px;
+      color: #8e8e9c;
+      line-height: 1.45;
+    }
+    /* 3D Isometric 6-layer glass stack inside Owned panel */
+    .th-stack-scene {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 90px;
+      height: 290px;
+      perspective: 1100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .th-stack-group {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      transform-style: preserve-3d;
+    }
+    .th-plate {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      width: 200px;
+      height: 200px;
+      border-radius: 20px;
+      border: 2px solid #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .th-p0 { border-color: #a78bfa; background: rgba(167, 139, 250, 0.14); box-shadow: 0 0 28px rgba(167, 139, 250, 0.30); }
+    .th-p1 { border-color: #ff5a4e; background: rgba(255, 90, 78, 0.14); box-shadow: 0 0 28px rgba(255, 90, 78, 0.28); }
+    .th-p2 { border-color: #2dd4bf; background: rgba(45, 212, 191, 0.14); box-shadow: 0 0 28px rgba(45, 212, 191, 0.28); }
+    .th-p3 { border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); box-shadow: 0 0 28px rgba(56, 189, 248, 0.28); }
+    .th-p4 { border-color: #ff8a75; background: rgba(255, 138, 117, 0.14); box-shadow: 0 0 28px rgba(255, 138, 117, 0.28); }
+    .th-p5 { border-color: #c084fc; background: rgba(192, 132, 252, 0.16); box-shadow: 0 0 28px rgba(192, 132, 252, 0.32); }
+
+    .th-sweep {
+      position: absolute;
+      left: 0;
+      top: 100px;
+      width: 240px;
+      height: 800px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="thesis" data-width="1920" data-height="1080">
+    <div id="th-wrap" style="position:absolute;inset:0;">
+      <div id="th-glow" class="th-glow" data-layout-ignore></div>
+
+      <div class="th-lines">
+        <div id="th-l1" class="th-line th-l1">Most software is built on borrowed ground.</div>
+        <div id="th-l2" class="th-line th-l2">Rules change. Prices change.</div>
+        <div id="th-l3" class="th-line th-l3">What if it were <span>yours?</span></div>
+      </div>
+
+      <div class="th-cards">
+        <div id="th-rent" class="th-card">
+          <div class="th-kicker">RENTED GROUND</div>
+          <div class="th-lock-wrap">
+            <svg width="160" height="170" viewBox="0 0 160 170" fill="none" aria-hidden="true">
+              <rect x="20" y="66" width="120" height="90" rx="14" stroke="rgba(255,255,255,0.38)" stroke-width="3" fill="rgba(255,255,255,0.03)" />
+              <path d="M50 66V46C50 28 63 16 80 16C97 16 110 28 110 46V66" stroke="rgba(255,255,255,0.42)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="80" cy="106" r="10" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" />
+              <line x1="80" y1="116" x2="80" y2="132" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <div class="th-rent-copy">
+              <div class="th-rent-title">Belongs to someone else</div>
+              <div class="th-rent-sub">Closed systems. Changing rules.<br/>Hard to understand or move.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="th-owned" class="th-card th-card-owned">
+          <div class="th-kicker">A FOUNDATION YOU OWN</div>
+          <div class="th-stack-scene" data-layout-ignore>
+            <div id="th-stack" class="th-stack-group">
+              <div class="th-plate th-p0"></div>
+              <div class="th-plate th-p1"></div>
+              <div class="th-plate th-p2"></div>
+              <div class="th-plate th-p3"></div>
+              <div class="th-plate th-p4"></div>
+              <div class="th-plate th-p5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="th-sweep" class="th-sweep" data-layout-ignore></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Position the 3D isometric stack cleanly inside GSAP (never CSS transform)
+    gsap.set("#th-stack", { rotateX: 60, rotateZ: -44, y: 12, scale: 0.94 });
+    const zs = [-75, -45, -15, 15, 45, 75];
+    for (let i = 0; i < 6; i++) {
+      gsap.set("#th-stack .th-p" + i, { z: zs[i], opacity: 0.12 });
+    }
+
+    tl.fromTo("#th-wrap", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
+    tl.fromTo("#th-l1", { opacity: 0, filter: "blur(8px)", y: 18 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.9, ease: "expo.out" }, 0.35);
+    tl.fromTo("#th-l2", { opacity: 0, filter: "blur(8px)", y: 18 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.85, ease: "expo.out" }, 3.8);
+    tl.fromTo("#th-l3", { opacity: 0, filter: "blur(10px)", y: 20 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.95, ease: "expo.out" }, 7.1);
+
+    tl.fromTo("#th-rent", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 2.0);
+    tl.fromTo("#th-owned", { opacity: 0, y: 26 }, { opacity: 0.42, y: 0, duration: 0.85, ease: "power3.out" }, 2.3);
+
+    // Light up the 6 owned plates one by one as the question hits
+    for (let i = 0; i < 6; i++) {
+      tl.to("#th-stack .th-p" + i, { opacity: 1, z: zs[i] + 10, duration: 0.65, ease: "power3.out" }, 8.2 + i * 0.38);
+    }
+
+    // Light sweep across the stage shifting focus from Rented -> Owned
+    tl.fromTo("#th-sweep", { x: -260, opacity: 0 }, { x: 2020, opacity: 1, duration: 2.6, ease: "power2.inOut" }, 10.2);
+    tl.to("#th-rent", { opacity: 0.24, filter: "blur(2px)", duration: 1.8, ease: "power2.inOut" }, 10.5);
+    tl.to("#th-owned", { opacity: 1, scale: 1.02, duration: 1.6, ease: "power3.out" }, 10.5);
+    tl.to("#th-glow", { opacity: 1, scale: 1.18, duration: 3.5, ease: "sine.inOut" }, 10.8);
+
+    // Subtle rotation so the 3D stack stays alive during hold
+    tl.to("#th-stack", { rotateZ: -32, duration: 8.0, ease: "sine.inOut" }, 10.5);
+    tl.to("#th-wrap", { opacity: 0, filter: "blur(6px)", duration: 0.5, ease: "power2.in" }, 19.45);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["thesis"] = tl;
+    tl.seek(0);
+  </script>
+</template>

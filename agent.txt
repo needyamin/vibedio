@@ -1,0 +1,482 @@
+================================================================================
+AI AGENT HANDOFF — HYPERFRAMES VIDEO PRODUCTION FRAMEWORK + 2 JAN 2027 FILM
+================================================================================
+Prepared: 29 December 2026 (upgraded to HyperFrames 0.10.81 engine)
+Workspace: C:/Users/needyamin/OneDrive/Desktop/VIDEO
+Brand: ANSNEW TECH. / YamOS Ecosystem
+Film title: SIX. ONE FOUNDATION.
+Engine: HyperFrames 0.10.81 (HTML/CSS/SVG + GSAP 3.15 + parallel Chrome render)
+Latest QC-passed release:
+  videos/2026-12-29/1925_YamOS_Ecosystem_Keynote_2027_Film/
+    YamOS_Ecosystem_Keynote_2027_Film.mp4 (33.2 MB, 250.0s, 7500f @ 30fps)
+    SHA-256: cbfd843c99020c33002fd49b25c4b82be87f26129c84d247fe2d65e2bb4fc109
+    QC: 17 passed, 0 failed, 0 skipped | hyperframes check: ok=true (0 errors)
+    Render time: 1m 47.8s (6 hardware-GPU workers)
+
+================================================================================
+WHERE TO PUT THE WORK TEXT (START HERE)
+================================================================================
+  text_notes/current_video_text.md
+    The single text note to edit to make a video: 11 [scene ...] voiceover
+    blocks + 6 product taglines + title/slug metadata. Save it, then run
+    from Git Bash:
+      bash framework/scripts/video_from_text.sh
+    That creates a new dated release under videos/YYYY-MM-DD/HHMM_<slug>/,
+    copies the canonical HyperFrames engine into build/, injects the note into
+    build/audio.py, build/index.html (data-composition-variables), and
+    build/compositions/03..08-*.html, generates audio + timings, runs
+    `hyperframes check`, snapshots 11 preview PNGs, renders the 1080p MP4 with
+    6 parallel workers, verifies frame/codec spec, and runs the 17-check QC
+    suite.
+
+    To open the interactive browser timeline editor / preview at any time:
+      bash framework/scripts/preview_release.sh
+
+================================================================================
+PERMANENT PROJECT RULE — NO VIDEO FOOTER OF ANY KIND (NON-NEGOTIABLE)
+================================================================================
+Recorded 28 December 2026 also in PROJECT_RULES.md and
+.workbuddy-ai/memory/MEMORY.md. Applies to EVERY frame of EVERY scene and to
+all future renders, rebuilds, revisions, and cutdowns:
+
+  - NO slide / slider number (no "01 / 11", no counter, no chapter digits).
+  - NO progress bar or timeline strip.
+  - NO footer hairline / divider line across the bottom of the frame.
+  - NO footer text: no "ANSNEW TECH. · 2 JANUARY 2027", no URLs, no handles,
+    no credits, no fine print, and NO other bottom-bar content whatsoever.
+
+Implementation: `footer()` and all equivalent bottom overlays are PERMANENTLY
+REMOVED. `index.html` places a pure `#000000` guard (`#bottom-safe-mask`) over
+`y: 980..1080` (no border/line), and every scene composition keeps all visual
+content strictly above `y <= 925`. Verify against preview PNGs and final MP4
+frames before delivery — enforced automatically across `index.html` AND all
+`compositions/*.html` files by `framework/tests/checks/test_no_footer.py`.
+================================================================================
+
+--------------------------------------------------------------------------------
+0. THE BRIEF — READ FIRST
+--------------------------------------------------------------------------------
+Audience: mostly NON-TECHNICAL (business decision-makers, partners, press,
+everyday users). Keep technical details minimal in the video.
+
+For EACH project, describe:
+  1. What it is
+  2. What purpose it serves
+  3. What it can do
+  4. Why we made it
+
+Comparison rule:
+  - NEVER compare directly with a specific product, company, or platform.
+    Do NOT name Redis, PostgreSQL, Docker, VS Code, Kubernetes, Microsoft Store,
+    LLVM, Windows, MacOS, Linux, etc. in narration or on-screen copy.
+  - Instead give ONE overall comparison with market products as a category:
+    most software today is "rented and closed" (subscribe, trust someone else's
+    systems, rules and prices can change, hard to move), whereas these six
+    projects are an open foundation you can understand, change, and own.
+
+AUTHORITATIVE SCRIPT (single latest note — use this, do not invent new copy):
+  C:/Users/needyamin/OneDrive/Desktop/VIDEO/text_notes/current_video_text.md
+  It contains the 11-scene voiceover, 6 product taglines, on-screen copy
+  reference, and the 4-question concept cards for all six projects.
+
+IMPORTANT: Older concept documents were removed from the VIDEO root on
+28 Dec 2026. Do NOT use them. Do NOT use project_descriptions.txt or any old
+transcript.txt as copy. Use only the plain-language script above.
+
+--------------------------------------------------------------------------------
+1. WHERE EVERYTHING IS (HYPERFRAMES FRAMEWORK FILE MAP)
+--------------------------------------------------------------------------------
+ROOT = C:/Users/needyamin/OneDrive/Desktop/VIDEO
+
+ROOT-LEVEL FILES:
+  README.md                               Human-facing guide & quick start.
+  PROJECT_RULES.md                        Permanent rules (no footer, copy, spec, layout).
+  agent.txt                               THIS handoff & operational manual.
+
+text_notes/
+  current_video_text.md                   Single editable note: 11 VO blocks + 6 taglines.
+
+framework/  = REUSABLE HYPERFRAMES PRODUCTION FRAMEWORK
+  config/
+    video_spec.json                       schema v2: HyperFrames spec, codecs, voice, tools, naming.
+    quality_rules.json                    schema v2: no-footer gates (root + compositions),
+                                          banned copy regexes, timing & media spec gates.
+  engine/                                 CANONICAL HyperFrames project (ZERO caches):
+    index.html          Root composition (`main`, 1920x1080, 30fps, 250s). Declares
+                        editable `data-composition-variables` (film_title, event_date,
+                        6 taglines, 6 accent colors), mounts 11 scene hosts back-to-back,
+                        mounts `<audio id="master-audio" src="assets/audio/final.wav">`,
+                        and places `#bottom-safe-mask` (`#000000`, y: 980..1080).
+    hyperframes.json    HyperFrames project config (`compositions`, `assets`, `autoProxy`).
+    package.json        Convenience npm scripts (`dev`, `check`, `render`, `share`).
+    SPEC.md             Design tokens, color palette, typography, shot sheet, banned defaults.
+    REVIEW.md           Pre-render & post-render visual/audio review record.
+    compositions/       11 modular `<template>` sub-compositions (GSAP 3.15, Inter + JetBrains Mono):
+      00-cold.html      (  0– 16s, dur 16, lead 1.2) Horizon line, countdown ticks, hero reveal
+      01-thesis.html    ( 16– 36s, dur 20, lead 1.0) Rented ground vs 3D owned stack + sweep
+      02-six.html       ( 36– 52s, dur 16, lead 1.0) Hero 3D 6-layer stack + 6 white logo badges
+      03-spid3r.html    ( 52– 76s, dur 24, lead 1.0) Source card branching to 4 destinations
+      04-yamos.html     ( 76–102s, dur 26, lead 1.0) 4 architectural strata + rotating shield ring
+      05-ysbase.html    (102–130s, dur 28, lead 1.0) Quick-answer bars + durable records + pill cycle
+      06-ide.html       (130–154s, dur 24, lead 1.0) 5 starter cards + local workbench window
+      07-yconnect.html  (154–176s, dur 22, lead 1.0) Direct LAN PC/phone arcs + permission pills
+      08-web.html       (176–198s, dur 22, lead 1.0) 5 nested growth frames + growing parts fan
+      09-one.html       (198–228s, dur 30, lead 2.1) Silence beat -> 3D stack ignition & compression
+      10-closing.html   (228–250s, dur 22, lead 1.0) 6 aligned badges + hero title + promise
+    assets/logos/       6 official unmodified logos extracted from assets.js + web.svg:
+      spid3r.png, yamos.png, ysbase.png, ansnew.png, yconnect.png, studio.png, web.svg
+    assets.js           Legacy base64 PNG logo map (kept for compatibility; do NOT delete).
+    audio.py            Generates edge_tts narration + stereo-widened keynote score + subtle
+                        air-whoosh transitions (silent before `one`), peak-limits <= -1.2 dBFS,
+                        writes audio/final.wav, assets/audio/final.wav, env.js, timings.js,
+                        transcript.txt. Resolves `ffmpeg` from PATH then legacy config path.
+    render.mjs          HyperFrames CLI wrapper (uses `process.execPath` -> global
+                        `hyperframes.mjs` on Windows to avoid PowerShell/DEP0190 issues):
+                          node render.mjs --preview   -> 11 PNGs in ../preview/
+                          node render.mjs --review    -> HyperFrames review sheets
+                          node render.mjs --render    -> full delivery MP4
+    build.sh            Release-local helper (`check` -> `preview` -> `render`).
+  scripts/
+    video_from_text.sh  One-command build from text_notes/current_video_text.md (uses cygpath -m).
+    apply_text_note.py  Injects 11 VO lines into build/audio.py + 6 taglines into build/index.html
+                        (`data-composition-variables`) + build/compositions/03..08-*.html
+                        (retains legacy P[] fallback).
+    new_release.sh      Scaffolds videos/YYYY-MM-DD/HHMM_<slug>/ recursively copying engine/.
+    clean_cache.sh      Deletes audio/, assets/audio/, chunks/, .hyperframes/, .chrome-profile-*
+                        ONLY inside a dated release's build/ folder.
+    build_release.sh    End-to-end pipeline: clean -> audio.py -> hyperframes check -> preview PNGs
+                        -> hyperframes render -> ffprobe/conform check -> 17-check QC -> manifest SHA.
+                        Flags: --preview-only, --skip-tests, --resume, --studio, --quality <preset>.
+    preview_release.sh  Launches interactive HyperFrames Studio preview in the browser.
+    run_tests.sh        Wrapper for framework/tests/run_tests.py.
+  tests/
+    run_tests.py        CLI runner; writes <release>/reports/qc_YYYYMMDD_HHMMSS.json & qc_report.json.
+    checks/
+      common.py         Shared helpers (`shutil.which` ffmpeg/ffprobe fallback, `html_visible_text`).
+      test_structure.py Dated naming, manifest + SHA-256, engine + 11 compositions, cache hygiene.
+      test_no_footer.py Rule 1: scans index.html + compositions/*.html + preview PNGs + 11 MP4 frames.
+      test_copy_policy.py Scans index.html + compositions/*.html + timings/transcript/audio.py.
+      test_timings.py   11 scene IDs/order/durations, narration windows, final.wav 48 kHz stereo 250s.
+      test_media_spec.py ffprobe spec, exact 7500 decoded frames, volumedetect mean/peak checks.
+
+videos/  = DATED VIDEO LIBRARY (never delete or overwrite approved releases)
+  videos/YYYY-MM-DD/HHMM_<slug>/
+    <slug>.mp4                          Final deliverable (250.0s, 7500f @ 30fps, 1920x1080)
+    manifest.json                       Date, time, engine, spec, SHA-256, qc_summary, status
+    qc_report.json                      Latest automated quality suite report
+    preview/                            scene_00_cold.png .. scene_10_closing.png
+    reports/                            Timestamped qc_YYYYMMDD_HHMMSS.json reports
+    build/                              Self-contained HyperFrames render workspace:
+      index.html, hyperframes.json, package.json, SPEC.md, REVIEW.md,
+      compositions/*.html, assets/logos/*, audio.py, render.mjs, build.sh, assets.js
+      (generated:) audio/, assets/audio/final.wav, timings.js, env.js, transcript.txt, .hyperframes/
+
+archive/  Empty placeholder.
+.workbuddy-ai/  Project data, memory, backups — NEVER delete this folder.
+
+EXTERNAL TOOLS:
+  hyperframes:  Global npm install (`hyperframes@0.10.81`; use `hyperframes.cmd` in PowerShell!)
+  ffmpeg/ffprobe: WinGet `Gyan.FFmpeg` 9.1 (on PATH; legacy Media Downloader fallback in config)
+  chrome:       HyperFrames managed headless shell:
+                C:/Users/needyamin/.cache/hyperframes/chrome/chrome-headless-shell/win64-158.0.8127.107/chrome-headless-shell-win64/chrome-headless-shell.exe
+  python:       Python 3.15 with `edge_tts` (7.3.1) and `numpy` (2.6.0) installed
+  node:         Node.js v26.11.1 (runs `render.mjs` and `hyperframes`)
+  bash:         Git Bash at `C:/Program Files/Git/bin/bash.exe` (do NOT confuse with WSL bash.exe)
+
+--------------------------------------------------------------------------------
+2. HOW THE VIDEO IS MADE (HYPERFRAMES PIPELINE)
+--------------------------------------------------------------------------------
+All builds run inside a dated release's `build/` folder (copied recursively from
+`framework/engine/`), so caches and generated audio NEVER pollute `framework/engine/`.
+
+Step A — AUDIO + TIMING (`build/audio.py`)
+  - SCENES[] defines 11 scenes (exact sum = 250.0 s = 7500 frames @ 30 fps).
+  - For each scene i: `edge_tts --voice en-US-AndrewNeural --rate=+2% --pitch=-2Hz`
+    writes `audio/line_XX.mp3`, converts to 48 kHz mono WAV, applies 10 ms fades,
+    and places narration at `scene_start + lead`.
+  - CRITICAL CACHE: `if not os.path.exists(mp3):` skips TTS when `line_XX.mp3` exists.
+    Always run `framework/scripts/clean_cache.sh <release-dir>` after text changes.
+  - Synthesizes a stereo-widened restrained keynote score (Cadd9 - Am7 - Fmaj7 - Dm9
+    warm pads with L/R detune, panned bell motif, soft low-passed air-whoosh swells
+    on transitions, hero chords on reveals, octave lift on "One more thing",
+    deliberate `-0.85 s` hard silence cut before "One more thing", ducking to `0.34`
+    under narration, safety peak limiter `<= -1.2 dBFS`).
+  - Writes `audio/final.wav` AND copies it to `assets/audio/final.wav` (for HyperFrames).
+  - Emits `env.js`, `timings.js`, and `transcript.txt`.
+  - NO time-stretch pitch shifting.
+
+Step B — MODULAR HYPERFRAMES COMPOSITIONS (`index.html` + `compositions/*.html`)
+  - Root `index.html` declares editable `data-composition-variables`, sets up
+    `#stage-bg` + `#stage-grid` (masked cleanly above y=980), mounts all 11 scenes
+    sequentially on `data-track-index="1" data-track-kind="graphics"`, mounts
+    `<audio id="master-audio" src="assets/audio/final.wav">` on `data-track-index="2"`,
+    and places `#bottom-safe-mask` (pure `#000000`) over `y: 980..1080`.
+  - Every scene file wraps `<style>`, `<div id="root" data-composition-id="...">`,
+    and `<script>` inside `<template>`.
+  - HyperFrames Contract Rules (MUST preserve when editing scenes):
+    1. Host `id` == `data-composition-id` == scene `#root` `data-composition-id` == `window.__timelines["<id>"]`.
+    2. Use `gsap.fromTo()` (never `gsap.from()`) inside scenes for seek-safe determinism.
+       Add `immediateRender: false` to any second `fromTo` targeting the same element.
+    3. Never animate `display`/`visibility`/`autoAlpha` directly on `.clip` elements.
+    4. Never combine CSS `transform` with GSAP transforms on the same element.
+    5. Never animate layout-reflowing properties like `letterSpacing` (use `x`/`y`/`scale`/`opacity`/`filter`).
+    6. No `Date.now()`, `Math.random()`, network fetches, timers, or `repeat: -1`.
+    7. Use only bundled HyperFrames fonts (`Inter`, `JetBrains Mono`, `Space Mono`).
+    8. Use relative asset paths (`assets/logos/...`, `assets/audio/final.wav`), no leading `/`, no `crossorigin`.
+    9. Full-frame radial glows use `position: absolute; inset: 0;` to avoid rectangular edge clipping.
+
+Step C — CHECK, SNAPSHOT & INTERACTIVE PREVIEW
+  - `hyperframes check <build>` audits lint, runtime, layout, contrast, craft, and audio.
+  - `node <build>/render.mjs --preview` captures all 11 midpoint PNGs into `../preview/`.
+  - `node <build>/render.mjs --review` generates HyperFrames beat, seam, and phone-width sheets.
+  - `hyperframes preview <build>` opens an interactive browser timeline where you can scrub
+    every frame and edit `data-composition-variables`.
+
+Step D — PARALLEL RENDER & 17-CHECK QC
+  - `hyperframes render <build> --fps 30 --quality delivery -o <release>/<slug>.mp4`
+    uses 6 parallel hardware-GPU Chrome workers (~1m 48s for the full 4m 10s film).
+  - `build_release.sh` probes frame count/pix_fmt/sample_rate and runs a lossless/exact
+    `ffmpeg` conform pass ONLY if needed to guarantee `7500` frames, `yuv420p`, `aac 48 kHz`, `+faststart`.
+  - Runs `framework/tests/run_tests.py --release <release>` (17 checks, ~9 s) and writes
+    `deliverable_sha256` + `"status": "qc-passed"` into `manifest.json`.
+
+--------------------------------------------------------------------------------
+3. HOW TO EDIT COPY, VISUALS, VARIABLES & REGISTRY BLOCKS
+--------------------------------------------------------------------------------
+A. Changing voiceover or product taglines ONLY:
+   1. Edit `text_notes/current_video_text.md` (keep 11 [scene] IDs + 6 tagline IDs).
+   2. Run `bash framework/scripts/video_from_text.sh`.
+      (Always creates a new dated release; never modifies archived releases.)
+
+B. Changing visuals, layout, diagrams, or motion:
+   1. Edit canonical source in `framework/engine/compositions/<NN-scene>.html` (or `index.html`).
+   2. Copy changes into a new release's `build/` (via `new_release.sh`), OR test in an
+      active draft release and sync approved changes back to `framework/engine/`.
+   3. Run `hyperframes.cmd check <build>` -> fix all errors & review warnings.
+   4. Run `node <build>/render.mjs --preview` and visually inspect affected PNGs.
+   5. Check that `y: 980..1080` remains pure `#000000` (NO FOOTER).
+
+C. Changing editable title / date / taglines / accent colors interactively:
+   - Use `data-composition-variables` inside `index.html` or edit them live in
+     `hyperframes preview`.
+
+D. Adding HyperFrames registry blocks / transitions / effects:
+   - Search locally: `hyperframes.cmd catalog --query "<effect>" --json`
+   - Install into `framework/engine/compositions/`: `hyperframes.cmd add <name>`
+   - Ensure any added component contains zero banned copy terms and zero footer overlays.
+
+E. Do NOT change:
+   - 11 scene IDs, durations, and order (cold, thesis, six, spid3r, yamos,
+     ysbase, ide, yconnect, web, one, closing).
+   - 250.0 s / 7500 frames / 30 fps / 1920x1080 / H.264 `yuv420p` / AAC 192 kbps 48 kHz stereo.
+   - Official logos in `assets/logos/` (and `assets.js`) inside identical white rounded-square badges.
+   - Voice: `en-US-AndrewNeural`, rate `+2%`, pitch `-2Hz`, no pitch-shift stretch.
+   - Deliberate silence beat (`-0.85 s`) before "One more thing."
+
+--------------------------------------------------------------------------------
+4. STEP-BY-STEP COMMANDS (GIT BASH & WINDOWS POWERSHELL)
+--------------------------------------------------------------------------------
+### A. Git Bash (recommended for `.sh` scripts)
+Note: Git Bash is at `C:/Program Files/Git/bin/bash.exe`. Our `.sh` scripts convert
+MSYS paths (`/c/Users/...`) via `cygpath -m` automatically when invoking Windows `python.exe`.
+
+  ROOT="/c/Users/needyamin/OneDrive/Desktop/VIDEO"
+
+  # 1. One-command full release from text_notes/current_video_text.md
+  bash "$ROOT/framework/scripts/video_from_text.sh"
+
+  # 2. Interactive browser preview (latest release, or canonical engine if empty)
+  bash "$ROOT/framework/scripts/preview_release.sh"
+
+  # 3. Manual step-by-step release control
+  bash "$ROOT/framework/scripts/new_release.sh" YamOS_Ecosystem_Keynote_2027_Film
+  python "$ROOT/framework/scripts/apply_text_note.py" \
+    "$ROOT/text_notes/current_video_text.md" "<win-path-to-release>/build"
+  bash "$ROOT/framework/scripts/build_release.sh" "<release-dir>" --preview-only
+  bash "$ROOT/framework/scripts/build_release.sh" "<release-dir>"              # full render + QC
+  bash "$ROOT/framework/scripts/build_release.sh" "<release-dir>" --resume     # reuse finished parts
+  bash "$ROOT/framework/scripts/build_release.sh" "<release-dir>" --studio     # open live preview
+  bash "$ROOT/framework/scripts/run_tests.sh" --release "<release-dir>"        # full 17-check QC
+
+### B. Windows PowerShell 5.1
+IMPORTANT: PowerShell ExecutionPolicy blocks `.ps1` shims (`hyperframes.ps1`, `npm.ps1`,
+`npx.ps1`). Always call **`hyperframes.cmd`**, **`npm.cmd`**, **`npx.cmd`**.
+If `ffmpeg` is not on PATH in an older terminal, refresh PATH first:
+  $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+
+  $BUILD = "C:\Users\needyamin\OneDrive\Desktop\VIDEO\videos\2026-12-29\1925_YamOS_Ecosystem_Keynote_2027_Film\build"
+  $MP4   = "C:\Users\needyamin\OneDrive\Desktop\VIDEO\videos\2026-12-29\1925_YamOS_Ecosystem_Keynote_2027_Film\YamOS_Ecosystem_Keynote_2027_Film.mp4"
+
+  hyperframes.cmd doctor --json
+  hyperframes.cmd check "$BUILD" --json
+  hyperframes.cmd preview "$BUILD"
+  node "$BUILD\render.mjs" --preview
+  node "$BUILD\render.mjs" --review
+  hyperframes.cmd render "$BUILD" --fps 30 --quality delivery -o "$MP4"
+  hyperframes.cmd audio "$MP4" --json
+  python "C:\Users\needyamin\OneDrive\Desktop\VIDEO\framework\tests\run_tests.py" --release (Split-Path $BUILD)
+
+--------------------------------------------------------------------------------
+5. FINAL VOICEOVER TEXT (11 LINES — EXACT, IN ORDER)
+--------------------------------------------------------------------------------
+[cold, 16s, lead 1.2]
+On the second of January, we are sharing something we have built from the ground up. Six free, open projects. One foundation you can call your own.
+
+[thesis, 20s, lead 1.0]
+Today, most software is built on borrowed ground. You subscribe, you trust someone else's systems, and hope the rules and the price stay the same. What if the whole foundation belonged to the people who use it?
+
+[six, 16s, lead 1.0]
+Six open projects. Each with one clear job. Together, they make one complete place to create, run, store, connect, and share. Six. One foundation.
+
+[spid3r, 24s, lead 1.0]
+First, Spid3r. It is a language — a way to give instructions to a computer. One set of instructions works for websites, everyday tools, and more. It catches common mistakes early, and it can even build itself. We made it so creating software begins with a tool that belongs to everyone who uses it.
+
+[yamos, 26s, lead 1.0]
+Software needs somewhere to live. That is YamOS — the operating system that wakes up a computer and looks after everything on it. It gives your work a private, dependable place to run, protects it from the moment the machine starts, and recovers safely when something goes wrong. We made it so your work stands on a foundation you own, not rent.
+
+[ysbase, 28s, lead 1.0]
+Every organization has information it cannot afford to lose. YSBASE is where that information lives. It keeps answers close at hand when speed matters, and records safe for the long term — in one place, rather than two separate systems. Even if the power fails, your records stay intact. We made it so your data has one honest home that is fast and dependable.
+
+[ide, 24s, lead 1.0]
+All of it comes together in ANSNEW IDE — one workbench for the whole journey. You start a project, shape it, see it run, and finish it, without juggling separate tools. A helpful assistant runs right on your own computer, so your ideas stay private. We made it so building feels simple.
+
+[yconnect, 22s, lead 1.0]
+Your computer and your phone should work together easily. YConnect connects them directly over your own network. Move files, see your screen, control your computer, manage its power — no online service in the middle. You choose what each device may do. We made it so your devices stay yours.
+
+[web, 22s, lead 1.0]
+When you are ready to share, Spid3rWeb takes your work to the world. It turns an idea into a website or an online service. Start small, add only what you need, and grow without starting over. We made it so going online is simple, and you pay only for what you use.
+
+[one, 30s, lead 2.1]
+One more thing. All six, working together as one. The language gives it shape. The foundation runs it. The memory keeps it. The workbench brings it together. The web shares it with the world. And your devices connect to it. Not six separate tools. One complete foundation, built to be understood, changed, and owned.
+
+[closing, 22s, lead 1.0]
+Six free, open projects. One independent foundation. Built in the open, for anyone who wants software they can truly call their own. January the second, 2027. See you there.
+
+--------------------------------------------------------------------------------
+6. ON-SCREEN COPY (11 SCENES — EXACT)
+--------------------------------------------------------------------------------
+Scene 00 cold:   '2 JANUARY 2027' / 'A new foundation'
+Scene 01 thesis: 'Most software is built on borrowed ground.'
+                 'Rules change. Prices change.'
+                 'What if it were yours?'
+Scene 02 six:    'SIX. ONE FOUNDATION.' / 'Each with one job. Together, one home for your work.'
+
+Scene 03 Spid3r       (THE LANGUAGE)   line: 'One way to build for everywhere.'
+  ideas: ['One set of instructions' / 'Many kinds of projects',
+          'Catches common mistakes early' / 'Before your work goes out',
+          'Able to build itself' / 'Independent from day one']
+Scene 04 YamOS        (THE FOUNDATION) line: 'A private place for your work to live.'
+  ideas: ['The ground everything runs on' / 'Built to be owned, not rented',
+          'Protects your work' / 'From the moment it starts',
+          'Recovers safely' / 'When things go wrong']
+Scene 05 YSBASE       (THE MEMORY)     line: 'Your information. Fast, and safe.'
+  ideas: ['One home for your records' / 'And everyday activity',
+          'Quick answers' / 'When speed matters',
+          'Safe even when' / 'The power fails']
+Scene 06 ANSNEW IDE   (THE WORKBENCH)  line: 'One place to start, build, and finish.'
+  ideas: ['From a blank page' / 'To a working project',
+          'See what you are building' / 'As you go',
+          'A helpful assistant' / 'That stays on your computer']
+Scene 07 YConnect     (YOUR DEVICES)   line: 'Your devices. Your network. No middleman.'
+  ideas: ['Move files' / 'Between computer and phone',
+          'View and control' / 'Your computer from your phone',
+          'You decide' / 'What each device can do']
+Scene 08 Spid3rWeb    (THE WEB)        line: 'From your idea to the world.'
+  ideas: ['From your idea' / 'To a website or online service',
+          'Start small' / 'Add only what you need',
+          'Grow without' / 'Starting over']
+
+Scene 09 one:     'One more thing.' -> 'The whole foundation, working as one.'
+                  + six-layer 3D stack lighting up one layer at a time
+                  -> 'One complete foundation, built to be understood, changed, and owned.'
+Scene 10 closing: six badges -> 'SIX. ONE FOUNDATION.' -> '2 JANUARY 2027'
+                  -> 'Free and open. Built in the open. Yours to own.'
+
+--------------------------------------------------------------------------------
+7. FOUR-QUESTION CONCEPT CARDS (FOR REFERENCE / FUTURE EDITS)
+--------------------------------------------------------------------------------
+SPID3R
+  What it is:   A modern programming language — a clear way to give instructions to a computer.
+  Purpose:      One dependable starting point instead of a different approach for every kind of project.
+  Can do:       One set of instructions for websites, everyday apps, tools, and system software;
+                catches common mistakes early; builds itself.
+  Why we made:  Creating software should begin with a clear, reliable, open tool anyone can understand and improve.
+YAMOS
+  What it is:   An operating system for online services and business systems.
+  Purpose:      A private, dependable place for work instead of someone else's machines.
+  Can do:       Starts cleanly, keeps parts of a system apart, protects information from boot,
+                recovers safely when something goes wrong.
+  Why we made:  Your most important work deserves a foundation you own, not rent.
+YSBASE
+  What it is:   A place to store and find an organization's information.
+  Purpose:      Fast answers and long-term safety in one place, not two systems.
+  Can do:       Finds information quickly, keeps records intact through a power failure.
+  Why we made:  Data deserves one honest home that is both fast and dependable.
+ANSNEW IDE
+  What it is:   A single workspace to start, write, see, and finish a project.
+  Purpose:      Turn an idea into a working project without juggling separate tools.
+  Can do:       Guides setup, shows live previews, helpful assistant on your own computer.
+  Why we made:  Building should feel welcoming, and help should not expose private ideas.
+YCONNECT
+  What it is:   A way for your own computer and phone to work together.
+  Purpose:      Connect directly on your own network, with no service in the middle.
+  Can do:       Move files, view/control your computer, manage power; per-device permission.
+  Why we made:  Your personal devices should talk directly without a middleman.
+SPID3RWEB
+  What it is:   A kit for turning an idea into a website or online service.
+  Purpose:      Make it straightforward to go online and grow with demand.
+  Can do:       Small page to full service; accounts and data; grow without starting over.
+  Why we made:  Sharing work should be simple; pay only for what you actually use.
+
+--------------------------------------------------------------------------------
+8. GUARDRAILS, QC SUITE & HYPERFRAMES TROUBLESHOOTING
+--------------------------------------------------------------------------------
+GUARDRAILS:
+  - PERMANENT RULE: NO FOOTER CONTENT OF ANY KIND in y: 980..1080 of any frame.
+  - No specific product/company/platform names or one-to-one comparisons.
+  - No versions, licenses, benchmark numbers, ports, protocols, chip names,
+    memory figures, or architecture terms in VO or on-screen text.
+    Watch capitalization traps like "Store", "WAL", "STRICT", "TURBO", "CACHE",
+    "PWA", "TPM", "VM", "Windows", "Linux", "MacOS".
+  - Keep all six official logos identical in white rounded-square badges.
+  - Do NOT delete `.workbuddy-ai/` or any dated release folder under `videos/`
+    without explicit user confirmation.
+  - Keep `framework/engine/` completely free of caches (`audio/`, `assets/audio/`,
+    `chunks/`, `.hyperframes/`, `.chrome-profile-*`).
+
+AUTOMATED QUALITY SUITE (17 checks, stdlib only):
+  python framework/tests/run_tests.py --release "<release-dir>"
+  - test_structure.py (4): dated naming, manifest + SHA-256, canonical engine +
+    all 11 compositions present, zero stale cache in framework/engine/.
+  - test_no_footer.py (4): index.html + compositions/*.html free of footer/counter
+    patterns; timings/transcript clean; bottom 80px of all 11 preview PNGs & 11
+    sampled final MP4 frames free of bright pixels (>110).
+  - test_copy_policy.py (2): index.html + compositions/*.html + timings/transcript/
+    audio.py free of banned technical terms and named product comparisons.
+  - test_timings.py (3): 11 scene IDs/order/durations, speech windows inside scenes,
+    final.wav 48 kHz stereo 250.0s.
+  - test_media_spec.py (4): ffprobe video/audio spec, exact 7500 decoded frames,
+    volumedetect mean/peak levels (no silence or clipping).
+
+TROUBLESHOOTING:
+  - PowerShell says `hyperframes.ps1 cannot be loaded`: run `hyperframes.cmd`
+    (or `npm.cmd` / `npx.cmd`).
+  - `python` cannot find `/c/Users/...` path from Git Bash: pass Windows path
+    `C:/Users/...` or run via the `.sh` scripts (which convert with `cygpath -m`).
+  - `hyperframes doctor` shows Chrome missing: run `hyperframes.cmd browser ensure`.
+  - `hyperframes check` reports `gsap_non_transform_motion`: do not animate
+    `letterSpacing`/`width`/`height`/`left`/`top`; animate `x`/`y`/`scale`/`opacity`/`filter`.
+  - `hyperframes check` reports `overlapping_gsap_tweens`: separate start times on
+    the same property so tweens do not overlap.
+  - `hyperframes check` reports `dead_stretch`: keep subtle deterministic motion
+    during holds (packet stream, rotating ring, pulse wave) or mark hero hold `data-hold`.
+  - `ModuleNotFoundError: numpy` or `edge_tts`: run `python -m pip install edge-tts numpy`.
+  - Old narration reused after editing `current_video_text.md`: delete cached
+    `audio/line_*.mp3` via `bash framework/scripts/clean_cache.sh <release-dir>`.
+  - `ffmpeg` not found in shell: refresh PATH from Registry (PowerShell) or let
+    `build_release.sh` auto-detect WinGet's `Gyan.FFmpeg` package directory.
+  - Faint horizontal edge behind radial glows: keep glow elements `position: absolute; inset: 0;`
+    so the gradient reaches `0%` opacity well before the container box edge.
+================================================================================
+END OF HANDOFF
+================================================================================

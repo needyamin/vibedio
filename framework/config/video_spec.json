@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "description": "Canonical HyperFrames video production spec and naming convention for the VIDEO workspace.",
+  "default_profile": "keynote_2027",
+  "profiles": {
+    "keynote_2027": {
+      "engine": "hyperframes",
+      "hyperframes_version": "0.10.81",
+      "title": "SIX. ONE FOUNDATION.",
+      "slug": "YamOS_Ecosystem_Keynote_2027_Film",
+      "resolution": {"width": 1920, "height": 1080},
+      "fps": 30,
+      "duration_seconds": 250.0,
+      "total_frames": 7500,
+      "scene_count": 11,
+      "chunk_frames": 750,
+      "video": {
+        "codec": "libx264",
+        "preset": "medium",
+        "crf": 16,
+        "pix_fmt": "yuv420p",
+        "faststart": true,
+        "quality_preset": "delivery"
+      },
+      "audio": {
+        "codec": "aac",
+        "bitrate": "192k",
+        "sample_rate": 48000,
+        "channels": 2,
+        "voice": "en-US-AndrewNeural",
+        "rate": "+2%",
+        "pitch": "-2Hz",
+        "pitch_shift_stretch": false
+      },
+      "tools": {
+        "hyperframes": "hyperframes",
+        "ffmpeg": "ffmpeg",
+        "ffprobe": "ffprobe",
+        "legacy_ffmpeg": "C:/Users/needyamin/AppData/Local/Media Downloader/ffmpeg/ffmpeg.exe",
+        "legacy_ffprobe": "C:/Users/needyamin/AppData/Local/Media Downloader/ffmpeg/ffprobe.exe",
+        "chromium": "C:/Users/needyamin/.cache/hyperframes/chrome/chrome-headless-shell/win64-158.0.8127.107/chrome-headless-shell-win64/chrome-headless-shell.exe"
+      },
+      "authoritative_script": "text_notes/current_video_text.md"
+    }
+  },
+  "naming": {
+    "release_root": "videos/YYYY-MM-DD/HHMM_<slug>/",
+    "date_format": "%Y-%m-%d",
+    "time_format": "%H%M",
+    "folder_pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9]{4}_[A-Za-z0-9][A-Za-z0-9_-]*$",
+    "deliverable": "<slug>.mp4",
+    "timestamp_source": "File modification time for imported releases; current local time for new releases."
+  },
+  "release_layout": {
+    "deliverable": "<slug>.mp4",
+    "manifest": "manifest.json",
+    "qc_report": "qc_report.json",
+    "preview": "preview/",
+    "reports": "reports/",
+    "build": "build/",
+    "build_cache": ["build/audio/", "build/assets/audio/", "build/chunks/", "build/.hyperframes/", "build/.chrome-profile-*"],
+    "build_generated": ["build/timings.js", "build/env.js", "build/transcript.txt"]
+  }
+}

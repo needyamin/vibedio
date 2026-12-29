@@ -1,0 +1,235 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      color: #f5f5f7;
+    }
+    .rv-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 46% 42% at 24% 22%, rgba(255, 90, 78, 0.20) 0%, rgba(255, 90, 78, 0.05) 38%, rgba(0, 0, 0, 0) 68%),
+        radial-gradient(ellipse 28% 34% at 86% 18%, rgba(255, 90, 78, 0.20) 0%, rgba(0, 0, 0, 0) 65%);
+      pointer-events: none;
+    }
+    .rv-glow-r { display: none; }
+    .rv-head { position: absolute; left: 140px; top: 88px; width: 1280px; }
+    .rv-role {
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: #ff5a4e;
+      margin-bottom: 14px;
+    }
+    .rv-title { font-size: 118px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.02; color: #f5f5f7; }
+    .rv-tagline { margin-top: 16px; font-size: 38px; font-weight: 300; color: #c4c4d0; }
+    .rv-badge-col { position: absolute; right: 140px; top: 96px; width: 210px; display: flex; flex-direction: column; align-items: center; }
+    .rv-badge {
+      width: 164px;
+      height: 164px;
+      border-radius: 34px;
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: 2px solid rgba(255, 90, 78, 0.9);
+      outline-offset: 8px;
+      box-shadow: 0 0 54px rgba(255, 90, 78, 0.30);
+    }
+    .rv-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .rv-badge-label {
+      margin-top: 26px;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      color: #ff5a4e;
+      text-align: center;
+    }
+    .rv-stage {
+      position: absolute;
+      left: 140px;
+      top: 392px;
+      width: 1640px;
+      height: 380px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.034) 0%, rgba(255, 255, 255, 0.012) 100%);
+      overflow: hidden;
+    }
+    .yo-layers { position: absolute; left: 68px; top: 34px; width: 960px; display: flex; flex-direction: column; gap: 16px; }
+    .yo-layer {
+      height: 66px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.13em;
+      color: #c2c2d0;
+    }
+    .yo-layer.yo-hot {
+      border: 1.6px solid #ff5a4e;
+      background: rgba(255, 90, 78, 0.09);
+      color: #f5f5f7;
+      box-shadow: 0 0 30px rgba(255, 90, 78, 0.14);
+    }
+    .yo-graph-svg { position: absolute; left: 68px; top: 34px; width: 960px; height: 312px; pointer-events: none; }
+    .yo-shield-panel {
+      position: absolute;
+      left: 1090px;
+      top: 26px;
+      width: 490px;
+      height: 328px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .yo-ring-box {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .yo-ring-svg { position: absolute; inset: 0; width: 248px; height: 248px; }
+    .yo-ring-center { text-align: center; }
+    .yo-ring-t { font-size: 23px; font-weight: 600; letter-spacing: 0.06em; color: #f5f5f7; }
+    .yo-ring-s {
+      margin-top: 6px;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #ff5a4e;
+    }
+    .yo-cap {
+      margin-top: 22px;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: #d0d0dc;
+      text-align: center;
+    }
+    .yo-cap2 {
+      margin-top: 8px;
+      font-family: "JetBrains Mono", "Space Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #8e8e9e;
+      text-align: center;
+    }
+    .rv-ideas { position: absolute; left: 140px; top: 816px; width: 1640px; display: flex; gap: 36px; }
+    .rv-idea {
+      flex: 1;
+      border-left: 3px solid #ff5a4e;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .rv-idea-t { font-size: 28px; font-weight: 500; color: #f5f5f7; }
+    .rv-idea-s { font-size: 18px; color: #a8a8b6; }
+  </style>
+  <div id="root" data-composition-id="yamos" data-width="1920" data-height="1080">
+    <div id="yo-wrap" style="position:absolute;inset:0;">
+      <div class="rv-glow" data-layout-ignore></div>
+      <div class="rv-glow-r" data-layout-ignore></div>
+
+      <div id="yo-head" class="rv-head">
+        <div class="rv-role">THE FOUNDATION</div>
+        <div class="rv-title">YamOS</div>
+        <div class="rv-tagline" data-var-text="tagline_yamos">A private place for your work to live.</div>
+      </div>
+
+      <div id="yo-badge" class="rv-badge-col">
+        <div class="rv-badge"><img src="assets/logos/yamos.png" alt="YamOS" /></div>
+        <div class="rv-badge-label">THE FOUNDATION</div>
+      </div>
+
+      <div id="yo-stage" class="rv-stage">
+        <div class="yo-layers">
+          <div id="yo-l0" class="yo-layer">YOUR WORK  ·  ONLINE SERVICES AND APPS</div>
+          <div id="yo-l1" class="yo-layer yo-hot">PROTECTION  ·  KEEPS PARTS APART</div>
+          <div id="yo-l2" class="yo-layer">THE FOUNDATION  ·  LOOKS AFTER THE MACHINE</div>
+          <div id="yo-l3" class="yo-layer">THE HARDWARE  ·  WHERE IT ALL BEGINS</div>
+        </div>
+
+        <svg class="yo-graph-svg" viewBox="0 0 960 312" data-layout-ignore>
+          <line x1="650" y1="115" x2="710" y2="115" stroke="rgba(255,90,78,0.55)" stroke-width="1.6" />
+          <line x1="710" y1="115" x2="770" y2="115" stroke="rgba(255,90,78,0.55)" stroke-width="1.6" />
+          <line x1="770" y1="115" x2="830" y2="115" stroke="rgba(255,90,78,0.55)" stroke-width="1.6" />
+          <line x1="830" y1="115" x2="890" y2="115" stroke="rgba(255,90,78,0.55)" stroke-width="1.6" />
+          <path d="M 650 115 Q 710 92 770 115" fill="none" stroke="rgba(255,90,78,0.4)" stroke-width="1.2" />
+          <path d="M 710 115 Q 800 138 890 115" fill="none" stroke="rgba(255,90,78,0.4)" stroke-width="1.2" />
+          <circle cx="650" cy="115" r="5" fill="#FF5A4E" />
+          <circle cx="710" cy="115" r="5" fill="#FF5A4E" />
+          <circle cx="770" cy="115" r="5" fill="#FF5A4E" />
+          <circle cx="830" cy="115" r="5" fill="#FF5A4E" />
+          <circle cx="890" cy="115" r="5" fill="#FF5A4E" />
+          <circle id="yo-pulse" cx="650" cy="115" r="7" fill="#FFFFFF" opacity="0.9" />
+        </svg>
+
+        <div id="yo-shield" class="yo-shield-panel">
+          <div class="yo-ring-box">
+            <svg id="yo-ring-outer" class="yo-ring-svg" viewBox="0 0 248 248" data-layout-ignore>
+              <circle cx="124" cy="124" r="118" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-dasharray="10 14" />
+            </svg>
+            <svg id="yo-ring-inner" class="yo-ring-svg" viewBox="0 0 248 248" data-layout-ignore>
+              <circle cx="124" cy="124" r="102" fill="rgba(255,90,78,0.06)" stroke="#FF5A4E" stroke-width="2.4" />
+            </svg>
+            <div class="yo-ring-center">
+              <div class="yo-ring-t">PROTECTED</div>
+              <div class="yo-ring-s">FROM FIRST MOMENT</div>
+            </div>
+          </div>
+          <div class="yo-cap">EACH PART ONLY DOES ITS JOB</div>
+          <div class="yo-cap2">SAFE START  ·  SAFE RECOVERY</div>
+        </div>
+      </div>
+
+      <div class="rv-ideas">
+        <div id="yo-i0" class="rv-idea"><div class="rv-idea-t">The ground everything runs on</div><div class="rv-idea-s">Built to be owned, not rented</div></div>
+        <div id="yo-i1" class="rv-idea"><div class="rv-idea-t">Protects your work</div><div class="rv-idea-s">From the moment it starts</div></div>
+        <div id="yo-i2" class="rv-idea"><div class="rv-idea-t">Recovers safely</div><div class="rv-idea-s">When things go wrong</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const driver = { p: 0 };
+    const pNode = document.getElementById("yo-pulse");
+    const syncPulse = () => {
+      const x = 650 + ((driver.p * 6.5) % 1) * 240;
+      pNode.setAttribute("cx", x.toFixed(1));
+    };
+
+    tl.fromTo("#yo-wrap", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#yo-head", { opacity: 0, filter: "blur(8px)", x: -24 }, { opacity: 1, filter: "blur(0px)", x: 0, duration: 0.85, ease: "expo.out" }, 0.1);
+    tl.fromTo("#yo-badge", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "back.out(1.2)" }, 0.25);
+    tl.fromTo("#yo-stage", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.75);
+    for (let i = 0; i < 4; i++) {
+      tl.fromTo("#yo-l" + i, { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.65, ease: "expo.out" }, 1.15 + i * 0.25);
+    }
+    tl.fromTo("#yo-shield", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out" }, 2.6);
+    tl.fromTo("#yo-ring-outer", { rotation: 0 }, { rotation: 360, duration: 22.0, ease: "none" }, 2.6);
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 23.0, ease: "none", onUpdate: syncPulse }, 2.0);
+    tl.fromTo("#yo-i0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 2.9);
+    tl.fromTo("#yo-i1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 3.6);
+    tl.fromTo("#yo-i2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 4.3);
+    tl.to("#yo-wrap", { opacity: 0, filter: "blur(6px)", duration: 0.45, ease: "power2.in" }, 25.5);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["yamos"] = tl;
+    tl.seek(0);
+  </script>
+</template>
