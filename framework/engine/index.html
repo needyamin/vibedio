@@ -2,26 +2,22 @@
 <html
   lang="en"
   data-composition-variables='[
-    {"id":"film_title","type":"string","label":"Film Title","default":"SIX. ONE FOUNDATION."},
-    {"id":"event_date","type":"string","label":"Event Date","default":"2 JANUARY 2027"},
-    {"id":"tagline_spid3r","type":"string","label":"Spid3r Tagline","default":"One way to build for everywhere."},
-    {"id":"tagline_yamos","type":"string","label":"YamOS Tagline","default":"A private place for your work to live."},
-    {"id":"tagline_ysbase","type":"string","label":"YSBASE Tagline","default":"Your information. Fast, and safe."},
-    {"id":"tagline_ide","type":"string","label":"ANSNEW IDE Tagline","default":"One place to start, build, and finish."},
-    {"id":"tagline_yconnect","type":"string","label":"YConnect Tagline","default":"Your devices. Your network. No middleman."},
-    {"id":"tagline_web","type":"string","label":"Spid3rWeb Tagline","default":"From your idea to the world."},
-    {"id":"col_spid3r","type":"color","label":"Spid3r Accent","default":"#A78BFA"},
-    {"id":"col_yamos","type":"color","label":"YamOS Accent","default":"#FF5A4E"},
-    {"id":"col_ysbase","type":"color","label":"YSBASE Accent","default":"#2DD4BF"},
-    {"id":"col_ide","type":"color","label":"ANSNEW IDE Accent","default":"#38BDF8"},
-    {"id":"col_yconnect","type":"color","label":"YConnect Accent","default":"#FF8A75"},
-    {"id":"col_web","type":"color","label":"Spid3rWeb Accent","default":"#C084FC"}
+    {"id":"film_title","type":"string","label":"Film Title","default":"YAMOS RELEASE"},
+    {"id":"event_date","type":"string","label":"Release Date","default":"2 JANUARY 2027"},
+    {"id":"greeting","type":"string","label":"New Year Greeting","default":"Happy New Year 2027"},
+    {"id":"tagline_spid3r","type":"string","label":"Spid3r Tagline","default":"One language. Four engines. Zero core dependencies."},
+    {"id":"tagline_yamos","type":"string","label":"YamOS Tagline","default":"A clean-slate headless server operating system."},
+    {"id":"tagline_ysbase","type":"string","label":"YSBASE Tagline","default":"Fast answers and power-safe records in one home."},
+    {"id":"tagline_web","type":"string","label":"Spid3rWeb Tagline","default":"Full-stack web with zero external dependencies."},
+    {"id":"tagline_studio","type":"string","label":"Spid3r Studio Tagline","default":"One codebase. Every screen. Zero runtime weight."},
+    {"id":"tagline_ide","type":"string","label":"ANSNEW IDE Tagline","default":"One private workbench for the whole ecosystem."},
+    {"id":"tagline_yconnect","type":"string","label":"YConnect Tagline","default":"Your devices. Your network. No middleman."}
   ]'
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>SIX. ONE FOUNDATION. — 2 January 2027 Launch Film</title>
+    <title>YAMOS RELEASE — 2 January 2027 &amp; Spid3r Ecosystem Film</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
@@ -29,117 +25,59 @@
         --ink: #f5f5f7;
         --sub: #c2c2cc;
         --muted: #8a8a98;
-        --line: rgba(255, 255, 255, 0.11);
-        --panel: rgba(255, 255, 255, 0.028);
         --font-display: "Inter", "Helvetica Neue", Arial, sans-serif;
         --font-mono: "JetBrains Mono", "Space Mono", Consolas, monospace;
-        --col-spid3r: #a78bfa;
-        --col-yamos: #ff5a4e;
-        --col-ysbase: #2dd4bf;
-        --col-ide: #38bdf8;
-        --col-yconnect: #ff8a75;
-        --col-web: #c084fc;
       }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: #000000;
-        font-family: var(--font-display);
-        color: var(--ink);
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: #000000; font-family: var(--font-display); color: var(--ink);
         -webkit-font-smoothing: antialiased;
       }
-      #root {
-        position: relative;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: #000000;
-      }
-      /* Full-bleed keynote stage background (masked cleanly so bottom 100px is pure #000) */
-      #stage-bg {
-        position: absolute;
-        inset: 0;
-        background: #000000;
-        z-index: 0;
-        pointer-events: none;
-      }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000000; }
+      #stage-bg { position: absolute; inset: 0; background: #000000; z-index: 0; pointer-events: none; }
       #stage-grid {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 1920px;
-        height: 980px;
+        position: absolute; left: 0; top: 0; width: 1920px; height: 980px;
         background-image:
-          linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+          linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
         background-size: 120px 120px;
-        -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 44%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0) 96%);
-        mask-image: radial-gradient(ellipse 78% 72% at 50% 44%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0) 96%);
+        -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 44%, #000 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 96%);
+        mask-image: radial-gradient(ellipse 78% 72% at 50% 44%, #000 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 96%);
       }
-      /* Pure black guard over bottom safe band (no footer rule) */
-      #bottom-safe-mask {
-        position: absolute;
-        left: 0;
-        top: 980px;
-        width: 1920px;
-        height: 100px;
-        background: #000000;
-        z-index: 50;
-        pointer-events: none;
-      }
-      .scene-host {
-        position: absolute;
-        inset: 0;
-        z-index: 10;
-      }
+      /* Permanent Rule 1: pure black bottom guard (NO footer) */
+      #bottom-safe-mask { position: absolute; left: 0; top: 980px; width: 1920px; height: 100px; background: #000000; z-index: 50; pointer-events: none; }
+      .scene-host { position: absolute; inset: 0; z-index: 10; }
     </style>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="250"
-      data-width="1920"
-      data-height="1080"
-      data-fps="30"
-    >
-      <div id="stage-bg" data-layout-ignore>
-        <div id="stage-grid"></div>
-      </div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="360" data-width="1920" data-height="1080" data-fps="30">
+      <div id="stage-bg" data-layout-ignore><div id="stage-grid"></div></div>
 
-      <!-- 11 sequential scene sub-compositions (exact 250.0s timeline) -->
-      <div id="cold" class="scene-host" data-composition-id="cold" data-composition-src="compositions/00-cold.html" data-start="0" data-duration="16" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="thesis" class="scene-host" data-composition-id="thesis" data-composition-src="compositions/01-thesis.html" data-start="16" data-duration="20" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="six" class="scene-host" data-composition-id="six" data-composition-src="compositions/02-six.html" data-start="36" data-duration="16" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="spid3r" class="scene-host" data-composition-id="spid3r" data-composition-src="compositions/03-spid3r.html" data-start="52" data-duration="24" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="yamos" class="scene-host" data-composition-id="yamos" data-composition-src="compositions/04-yamos.html" data-start="76" data-duration="26" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="ysbase" class="scene-host" data-composition-id="ysbase" data-composition-src="compositions/05-ysbase.html" data-start="102" data-duration="28" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="ide" class="scene-host" data-composition-id="ide" data-composition-src="compositions/06-ide.html" data-start="130" data-duration="24" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="yconnect" class="scene-host" data-composition-id="yconnect" data-composition-src="compositions/07-yconnect.html" data-start="154" data-duration="22" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="web" class="scene-host" data-composition-id="web" data-composition-src="compositions/08-web.html" data-start="176" data-duration="22" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="one" class="scene-host" data-composition-id="one" data-composition-src="compositions/09-one.html" data-start="198" data-duration="30" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="closing" class="scene-host" data-composition-id="closing" data-composition-src="compositions/10-closing.html" data-start="228" data-duration="22" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <!-- 14 sequential word-synced scene sub-compositions (exact 360.0s / 10800f timeline) -->
+      <div id="opening" class="scene-host" data-composition-id="opening" data-composition-src="compositions/00-opening.html" data-start="0" data-duration="18" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="origin2020" class="scene-host" data-composition-id="origin2020" data-composition-src="compositions/01-origin2020.html" data-start="18" data-duration="26" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="turning2024" class="scene-host" data-composition-id="turning2024" data-composition-src="compositions/02-turning2024.html" data-start="44" data-duration="28" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="spid3r" class="scene-host" data-composition-id="spid3r" data-composition-src="compositions/03-spid3r.html" data-start="72" data-duration="26" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="yamos" class="scene-host" data-composition-id="yamos" data-composition-src="compositions/04-yamos.html" data-start="98" data-duration="34" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="ysbase" class="scene-host" data-composition-id="ysbase" data-composition-src="compositions/05-ysbase.html" data-start="132" data-duration="30" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="web" class="scene-host" data-composition-id="web" data-composition-src="compositions/06-web.html" data-start="162" data-duration="26" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="studio" class="scene-host" data-composition-id="studio" data-composition-src="compositions/07-studio.html" data-start="188" data-duration="24" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="ide" class="scene-host" data-composition-id="ide" data-composition-src="compositions/08-ide.html" data-start="212" data-duration="26" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="yconnect" class="scene-host" data-composition-id="yconnect" data-composition-src="compositions/09-yconnect.html" data-start="238" data-duration="26" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="ecosystem" class="scene-host" data-composition-id="ecosystem" data-composition-src="compositions/10-ecosystem.html" data-start="264" data-duration="28" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="vision" class="scene-host" data-composition-id="vision" data-composition-src="compositions/11-vision.html" data-start="292" data-duration="20" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="download" class="scene-host" data-composition-id="download" data-composition-src="compositions/12-download.html" data-start="312" data-duration="28" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="closing" class="scene-host" data-composition-id="closing" data-composition-src="compositions/13-closing.html" data-start="340" data-duration="20" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
 
-      <!-- Master stereo audio bed (narration + keynote score + ducking + silence beat) -->
-      <audio id="master-audio" class="clip" data-start="0" data-duration="250" data-track-index="2" data-volume="1" src="assets/audio/final.wav"></audio>
-
-      <!-- Ensures bottom 100px band stays pure black with zero glow bleed -->
+      <audio id="master-audio" class="clip" data-start="0" data-duration="360" data-track-index="2" data-volume="1" src="assets/audio/final.wav"></audio>
       <div id="bottom-safe-mask" data-layout-ignore></div>
     </div>
 
     <script>
       const mainTl = gsap.timeline({ paused: true });
-      // Subtle ambient breathing on the blueprint grid across the full 250s runtime
-      mainTl.to("#stage-grid", { opacity: 0.9, duration: 125, ease: "sine.inOut" }, 0);
-      mainTl.to("#stage-grid", { opacity: 0.72, duration: 125, ease: "sine.inOut" }, 125);
+      mainTl.to("#stage-grid", { opacity: 0.92, duration: 180, ease: "sine.inOut" }, 0);
+      mainTl.to("#stage-grid", { opacity: 0.72, duration: 180, ease: "sine.inOut" }, 180);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = mainTl;
       mainTl.seek(0);

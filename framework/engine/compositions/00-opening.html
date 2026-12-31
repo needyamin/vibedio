@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #f5f5f7; }
+    .op-glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 62% 54% at 50% 42%, rgba(255,90,78,0.18) 0%, rgba(167,139,250,0.12) 34%, rgba(0,0,0,0) 70%),
+        radial-gradient(ellipse 38% 30% at 50% 76%, rgba(251,191,36,0.08) 0%, rgba(0,0,0,0) 68%);
+      pointer-events: none;
+    }
+    .op-spark { position: absolute; border-radius: 50%; pointer-events: none; }
+    .op-date {
+      position: absolute; left: 0; right: 0; top: 196px; text-align: center;
+      font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 20px; letter-spacing: 0.38em; color: #ff8a80;
+    }
+    .op-badge-wrap {
+      position: absolute; left: 0; right: 0; top: 256px;
+      display: flex; justify-content: center;
+    }
+    .op-badge {
+      width: 118px; height: 118px; border-radius: 28px; background: #ffffff; padding: 14px;
+      display: flex; align-items: center; justify-content: center;
+      outline: 2px solid rgba(255,90,78,0.85); outline-offset: 8px;
+      box-shadow: 0 0 60px rgba(255,90,78,0.36);
+    }
+    .op-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .op-hero-mask {
+      position: absolute; left: 100px; right: 100px; top: 416px; height: 144px;
+      overflow: hidden; display: flex; justify-content: center; align-items: center;
+    }
+    .op-hero {
+      font-size: 116px; font-weight: 300; letter-spacing: 0.04em; color: #f5f5f7;
+      text-align: center; text-shadow: 0 0 64px rgba(255,90,78,0.22);
+    }
+    .op-sub {
+      position: absolute; left: 220px; right: 220px; top: 576px; text-align: center;
+      font-size: 32px; font-weight: 300; color: #c8c8d6;
+    }
+
+    /* Keynote Launch Scrub Rail with pinned milestone ticks */
+    .op-rail-wrap {
+      position: absolute; left: 360px; top: 690px; width: 1200px; height: 120px;
+      border-radius: 20px; border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.036) 0%, rgba(255,255,255,0.012) 100%);
+      padding: 26px 48px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .op-rail-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; letter-spacing: 0.18em; color: #a8a8ba;
+    }
+    .op-rail-head strong { color: #ff8a80; font-weight: 500; }
+    .op-rail-track { position: relative; width: calc(100% - 76px); margin: 0 auto; height: 6px; border-radius: 6px; background: rgba(255,255,255,0.12); }
+    .op-rail-fill { will-change: transform, opacity;
+      position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 6px;
+      background: linear-gradient(90deg, #a78bfa 0%, #38bdf8 34%, #2dd4bf 62%, #ff5a4e 88%, #fde68a 100%);
+      transform-origin: left center;
+    }
+    .op-diamond { will-change: transform, opacity;
+      position: absolute; left: -10px; top: -7px; width: 20px; height: 20px;
+      background: #ffffff; border-radius: 4px;
+      box-shadow: 0 0 24px rgba(255,90,78,0.9), 0 0 8px #ffffff;
+    }
+    .op-pins { display: flex; justify-content: space-between; width: 100%; }
+    .op-pin { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 120px; }
+    .op-pin-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+    .op-pin.is-on .op-pin-dot { background: #ffffff; box-shadow: 0 0 14px #ff8a80; }
+    .op-pin-lbl { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; letter-spacing: 0.16em; color: #8c8ca0; }
+    .op-pin.is-on .op-pin-lbl { color: #f5f5f7; }
+  </style>
+  <div id="root" data-composition-id="opening" data-width="1920" data-height="1080">
+    <div id="op-wrap" style="position:absolute;inset:0;">
+      <div id="op-glow" class="op-glow" data-layout-ignore></div>
+      <div class="op-spark" id="op-s0" style="left:240px;top:210px;width:5px;height:5px;background:#ff8a80;box-shadow:0 0 14px #ff5a4e;" data-layout-ignore></div>
+      <div class="op-spark" id="op-s1" style="left:1640px;top:240px;width:5px;height:5px;background:#c4b5fd;box-shadow:0 0 14px #a78bfa;" data-layout-ignore></div>
+      <div class="op-spark" id="op-s2" style="left:310px;top:640px;width:4px;height:4px;background:#fde68a;box-shadow:0 0 12px #fbbf24;" data-layout-ignore></div>
+      <div class="op-spark" id="op-s3" style="left:1580px;top:620px;width:4px;height:4px;background:#38bdf8;box-shadow:0 0 12px #38bdf8;" data-layout-ignore></div>
+
+      <div id="op-date" class="op-date" data-var-text="event_date">2 JANUARY 2027</div>
+      <div class="op-badge-wrap"><div id="op-badge" class="op-badge"><img src="assets/logos/yamos.png" alt="YamOS" /></div></div>
+      <div class="op-hero-mask">
+        <div id="op-hero" class="op-hero" data-var-text="film_title" data-hold>YAMOS RELEASE</div>
+      </div>
+      <div id="op-sub" class="op-sub">Powered by the Spid3r Ecosystem · Built to Last</div>
+
+      <div id="op-rail" class="op-rail-wrap" data-layout-ignore>
+        <div class="op-rail-head"><span>LAUNCH TIMELINE</span><strong id="op-status">2020 — ORIGIN</strong></div>
+        <div class="op-rail-track">
+          <div id="op-fill" class="op-rail-fill"></div>
+          <div id="op-head" class="op-diamond"></div>
+        </div>
+        <div class="op-pins">
+          <div class="op-pin" id="op-p0"><div class="op-pin-dot"></div><span class="op-pin-lbl">2020</span></div>
+          <div class="op-pin" id="op-p1"><div class="op-pin-dot"></div><span class="op-pin-lbl">2024</span></div>
+          <div class="op-pin" id="op-p2"><div class="op-pin-dot"></div><span class="op-pin-lbl">ECOSYSTEM</span></div>
+          <div class="op-pin" id="op-p3"><div class="op-pin-dot"></div><span class="op-pin-lbl">JAN 2, 2027</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const driver = { p: 0 };
+    const pins = [0,1,2,3].map(i => document.getElementById("op-p" + i));
+    const status = document.getElementById("op-status");
+    const states = ["2020 — ORIGIN", "2024 — SPID3R BORN", "SEVEN PROJECTS UNITED", "JAN 2, 2027 — YAMOS LAUNCH"];
+    // WordBoundary cues: January second@1.31, twenty twenty seven@2.51, releasing YamOS@3.86, frustration@7.36, twenty twenty@8.09, complete ecosystem@9.94, built to last@11.00
+    let _lastKey = -1;
+    const sync = () => {
+      const t = driver.p * 17.0;
+      let idx = 0;
+      if (t >= 11.2) idx = 3;
+      else if (t >= 9.9) idx = 2;
+      else if (t >= 7.1) idx = 1;
+      if (idx !== _lastKey) { _lastKey = idx; pins.forEach((p, i) => p.classList.toggle("is-on", i <= idx)); status.textContent = states[idx]; }
+    };
+    sync();
+
+    tl.fromTo("#op-wrap", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#op-glow", { opacity: 0.45, scale: 0.85 }, { opacity: 1, scale: 1.15, duration: 7.0, ease: "power2.out" }, 0);
+    tl.fromTo("#op-date", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.75, ease: "expo.out" }, 1.0);
+    tl.fromTo("#op-badge", { opacity: 0, scale: 0.75, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: "back.out(1.4)" }, 2.2);
+    tl.fromTo("#op-hero", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 1.0, ease: "expo.out" }, 4.2);
+    tl.fromTo("#op-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 5.7);
+
+    tl.fromTo("#op-rail", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 5.9);
+    // Track usable width = 1200 - 96 - 76 = 1028
+    tl.fromTo("#op-fill", { scaleX: 0.04 }, { scaleX: 1, duration: 5.6, ease: "power2.inOut" }, 6.3);
+    tl.fromTo("#op-head", { x: 0, rotation: 45 }, { x: 1028, rotation: 45, duration: 5.6, ease: "power2.inOut" }, 6.3);
+
+    for (let i = 0; i < 4; i++) {
+      tl.fromTo("#op-s" + i, { opacity: 0, y: 18 }, { opacity: 0.8, y: -40, duration: 14.0, ease: "sine.inOut" }, 0.4 + i * 0.4);
+    }
+    tl.fromTo("#op-badge", { scale: 1 }, { scale: 1.06, duration: 2.2, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 12.2);
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 17.0, ease: "none", onUpdate: sync }, 0.0);
+    tl.to("#op-wrap", { opacity: 0, duration: 0.5, ease: "power2.in" }, 17.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["opening"] = tl;
+    tl.seek(0);
+  </script>
+</template>

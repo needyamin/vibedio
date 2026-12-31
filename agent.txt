@@ -1,31 +1,39 @@
 ================================================================================
 AI AGENT HANDOFF — HYPERFRAMES VIDEO PRODUCTION FRAMEWORK + 2 JAN 2027 FILM
 ================================================================================
-Prepared: 29 December 2026 (upgraded to HyperFrames 0.10.81 engine)
+Prepared: 31 December 2026 (YamOS Release Launch Film — 2 January 2027, 14 scenes / 360s)
 Workspace: C:/Users/needyamin/OneDrive/Desktop/VIDEO
-Brand: ANSNEW TECH. / YamOS Ecosystem
-Film title: SIX. ONE FOUNDATION.
+Brand: ANSNEW TECH. / YamOS & Spid3r Ecosystem
+Film title: YAMOS RELEASE (2 JANUARY 2027)
 Engine: HyperFrames 0.10.81 (HTML/CSS/SVG + GSAP 3.15 + parallel Chrome render)
+Default profile: yamos_release_2027 (legacy spid3r_new_year_2027 & spid3r_ecosystem_story kept in video_spec.json)
 Latest QC-passed release:
+  videos/2026-12-31/0623_YamOS_Release_2027_Film/
+    YamOS_Release_2027_Film.mp4 (49.7 MiB / 52,106,505 bytes, 360.0s, 10800f @ 30fps, 2.0s GOP, GPU drawelement capture, team voice "we" + live today Jan 2 2027)
+    SHA-256: 3e3f608d00b29a151c70bfe9d75ed9dea672793254a4a20f6ee6d522cab4d35b
+    QC: 17 passed, 0 failed, 0 skipped | hyperframes check: ok=true (0 errors, 0 lint/layout/contrast/audio/dead_stretch warnings)
+    Render time: 3m 14.0s (GPU drawelement fast capture, zero filter:blur fallback)
+Previous releases (preserved):
+  videos/2026-12-31/0522_YamOS_Release_2027_Film/
+  videos/2026-12-31/0508_YamOS_Release_2027_Film/
+  videos/2026-12-31/0450_Spid3r_Ecosystem_Origin_2027_Film/
+  videos/2026-12-31/0436_Spid3r_Ecosystem_Origin_Film/
   videos/2026-12-29/1925_YamOS_Ecosystem_Keynote_2027_Film/
-    YamOS_Ecosystem_Keynote_2027_Film.mp4 (33.2 MB, 250.0s, 7500f @ 30fps)
-    SHA-256: cbfd843c99020c33002fd49b25c4b82be87f26129c84d247fe2d65e2bb4fc109
-    QC: 17 passed, 0 failed, 0 skipped | hyperframes check: ok=true (0 errors)
-    Render time: 1m 47.8s (6 hardware-GPU workers)
 
 ================================================================================
 WHERE TO PUT THE WORK TEXT (START HERE)
 ================================================================================
   text_notes/current_video_text.md
-    The single text note to edit to make a video: 11 [scene ...] voiceover
-    blocks + 6 product taglines + title/slug metadata. Save it, then run
-    from Git Bash:
+    The single text note to edit to make a video: 12 [scene ...] voiceover
+    blocks + 7 product taglines + title/slug metadata. (The founder's verbatim
+    origin note and repo verification notes are preserved in
+    text_notes/founder_story_note.md.) Save it, then run from Git Bash:
       bash framework/scripts/video_from_text.sh
     That creates a new dated release under videos/YYYY-MM-DD/HHMM_<slug>/,
     copies the canonical HyperFrames engine into build/, injects the note into
     build/audio.py, build/index.html (data-composition-variables), and
     build/compositions/03..08-*.html, generates audio + timings, runs
-    `hyperframes check`, snapshots 11 preview PNGs, renders the 1080p MP4 with
+    `hyperframes check`, snapshots 12 preview PNGs, renders the 1080p MP4 with
     6 parallel workers, verifies frame/codec spec, and runs the 17-check QC
     suite.
 
@@ -111,20 +119,23 @@ framework/  = REUSABLE HYPERFRAMES PRODUCTION FRAMEWORK
     package.json        Convenience npm scripts (`dev`, `check`, `render`, `share`).
     SPEC.md             Design tokens, color palette, typography, shot sheet, banned defaults.
     REVIEW.md           Pre-render & post-render visual/audio review record.
-    compositions/       11 modular `<template>` sub-compositions (GSAP 3.15, Inter + JetBrains Mono):
-      00-cold.html      (  0– 16s, dur 16, lead 1.2) Horizon line, countdown ticks, hero reveal
-      01-thesis.html    ( 16– 36s, dur 20, lead 1.0) Rented ground vs 3D owned stack + sweep
-      02-six.html       ( 36– 52s, dur 16, lead 1.0) Hero 3D 6-layer stack + 6 white logo badges
-      03-spid3r.html    ( 52– 76s, dur 24, lead 1.0) Source card branching to 4 destinations
-      04-yamos.html     ( 76–102s, dur 26, lead 1.0) 4 architectural strata + rotating shield ring
-      05-ysbase.html    (102–130s, dur 28, lead 1.0) Quick-answer bars + durable records + pill cycle
-      06-ide.html       (130–154s, dur 24, lead 1.0) 5 starter cards + local workbench window
-      07-yconnect.html  (154–176s, dur 22, lead 1.0) Direct LAN PC/phone arcs + permission pills
-      08-web.html       (176–198s, dur 22, lead 1.0) 5 nested growth frames + growing parts fan
-      09-one.html       (198–228s, dur 30, lead 2.1) Silence beat -> 3D stack ignition & compression
-      10-closing.html   (228–250s, dur 22, lead 1.0) 6 aligned badges + hero title + promise
-    assets/logos/       6 official unmodified logos extracted from assets.js + web.svg:
-      spid3r.png, yamos.png, ysbase.png, ansnew.png, yconnect.png, studio.png, web.svg
+    compositions/       14 modular `<template>` sub-compositions (GSAP 3.15, Inter + JetBrains Mono, bespoke slider UIs):
+      00-opening.html     (  0– 18s, dur 18, lead 1.0) Keynote launch scrub rail, YAMOS RELEASE · 2 JAN 2027
+      01-origin2020.html  ( 18– 44s, dur 26, lead 1.0) 3-stop failure stepper + breakage cues
+      02-turning2024.html ( 44– 72s, dur 28, lead 1.0) Sliding decision toggle + Spid3r shockwave
+      03-spid3r.html      ( 72– 98s, dur 26, lead 1.0) 4-segment backend selector dock + Bezier flow
+      04-yamos.html       ( 98–132s, dur 34, lead 1.0) HEADLINE: 6-step installer rail + vertical OS elevator
+      05-ysbase.html      (132–162s, dur 30, lead 1.0) DEDICATED YSBASE: 4-mode dock + dual-gauge meters
+      06-web.html         (162–188s, dur 26, lead 1.0) 5-notch graduated growth meter (L1..L5)
+      07-studio.html      (188–212s, dur 24, lead 1.0) 3-viewport adaptive morph dock (Web/Desktop/Mobile)
+      08-ide.html         (212–238s, dur 26, lead 1.0) 5-step wizard stepper + latest 1024px ANSNEW IDE logo
+      09-yconnect.html    (238–264s, dur 26, lead 1.0) 4-channel LAN console + zero cloud relay
+      10-ecosystem.html   (264–292s, dur 28, lead 1.8) Silence beat -> vertical 7-layer elevation rail
+      11-vision.html      (292–312s, dur 20, lead 1.0) Endurance horizon timeline + 3 pillars
+      12-download.html    (312–338s, dur 26, lead 1.0) 7-stop GitHub Releases checkmark rail (YamOS first!)
+      13-closing.html     (338–360s, dur 22, lead 1.0) YamOS hero center + 7 latest badges + Happy New Year 2027
+    assets/logos/       7 official unmodified logos (PNG + SVG):
+      spid3r.png, web.svg, studio_icon.svg, ansnew.png, yconnect.png, yamos.png, ysbase.png, studio.png
     assets.js           Legacy base64 PNG logo map (kept for compatibility; do NOT delete).
     audio.py            Generates edge_tts narration + stereo-widened keynote score + subtle
                         air-whoosh transitions (silent before `one`), peak-limits <= -1.2 dBFS,

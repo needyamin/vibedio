@@ -1,0 +1,177 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #f5f5f7; }
+    .t24-glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 48% 50% at 24% 34%, rgba(56,189,248,0.16) 0%, rgba(0,0,0,0) 68%),
+        radial-gradient(ellipse 54% 58% at 74% 52%, rgba(167,139,250,0.24) 0%, rgba(0,0,0,0) 70%);
+      pointer-events: none;
+    }
+    .t24-head { position: absolute; left: 140px; top: 76px; width: 1180px; }
+    .t24-kicker { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 18px; letter-spacing: 0.28em; color: #a78bfa; margin-bottom: 10px; }
+    .t24-year-row { display: flex; align-items: baseline; gap: 32px; }
+    .t24-year { font-size: 104px; font-weight: 300; letter-spacing: -0.04em; color: #f5f5f7; line-height: 1; }
+    .t24-title { font-size: 52px; font-weight: 300; color: #d8d8e4; }
+    .t24-sub { margin-top: 12px; font-size: 29px; font-weight: 300; color: #b4b4c4; }
+
+    /* Split-State Decision Toggle Switch */
+    .t24-toggle {
+      position: absolute; right: 140px; top: 118px; width: 472px; height: 64px;
+      border-radius: 999px; border: 1.4px solid rgba(167,139,250,0.38);
+      background: rgba(14,12,24,0.92); padding: 6px;
+      display: flex; align-items: center;
+    }
+    .t24-tknob { will-change: transform, opacity;
+      position: absolute; left: 6px; top: 6px; width: 228px; height: 50px; border-radius: 999px;
+      background: linear-gradient(90deg, #6d28d9, #a78bfa);
+      box-shadow: 0 0 28px rgba(167,139,250,0.55);
+    }
+    .t24-topt {
+      position: relative; z-index: 2; flex: 1; text-align: center;
+      font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; letter-spacing: 0.14em; color: #d4d4e4;
+      white-space: nowrap;
+    }
+    .t24-topt.is-on { color: #ffffff; font-weight: 500; }
+
+    .t24-stage { position: absolute; left: 140px; top: 374px; width: 1640px; height: 400px; display: flex; align-items: center; gap: 44px; }
+    .t24-left {
+      width: 680px; height: 380px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.036) 0%, rgba(255,255,255,0.012) 100%);
+      padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .t24-card-k { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 15px; letter-spacing: 0.22em; color: #9a9aac; }
+    .t24-chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+    .t24-chip {
+      height: 68px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.03); display: flex; align-items: center; gap: 12px; padding: 0 20px;
+      font-size: 19px; color: #d4d4e0;
+    }
+    .t24-note { font-size: 21px; font-weight: 300; color: #b4b4c4; }
+    .t24-arrow { width: 140px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .t24-arrow-txt { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 13px; letter-spacing: 0.16em; color: #a78bfa; text-align: center; }
+
+    .t24-right {
+      position: relative; flex: 1; height: 380px; border-radius: 22px;
+      border: 1.8px solid rgba(167,139,250,0.72);
+      background: linear-gradient(180deg, rgba(167,139,250,0.14) 0%, rgba(167,139,250,0.03) 100%);
+      padding: 40px 48px; display: flex; align-items: center; gap: 46px;
+      box-shadow: 0 0 70px rgba(167,139,250,0.18);
+    }
+    .t24-ring {
+      position: absolute; left: 48px; top: 100px; width: 180px; height: 180px;
+      border-radius: 40px; border: 2px solid rgba(167,139,250,0.75); pointer-events: none;
+    }
+    .t24-badge {
+      position: relative; z-index: 2; width: 180px; height: 180px; flex-shrink: 0; border-radius: 38px;
+      background: #ffffff; padding: 24px; display: flex; align-items: center; justify-content: center;
+      outline: 2.2px solid rgba(167,139,250,0.92); outline-offset: 10px;
+      box-shadow: 0 0 64px rgba(167,139,250,0.36);
+    }
+    .t24-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .t24-rcopy { display: flex; flex-direction: column; gap: 14px; }
+    .t24-rk { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 16px; letter-spacing: 0.24em; color: #a78bfa; }
+    .t24-rt { font-size: 64px; font-weight: 300; color: #f5f5f7; letter-spacing: -0.03em; line-height: 1.04; }
+    .t24-rs { font-size: 23px; font-weight: 300; color: #d0d0de; line-height: 1.4; }
+
+    .t24-pillars { position: absolute; left: 140px; top: 822px; width: 1640px; display: flex; gap: 36px; }
+    .t24-pil { flex: 1; border-left: 3px solid #a78bfa; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+    .t24-pil-t { font-size: 28px; font-weight: 500; color: #f5f5f7; }
+    .t24-pil-s { font-size: 18px; color: #a8a8b8; }
+  </style>
+  <div id="root" data-composition-id="turning2024" data-width="1920" data-height="1080">
+    <div id="t24-wrap" style="position:absolute;inset:0;">
+      <div class="t24-glow" data-layout-ignore></div>
+      <div id="t24-head" class="t24-head">
+        <div class="t24-kicker">THE TURNING POINT</div>
+        <div class="t24-year-row"><div class="t24-year">2024</div><div class="t24-title">An operating system spark</div></div>
+        <div class="t24-sub">New intelligent assistants met the same fragmented dependency wall.</div>
+      </div>
+
+      <div id="t24-toggle" class="t24-toggle" data-layout-ignore>
+        <div id="t24-tknob" class="t24-tknob"></div>
+        <span id="t24-to0" class="t24-topt is-on">MANY TOOLS</span>
+        <span id="t24-to1" class="t24-topt">ONE LANGUAGE</span>
+      </div>
+
+      <div class="t24-stage">
+        <div id="t24-left" class="t24-left">
+          <div class="t24-card-k">THE OLD REQUIREMENT</div>
+          <div class="t24-chip-grid">
+            <div class="t24-chip" id="t24-c0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#8e8ea4" stroke-width="1.8"/></svg><span>One corner · Low level</span></div>
+            <div class="t24-chip" id="t24-c1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#8e8ea4" stroke-width="1.8"/></svg><span>Another · Services</span></div>
+            <div class="t24-chip" id="t24-c2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 18H3L12 3z" stroke="#8e8ea4" stroke-width="1.8"/></svg><span>Another · Web UI</span></div>
+            <div class="t24-chip" id="t24-c3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M12 4v16" stroke="#8e8ea4" stroke-width="1.8"/></svg><span>Extra Runtimes</span></div>
+          </div>
+          <div class="t24-note">Different runtimes, conflicting packages, same fragile trap.</div>
+        </div>
+
+        <div id="t24-arr" class="t24-arrow" data-layout-ignore>
+          <svg width="108" height="36" viewBox="0 0 108 36" fill="none">
+            <path d="M 4 18 H 96" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M 84 6 L 98 18 L 84 30" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="t24-arrow-txt">TURNING<br/>POINT</div>
+        </div>
+
+        <div id="t24-right" class="t24-right">
+          <div id="t24-ring" class="t24-ring" data-layout-ignore></div>
+          <div id="t24-badge" class="t24-badge"><img src="assets/logos/spid3r.png" alt="Spid3r" /></div>
+          <div class="t24-rcopy">
+            <div class="t24-rk">ONE LANGUAGE FOR ALL</div>
+            <div class="t24-rt">Spid3r</div>
+            <div class="t24-rs">Instead of adapting to limits, design one language built to stand on its own.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t24-pillars">
+        <div id="t24-p0" class="t24-pil"><div class="t24-pil-t">Started as learning</div><div class="t24-pil-s">An operating system from scratch</div></div>
+        <div id="t24-p1" class="t24-pil"><div class="t24-pil-t">AI-era confidence</div><div class="t24-pil-s">Intelligent assistants sparked momentum</div></div>
+        <div id="t24-p2" class="t24-pil"><div class="t24-pil-t">A clear decision</div><div class="t24-pil-s">One unified language instead of many</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const driver = { p: 0 };
+    const to0 = document.getElementById("t24-to0"), to1 = document.getElementById("t24-to1");
+    // WordBoundary cues: operating system@2.91, intelligent assistants@5.87, exact same trap@10.30, tools@14.20, runtimes@14.97, dependencies@15.99, turning point@17.50, Spid3r@21.79
+    let _lastKey = null;
+    const sync = () => {
+      const t = driver.p * 27.0;
+      const on = t >= 17.6;
+      if (on !== _lastKey) { _lastKey = on; to0.classList.toggle("is-on", !on); to1.classList.toggle("is-on", on); }
+    };
+    sync();
+
+    tl.fromTo("#t24-wrap", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#t24-head", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.85, ease: "expo.out" }, 0.2);
+    tl.fromTo("#t24-toggle", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 1.2);
+    tl.fromTo("#t24-left", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 2.2);
+    tl.fromTo("#t24-p0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 2.9);
+    tl.fromTo("#t24-p1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 5.8);
+
+    tl.fromTo("#t24-left", { scale: 1 }, { scale: 1.018, duration: 2.4, ease: "sine.inOut", immediateRender: false }, 7.6);
+    tl.to("#t24-left", { scale: 1, duration: 1.6, ease: "sine.inOut" }, 10.1);
+    for (let i = 0; i < 4; i++) {
+      tl.fromTo("#t24-c" + i, { opacity: 0, y: 12 }, { opacity: 0.45, y: 0, duration: 0.45, ease: "power2.out" }, 8.9 + i * 0.7);
+      tl.fromTo("#t24-c" + i, { opacity: 0.45 }, { opacity: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, 12.0 + i * 0.95);
+    }
+
+    // Physical sliding pill switch flips on "turning point@17.50"!
+    tl.fromTo("#t24-tknob", { x: 0 }, { x: 232, duration: 0.6, ease: "expo.out" }, 17.45);
+    tl.fromTo("#t24-arr", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.65, ease: "expo.out" }, 17.3);
+    tl.to("#t24-left", { opacity: 0.36, duration: 1.1, ease: "power2.inOut" }, 17.5);
+    tl.fromTo("#t24-right", { opacity: 0, scale: 0.9, x: 34 }, { opacity: 1, scale: 1, x: 0, duration: 0.95, ease: "expo.out" }, 18.6);
+    tl.fromTo("#t24-badge", { scale: 0.78, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.85, ease: "back.out(1.6)" }, 21.35);
+    tl.fromTo("#t24-ring", { opacity: 0.88, scale: 1 }, { opacity: 0, scale: 1.75, duration: 1.2, ease: "expo.out" }, 21.75);
+    tl.fromTo("#t24-p2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 21.6);
+    tl.to("#t24-badge", { scale: 1.04, duration: 2.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 23.0);
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 27.0, ease: "none", onUpdate: sync }, 0.0);
+    tl.to("#t24-wrap", { opacity: 0, duration: 0.45, ease: "power2.in" }, 27.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["turning2024"] = tl;
+    tl.seek(0);
+  </script>
+</template>

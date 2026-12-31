@@ -1,40 +1,32 @@
-# SPEC.md — SIX. ONE FOUNDATION. (HyperFrames Keynote Edition)
+# YAMOS RELEASE — 2 January 2027 & Spid3r Ecosystem Film (`SPEC.md`)
 
-**Film:** `SIX. ONE FOUNDATION.` — ANSNEW TECH. / YamOS Ecosystem Launch Film (2 January 2027)
-**Format:** 1920 × 1080, 30 fps, 250.0 s (7500 frames), 11 scenes, H.264 (`yuv420p`) + AAC 48 kHz stereo
-**Engine:** HyperFrames (`index.html` + 11 modular `<template>` sub-compositions in `compositions/`)
+**Format:** 1920×1080 @ 30 fps · H.264 (`yuv420p`) + AAC 48 kHz stereo · **Exact duration:** `360.00 s` (`6:00`, `10,800` frames)  
+**Concept:** [yamos_release_concept_2027.md](../../text_notes/yamos_release_concept_2027.md)  
+**Engine:** HyperFrames (`0.10.81`) with 14 modular `<template>` sub-compositions under `compositions/`  
+**Voice & Sync:** `edge-tts` (`en-US-AndrewMultilingualNeural`) with exact **`WordBoundary`** timestamps (`audio/word_timings.json`, embedded in `timings.js`)  
+**No-Footer Guard (Permanent Rule 1):** `#bottom-safe-mask` locks `y: 980..1080` to pure `#000000` on every frame of every scene.
 
-## 1. Non-Negotiable Rules
-- **ZERO FOOTER (Permanent Rule 1):** `y: 980..1080` is pure `#000000` in every frame of every scene. No counters, progress bars, hairlines, branding, URLs, or fine print.
-- **Plain-Language Copy (Rule 2):** Exact 11 voiceover lines and 6 product taglines from `text_notes/current_video_text.md`. Zero banned technical terms, version numbers, benchmarks, or named product comparisons.
-- **Official Unmodified Logos:** All 6 logos (`spid3r.png`, `yamos.png`, `ysbase.png`, `ansnew.png`, `yconnect.png`, `web.svg`) displayed inside identical white rounded-square badges (`border-radius: 20%`).
-- **Voiceover:** `en-US-AndrewNeural`, rate `+2%`, pitch `-2Hz`, no pitch-shift stretch, deliberate silence beat (`-0.85 s`) before Scene 09 (`one`).
+---
 
-## 2. Visual System (Tokens)
-- Ground: `#000000` with subtle center-masked architectural grid (`rgba(255,255,255,0.032)`), zero horizontal banding.
-- Ink: `#F5F5F7` (primary), `#C4C4CE` (secondary), `#8E8E9A` (muted label, AA+ contrast on black).
-- Fonts (HyperFrames bundled): `Inter` (300/400/500/600/700) for display/body; `JetBrains Mono` (400/500) for uppercase roles and micro-labels.
-- Product accents: Spid3r `#A78BFA`, YamOS `#FF5A4E`, YSBASE `#2DD4BF`, ANSNEW IDE `#38BDF8`, YConnect `#FF8A75`, Spid3rWeb `#C084FC`.
-- Safe layout: `140px` left/right gutters (`x: 140..1780`), content bottom capped at `y <= 925`.
+## 14-Scene Timeline & Bespoke Slider Controls (`360.0 s`)
 
-## 3. Scene Map (250.0 s Exact)
-| # | File | ID | Start | Dur | Lead | Signature Visual |
-|---|------|----|-------|-----|------|------------------|
-| 00 | `compositions/00-cold.html` | `cold` | 0 | 16s | 1.2s | Horizon line draw + caret, 24-tick countdown collapsing to luminous node, hero title reveal, 6 accent dots |
-| 01 | `compositions/01-thesis.html` | `thesis` | 16 | 20s | 1.0s | Staggered thesis headlines, "Rented Ground" lock card vs. illuminated 3D 6-layer glass stack + light sweep |
-| 02 | `compositions/02-six.html` | `six` | 36 | 16s | 1.0s | Hero 3D isometric 6-layer foundation stack with rising axis pulse + 6 official logo badges + focus transition to Spid3r |
-| 03 | `compositions/03-spid3r.html` | `spid3r` | 52 | 24s | 1.0s | Source idea card branching via animated dashed SVG Bezier paths & glowing packets to 4 destination cards |
-| 04 | `compositions/04-yamos.html` | `yamos` | 76 | 26s | 1.0s | 4 architectural glass strata with glowing capability node graph on protection layer + rotating orbital shield ring |
-| 05 | `compositions/05-ysbase.html` | `ysbase` | 102 | 28s | 1.0s | Animated quick-answer columns, live transfer stream to 3 durable record bars, FAST/SAFE/BOTH active pill cycle |
-| 06 | `compositions/06-ide.html` | `ide` | 130 | 24s | 1.0s | 5 project starter cards morphing focus into clean glass workbench window with live typing cursor & local privacy pill |
-| 07 | `compositions/07-yconnect.html` | `yconnect` | 154 | 22s | 1.0s | Private network dashed boundary linking PC & phone with dual curved packet streams, dissolving crossed-out cloud, permission pills |
-| 08 | `compositions/08-web.html` | `web` | 176 | 22s | 1.0s | 5 nested translucent growth frames + one-site-to-growing-parts Bezier fan + 3 plain value callouts |
-| 09 | `compositions/09-one.html` | `one` | 198 | 30s | 2.1s | Silence beat -> "One more thing." -> Full 3D 6-layer stack igniting bottom-to-top with traveling core pulse, callout cards, stack compression |
-| 10 | `compositions/10-closing.html` | `closing` | 228 | 22s | 1.0s | All 6 official white badges aligned above crisp luminous hero title, event date, and open-foundation promise |
+| # | Composition | Window | Dur | Theme | Bespoke Animated Slider UI |
+|---|---|---|---|---|---|
+| 00 | `00-opening.html` | `0–18s` | 18s | Crimson / Violet / Gold | Keynote launch scrub rail (`2020 · 2024 · ECOSYSTEM · JAN 2, 2027`) + diamond playhead |
+| 01 | `01-origin2020.html` | `18–44s` | 26s | Coral / Amber | 3-stop failure stepper (`01 External Stack → 02 Deprecated → 03 Breakage`) |
+| 02 | `02-turning2024.html` | `44–72s` | 28s | Violet / Sky | Split-state sliding decision toggle (`MANY TOOLS ↔ ONE LANGUAGE`) |
+| 03 | `03-spid3r.html` | `72–98s` | 26s | Violet `#a78bfa` | 4-segment backend selector dock (`Interpreter | Bytecode | Native | Browser`) |
+| 04 | `04-yamos.html` | `98–132s` | 34s | Crimson `#ff5a4e` | **HEADLINE:** 6-step installer rail + calibrated vertical OS elevator scale |
+| 05 | `05-ysbase.html` | `132–162s` | 30s | Teal `#2dd4bf` | **DEDICATED YSBASE:** 4-mode segmented control + animated dual-gauge meters |
+| 06 | `06-web.html` | `162–188s` | 26s | Orchid `#c084fc` | 5-notch graduated growth meter (`L1 Tiny → L5 Platform`) |
+| 07 | `07-studio.html` | `188–212s` | 24s | Cyan `#00c8ff` | 3-viewport adaptive morph dock (`Web | Desktop | Mobile`) |
+| 08 | `08-ide.html` | `212–238s` | 26s | Sky `#38bdf8` | 5-step connected wizard stepper + **latest 1024px ANSNEW IDE logo** |
+| 09 | `09-yconnect.html` | `238–264s` | 26s | Coral `#ff8a75` | 4-channel LAN action console (`Files | Remote | Screen | Power`) |
+| 10 | `10-ecosystem.html` | `264–292s` | 28s | Full spectrum | Hard silence cut (`-0.85s`) → vertical 7-layer elevation rail |
+| 11 | `11-vision.html` | `292–312s` | 20s | Gold / Violet | Endurance horizon timeline (`TODAY · YEARS · DECADES · ENDURING`) |
+| 12 | `12-download.html` | `312–340s` | 28s | Sky / Teal / Crimson | 7-stop GitHub Releases + **Microsoft Store** (`Spid3r`, `YSBASE`, `YConnect`) checkmark rail |
+| 13 | `13-closing.html` | `340–360s` | 20s | Crimson / Gold / Violet | YamOS centered hero badge + 7 latest badges + **`Happy New Year 2027`** |
 
-## 4. BANNED by Default
-- Any bottom footer bar, progress indicator, slide counter, hairline, or URL.
-- Flat rectangular radial glow fill boxes that cause horizontal banding on `#000000`.
-- Banned technical terms or named competitor comparisons (`quality_rules.json`).
-- Generic identical fade+slide-up on every title; frozen static stretches > 3 s.
-- `gsap.from()` inside sub-compositions (use `gsap.fromTo()` for seek-safe determinism).
+## Brand Assets
+
+All 7 official unmodified brand marks live inside `assets/logos/` (`spid3r.png`, `yamos.png`, `ysbase.png`, `web.svg`, `studio_icon.svg`, `ansnew.png` updated 2026-12-29 from `IDE/public/company_logo.png` 261 KB, `yconnect.png`).

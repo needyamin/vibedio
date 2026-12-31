@@ -1,0 +1,102 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #f5f5f7; }
+    .vs-glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 56% 48% at 50% 42%, rgba(251,191,36,0.12) 0%, rgba(167,139,250,0.08) 40%, rgba(0,0,0,0) 72%);
+      pointer-events: none;
+    }
+    .vs-kicker { position: absolute; left: 0; right: 0; top: 126px; text-align: center; font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 19px; letter-spacing: 0.34em; color: #fbbf24; }
+    .vs-quote { position: absolute; left: 170px; right: 170px; top: 206px; text-align: center; font-size: 62px; font-weight: 300; line-height: 1.28; letter-spacing: -0.02em; color: #f5f5f7; }
+    .vs-quote em { font-style: normal; color: #fde68a; }
+    .vs-sub { position: absolute; left: 260px; right: 260px; top: 414px; text-align: center; font-size: 30px; font-weight: 300; line-height: 1.45; color: #b8b8c8; }
+
+    /* Notched Endurance Horizon Timeline */
+    .vs-horizon-box {
+      position: absolute; left: 320px; top: 536px; width: 1280px; height: 92px;
+      border-radius: 18px; border: 1px solid rgba(251,191,36,0.28);
+      background: rgba(18,16,12,0.82); padding: 20px 44px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .vs-track { position: relative; width: 100%; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.14); }
+    .vs-fill { will-change: transform, opacity; position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 4px; background: linear-gradient(90deg, #a78bfa, #fbbf24, #fde68a); transform-origin: left center; }
+    .vs-thumb { will-change: transform, opacity; position: absolute; left: -10px; top: -8px; width: 20px; height: 20px; border-radius: 50%; background: #fde68a; box-shadow: 0 0 24px rgba(251,191,36,0.9); }
+    .vs-marks { display: flex; justify-content: space-between; font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; letter-spacing: 0.16em; color: #a8a494; }
+    .vs-marks span.is-on { color: #fde68a; }
+
+    .vs-cards { position: absolute; left: 160px; top: 672px; width: 1600px; height: 184px; display: flex; gap: 32px; }
+    .vs-card {
+      flex: 1; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.012) 100%);
+      padding: 28px 30px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .vs-card-top { display: flex; align-items: center; justify-content: space-between; }
+    .vs-card-k { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; letter-spacing: 0.18em; color: #fbbf24; }
+    .vs-card-t { font-size: 28px; font-weight: 500; color: #f5f5f7; }
+    .vs-card-s { font-size: 17px; color: #a8a8ba; }
+  </style>
+  <div id="root" data-composition-id="vision" data-width="1920" data-height="1080">
+    <div id="vs-wrap" style="position:absolute;inset:0;">
+      <div class="vs-glow" data-layout-ignore></div>
+      <div id="vs-k" class="vs-kicker">THE VISION</div>
+      <div id="vs-q" class="vs-quote">Build software developers can <em>rely on</em> —<br/>long after trends fade.</div>
+      <div id="vs-sub" class="vs-sub">Continuing to work regardless of whether its original creators move on or stop maintaining it.</div>
+
+      <div id="vs-box" class="vs-horizon-box" data-layout-ignore>
+        <div class="vs-track"><div id="vs-fill" class="vs-fill"></div><div id="vs-thumb" class="vs-thumb"></div></div>
+        <div class="vs-marks">
+          <span id="vs-m0" class="is-on">TODAY</span>
+          <span id="vs-m1">YEARS AHEAD</span>
+          <span id="vs-m2">DECADES</span>
+          <span id="vs-m3">BUILT TO ENDURE</span>
+        </div>
+      </div>
+
+      <div class="vs-cards">
+        <div id="vs-c0" class="vs-card">
+          <div class="vs-card-top"><span class="vs-card-k">PILLAR 01</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#fbbf24" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <div><div class="vs-card-t">Stable Foundations</div><div class="vs-card-s">No surprise breakage from upstream churn</div></div>
+        </div>
+        <div id="vs-c1" class="vs-card">
+          <div class="vs-card-top"><span class="vs-card-k">PILLAR 02</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fbbf24" stroke-width="1.8"/><polyline points="12 7 12 12 15 15" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <div><div class="vs-card-t">Built to Last</div><div class="vs-card-s">Designed to keep running for decades</div></div>
+        </div>
+        <div id="vs-c2" class="vs-card">
+          <div class="vs-card-top"><span class="vs-card-k">PILLAR 03</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="11" width="16" height="10" rx="2" stroke="#fbbf24" stroke-width="1.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#fbbf24" stroke-width="1.8"/></svg></div>
+          <div><div class="vs-card-t">Full Ownership</div><div class="vs-card-s">Your stack, your rules, your peace of mind</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const driver = { p: 0 };
+    const ms = [0,1,2,3].map(i => document.getElementById("vs-m" + i));
+    let _lastKey = -1;
+    const sync = () => {
+      const t = driver.p * 19.0;
+      const idx = t < 5.5 ? 0 : t < 7.8 ? 1 : t < 10.2 ? 2 : 3;
+      if (idx !== _lastKey) { _lastKey = idx; ms.forEach((m, i) => m.classList.toggle("is-on", i <= idx)); }
+    };
+    sync();
+
+    tl.fromTo("#vs-wrap", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#vs-k", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.35);
+    tl.fromTo("#vs-q", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.0, ease: "expo.out" }, 1.6);
+    tl.fromTo("#vs-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" }, 8.2);
+    tl.fromTo("#vs-box", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 4.0);
+    // Usable width = 1280 - 88 = 1192
+    tl.fromTo("#vs-fill", { scaleX: 0.04 }, { scaleX: 1, duration: 7.4, ease: "power2.inOut" }, 4.2);
+    tl.fromTo("#vs-thumb", { x: 0 }, { x: 1192, duration: 7.4, ease: "power2.inOut" }, 4.2);
+
+    tl.fromTo("#vs-c0", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 4.2);
+    tl.fromTo("#vs-c1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 6.9);
+    tl.fromTo("#vs-c2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 10.9);
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 19.0, ease: "none", onUpdate: sync }, 0.0);
+    tl.to("#vs-wrap", { opacity: 0, duration: 0.45, ease: "power2.in" }, 19.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["vision"] = tl;
+    tl.seek(0);
+  </script>
+</template>

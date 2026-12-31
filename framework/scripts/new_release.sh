@@ -8,7 +8,7 @@ SLUG="${1:-}"
 shift || true
 DATE="$(date +%Y-%m-%d)"
 TIME="$(date +%H%M)"
-PROFILE="keynote_2027"
+PROFILE="yamos_release_2027"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in

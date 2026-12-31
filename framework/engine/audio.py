@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Narration + original restrained keynote score for 'SIX. ONE FOUNDATION.' (4:10).
+"""Narration (with exact WordBoundary timestamps) + stereo keynote score for
+'SPID3R ECOSYSTEM' (5:30 / 330s, Happy New Year 2027 Edition).
 Natural en-US-AndrewNeural voice, no pitch-shift time stretch.
-Emits audio/final.wav, assets/audio/final.wav (for HyperFrames), timings.js, env.js, transcript.txt.
+Emits: audio/final.wav, assets/audio/final.wav, audio/word_timings.json,
+       timings.js (with word timings), env.js, transcript.txt.
 """
-import os, sys, json, shutil, subprocess, wave
+import asyncio, os, sys, json, shutil, subprocess, wave
 import numpy as np
+import edge_tts
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 AUD = os.path.join(ROOT, "audio")
@@ -15,31 +18,55 @@ os.makedirs(HF_AUD, exist_ok=True)
 LEGACY_FF = r"C:/Users/needyamin/AppData/Local/Media Downloader/ffmpeg/ffmpeg.exe"
 FF = shutil.which("ffmpeg") or (LEGACY_FF if os.path.exists(LEGACY_FF) else "ffmpeg")
 SR, FPS = 48000, 30
+VOICE = "en-US-AndrewNeural"
+RATE = "+2%"
+PITCH = "-2Hz"
 
 SCENES = [
-    {"id":"cold",     "dur":16, "lead":1.2, "chapter":"00 / A QUESTION OF GROUND",
-     "text":"On the second of January, we are sharing something we have built from the ground up. Six free, open projects. One foundation you can call your own."},
-    {"id":"thesis",   "dur":20, "lead":1.0, "chapter":"01 / OWN THE GROUND",
-     "text":"Today, most software is built on borrowed ground. You subscribe, you trust someone else's systems, and hope the rules and the price stay the same. What if the whole foundation belonged to the people who use it?"},
-    {"id":"six",      "dur":16, "lead":1.0, "chapter":"02 / SIX. ONE FOUNDATION.",
-     "text":"Six open projects. Each with one clear job. Together, they make one complete place to create, run, store, connect, and share. Six. One foundation."},
-    {"id":"spid3r",   "dur":24, "lead":1.0, "chapter":"03 / REVEAL 01 - SPID3R",
-     "text":"First, Spid3r. It is a language — a way to give instructions to a computer. One set of instructions works for websites, everyday tools, and more. It catches common mistakes early, and it can even build itself. We made it so creating software begins with a tool that belongs to everyone who uses it."},
-    {"id":"yamos",    "dur":26, "lead":1.0, "chapter":"04 / REVEAL 02 - YAMOS",
-     "text":"Software needs somewhere to live. That is YamOS — the operating system that wakes up a computer and looks after everything on it. It gives your work a private, dependable place to run, protects it from the moment the machine starts, and recovers safely when something goes wrong. We made it so your work stands on a foundation you own, not rent."},
-    {"id":"ysbase",   "dur":28, "lead":1.0, "chapter":"05 / REVEAL 03 - YSBASE",
-     "text":"Every organization has information it cannot afford to lose. YSBASE is where that information lives. It keeps answers close at hand when speed matters, and records safe for the long term — in one place, rather than two separate systems. Even if the power fails, your records stay intact. We made it so your data has one honest home that is fast and dependable."},
-    {"id":"ide",      "dur":24, "lead":1.0, "chapter":"06 / REVEAL 04 - ANSNEW IDE",
-     "text":"All of it comes together in ANSNEW IDE — one workbench for the whole journey. You start a project, shape it, see it run, and finish it, without juggling separate tools. A helpful assistant runs right on your own computer, so your ideas stay private. We made it so building feels simple."},
-    {"id":"yconnect", "dur":22, "lead":1.0, "chapter":"07 / REVEAL 05 - YCONNECT",
-     "text":"Your computer and your phone should work together easily. YConnect connects them directly over your own network. Move files, see your screen, control your computer, manage its power — no online service in the middle. You choose what each device may do. We made it so your devices stay yours."},
-    {"id":"web",      "dur":22, "lead":1.0, "chapter":"08 / REVEAL 06 - SPID3RWEB",
-     "text":"When you are ready to share, Spid3rWeb takes your work to the world. It turns an idea into a website or an online service. Start small, add only what you need, and grow without starting over. We made it so going online is simple, and you pay only for what you use."},
-    {"id":"one",      "dur":30, "lead":2.1, "chapter":"09 / ONE MORE THING",
-     "text":"One more thing. All six, working together as one. The language gives it shape. The foundation runs it. The memory keeps it. The workbench brings it together. The web shares it with the world. And your devices connect to it. Not six separate tools. One complete foundation, built to be understood, changed, and owned."},
-    {"id":"closing",  "dur":22, "lead":1.0, "chapter":"10 / SIX. ONE FOUNDATION.",
-     "text":"Six free, open projects. One independent foundation. Built in the open, for anyone who wants software they can truly call their own. January the second, 2027. See you there."},
+    {"id":"opening",     "dur":18, "lead":1.0, "chapter":"00 / YAMOS RELEASE",
+     "text":"Today, January second, twenty twenty seven, we are releasing YamOS — the capstone of a journey that began with one frustration in twenty twenty, and grew into one complete ecosystem built to last."},
+    {"id":"origin2020",  "dur":26, "lead":1.0, "chapter":"01 / 2020 - DEPENDENCIES",
+     "text":"It all started in twenty twenty, when we began learning web programming. Countless frameworks, tools, and external dependencies powered every project. Over time, many became deprecated or abandoned, causing software to break, crash, or stop working unexpectedly — leaving developers with little control over the foundation they relied on."},
+    {"id":"turning2024", "dur":28, "lead":1.0, "chapter":"02 / 2024 - TURNING POINT",
+     "text":"In twenty twenty four, we started an operating system project to learn from scratch, while new intelligent assistants gave us fresh confidence. Yet building a system exposed the exact same trap — every language fit one corner, demanding more tools, runtimes, and dependencies. That was the turning point. Instead of adapting to limits, we designed our own language: Spid3r."},
+    {"id":"spid3r",      "dur":26, "lead":1.0, "chapter":"03 / SPID3R",
+     "text":"Spid3r unites one clear language with four execution engines: an interpreter, a fast bytecode engine, standalone native programs, and a browser target. Switch engines while keeping the exact same code. With zero core dependencies, a rich built-in library, and a compiler that builds itself, Spid3r forms the independent foundation beneath everything we ship."},
+    {"id":"yamos",       "dur":34, "lead":1.0, "chapter":"04 / YAMOS RELEASE",
+     "text":"And today, our headline release — January second, twenty twenty seven: YamOS. A clean-slate headless server operating system designed to run on ground you truly own. On top of a minimal pure-integer core, its key kernel subsystems, system services, and command-line tools are built with Spid3r. It ships with a guided six-step installer, encrypted storage by default, strong isolation, and reliable recovery — ready for real server work without bloat."},
+    {"id":"ysbase",      "dur":30, "lead":1.0, "chapter":"05 / YSBASE",
+     "text":"Every server needs a dependable home for its data, so YamOS pairs directly with YSBASE — our unified database engine written in Spid3r with zero external runtime dependencies. Instead of splitting your work across separate systems, YSBASE combines fast temporary answers, power-safe long-term records, and compressed analytics inside one single binary. It even includes a visual control panel and a built-in browser manager so anyone can run, inspect, and trust their data effortlessly."},
+    {"id":"web",         "dur":26, "lead":1.0, "chapter":"06 / SPID3RWEB",
+     "text":"For building on the web, we created Spid3rWeb — a full-stack framework written in Spid3r with zero external dependencies. Routing, data models, validation, sessions, views, and live links all come built in. Five layered entrypoints let you start with a tiny service and grow into a complete platform without ever starting over."},
+    {"id":"studio",      "dur":24, "lead":1.0, "chapter":"07 / SPID3R STUDIO",
+     "text":"Next came Spid3r Studio, a cross-platform application builder written in Spid3r. From one codebase, you build interfaces for web, desktop, and mobile devices across six platforms, complete with a visual control panel and offline-first launch. Every built app carries zero extra runtime dependencies, so what you ship today stays dependable tomorrow."},
+    {"id":"ide",         "dur":26, "lead":1.0, "chapter":"08 / ANSNEW IDE",
+     "text":"To bring daily work under one roof, we created ANSNEW IDE — a dedicated workbench for Spid3r, Spid3r Studio, and Spid3rWeb. A five-mode wizard launches mobile, desktop, web, or full ecosystem projects in seconds. Live previews, a multi-engine runner, verified offline updates, local folder picking, and a private local assistant run right on your own computer."},
+    {"id":"yconnect",    "dur":26, "lead":1.0, "chapter":"09 / YCONNECT",
+     "text":"We also wanted our computer and phone to work together with zero cloud relay. YConnect is built in Spid3r and links your devices directly over your own local network. Transfer files with resume, use remote control, view your screen with sound and consent, or trigger cancelable power actions with strict per-device permissions."},
+    {"id":"ecosystem",   "dur":28, "lead":1.8, "chapter":"10 / ONE ECOSYSTEM",
+     "text":"Together, all seven projects make the YamOS release more than an operating system. YSBASE holds your data. Spid3r powers the language. Spid3rWeb publishes online. Spid3r Studio reaches every screen. ANSNEW IDE guides every build. YConnect links your devices. And YamOS runs the entire foundation — cutting external dependencies so you stand on ground you own."},
+    {"id":"vision",      "dur":20, "lead":1.0, "chapter":"11 / THE VISION",
+     "text":"Our vision is simple: build an ecosystem developers can rely on, where software continues to work long after trends fade, regardless of whether its original creators move on or stop maintaining it."},
+    {"id":"download",    "dur":28, "lead":1.0, "chapter":"12 / DOWNLOAD",
+     "text":"It is live today. Download YamOS and the full ecosystem from GitHub Releases — with Spid3r, YSBASE, and YConnect also packaged for the Microsoft Store. Start with YamOS, then explore Spid3r, YSBASE, Spid3rWeb, Spid3r Studio, ANSNEW IDE, and YConnect — complete with installers, source code, and verified release downloads."},
+    {"id":"closing",     "dur":20, "lead":1.0, "chapter":"13 / 2 JAN 2027 & HAPPY NEW YEAR",
+     "text":"This is the beginning of something new. Welcome to YamOS and the Spid3r ecosystem — available today, January second, twenty twenty seven. And Happy New Year twenty twenty seven!"},
 ]
+
+async def synth_line(text, mp3_path, lead):
+    comm = edge_tts.Communicate(text, VOICE, rate=RATE, pitch=PITCH, boundary="WordBoundary")
+    words = []
+    with open(mp3_path, "wb") as fh:
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                fh.write(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                words.append({
+                    "t": round(lead + chunk["offset"] / 1e7, 3),
+                    "d": round(chunk["duration"] / 1e7, 3),
+                    "w": chunk["text"],
+                })
+    return words
 
 def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True, check=True)
@@ -66,15 +93,22 @@ def write_wav_stereo(path, left, right):
 
 cursor = 0.0
 audio_lines = []
-print("[1/4] Generating narration...")
+word_map = {}
+print("[1/4] Generating narration + WordBoundary sync map...")
 for i, s in enumerate(SCENES):
     s["start"] = round(cursor, 3)
     s["end"] = round(cursor + s["dur"], 3)
     mp3 = os.path.join(AUD, f"line_{i:02d}.mp3")
     wav = os.path.join(AUD, f"line_{i:02d}.wav")
-    if not os.path.exists(mp3):
-        run([sys.executable, "-m", "edge_tts", "--voice", "en-US-AndrewNeural",
-             "--rate=+2%", "--pitch=-2Hz", "--text", s["text"], "--write-media", mp3])
+    wjson = os.path.join(AUD, f"line_{i:02d}.words.json")
+    if not os.path.exists(mp3) or not os.path.exists(wjson):
+        words = asyncio.run(synth_line(s["text"], mp3, s["lead"]))
+        with open(wjson, "w", encoding="utf-8") as wf:
+            json.dump(words, wf, ensure_ascii=False)
+    else:
+        with open(wjson, "r", encoding="utf-8") as wf:
+            words = json.load(wf)
+    word_map[s["id"]] = words
     run([FF, "-y", "-loglevel", "error", "-i", mp3, "-ar", str(SR), "-ac", "1", wav])
     a = wav_read(wav)
     f = min(480, len(a) // 8)
@@ -82,8 +116,12 @@ for i, s in enumerate(SCENES):
     a[-f:] *= np.linspace(1, 0, f)
     st = s["start"] + s["lead"]
     audio_lines.append((st, a))
-    print(f"  {i:02d} {s['id']:10s} scene {s['start']:6.2f}-{s['end']:6.2f}  speech {st:6.2f}-{st+len(a)/SR:6.2f}")
+    overflow = "  *** OVERFLOW ***" if (st + len(a) / SR) > s["end"] else ""
+    print(f"  {i:02d} {s['id']:12s} scene {s['start']:6.2f}-{s['end']:6.2f}  speech {st:6.2f}-{st+len(a)/SR:6.2f}  dur={len(a)/SR:5.2f}s  words={len(words):2d}{overflow}")
     cursor += s["dur"]
+
+with open(os.path.join(AUD, "word_timings.json"), "w", encoding="utf-8") as f:
+    json.dump(word_map, f, ensure_ascii=False, indent=2)
 
 DUR = round(cursor, 3)
 N = int(round(DUR * SR))
@@ -95,7 +133,7 @@ for st, a in audio_lines:
     narr[s0:e0] += a[:e0 - s0] * 0.98
 
 print("[2/4] Synthesizing studio-polished stereo keynote score + subtle transitions...")
-rng = np.random.default_rng(20270102)
+rng = np.random.default_rng(20270101)
 mus_l = np.zeros(N, dtype=np.float32)
 mus_r = np.zeros(N, dtype=np.float32)
 
@@ -114,11 +152,10 @@ def stereo_pad(freqs, dur=4.3):
     sl = np.zeros(L, dtype=np.float32)
     sr_ = np.zeros(L, dtype=np.float32)
     for k, f in enumerate(freqs):
-        # Gentle stereo detuning for wide cinema warmth without phase cancellation
         sl += np.sin(2 * np.pi * f * 0.9991 * t + k * 0.4) * 0.21 + np.sin(2 * np.pi * f * 2.0 * t) * 0.035
         sr_ += np.sin(2 * np.pi * f * 1.0009 * t + k * 0.7) * 0.21 + np.sin(2 * np.pi * f * 2.0 * t + 0.3) * 0.035
     env = np.minimum(1.0, t / 0.95) * np.minimum(1.0, (dur - t) / 1.05)
-    env = env * env * (3.0 - 2.0 * env)  # smoothstep
+    env = env * env * (3.0 - 2.0 * env)
     return sl * env * 0.135, sr_ * env * 0.135
 
 def bell(freq, dur=1.4, pan=0.0):
@@ -141,10 +178,8 @@ def sub_pulse(strength=1.0):
     return s, s
 
 def soft_air_whoosh(dur=0.65, gain=0.04):
-    # Subtle low-passed noise swell for scene seam continuity
     L = int(dur * SR)
     n = rng.standard_normal(L).astype(np.float32)
-    # 2-pass moving average lowpass for warm cinematic air
     k = 120
     ker = np.ones(k, dtype=np.float32) / k
     n = np.convolve(n, ker, mode='same')
@@ -154,7 +189,6 @@ def soft_air_whoosh(dur=0.65, gain=0.04):
     w = n * env * (gain / (np.max(np.abs(n)) + 1e-6))
     return w * np.linspace(0.65, 1.1, L), w * np.linspace(1.1, 0.65, L)
 
-# Four-chord warm progression (Cadd9 - Am7 - Fmaj7 - Dm9) + recurring 3-note motif
 prog = [[130.81, 196.00, 261.63, 329.63],
         [110.00, 164.81, 220.00, 261.63],
         [174.61, 220.00, 261.63, 349.23],
@@ -177,14 +211,14 @@ while i * bar < DUR:
             add_lr(st, sl, sr_, 1.0)
     i += 1
 
-# Soft transition air-whoosh into major act/product transitions (skip before 'one' for deliberate silence!)
-for idx in (1, 2, 3, 4, 5, 6, 7, 8, 10):
+# Soft transition air-whooshes (skip before 'ecosystem' for deliberate silence!)
+for idx in (1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13):
     st = max(0.0, SCENES[idx]["start"] - 0.25)
     wl, wr = soft_air_whoosh(0.65, gain=0.055)
     add_lr(st, wl, wr, 1.0)
 
-# Hero chord on each product reveal
-for idx in (3, 4, 5, 6, 7, 8):
+# Hero chord on each product reveal + download
+for idx in (3, 4, 5, 6, 7, 8, 9, 12):
     st = SCENES[idx]["start"] + 0.08
     ch = prog[(idx - 3) % 4]
     for ci, f in enumerate(ch):
@@ -193,18 +227,22 @@ for idx in (3, 4, 5, 6, 7, 8):
     sl, sr_ = sub_pulse(0.95)
     add_lr(st, sl, sr_, 1.0)
 
-# Octave lift on "One more thing" (after silence beat)
-one_start = SCENES[9]["start"]
+# Octave lift on Scene 10 (ecosystem) after silence beat
+eco_start = SCENES[10]["start"]
 for ci, f in enumerate([261.63, 329.63, 392.00, 523.25]):
     bl, br = bell(f * 2, 3.0, pan=(ci - 1.5) * 0.32)
-    add_lr(one_start + 0.04, bl, br, 0.62)
+    add_lr(eco_start + 0.04, bl, br, 0.62)
 sl, sr_ = sub_pulse(1.2)
-add_lr(one_start + 0.04, sl, sr_, 1.0)
+add_lr(eco_start + 0.04, sl, sr_, 1.0)
 
-# Final resolving chord
+# Warm celebratory golden chord shimmer on YamOS Release & Happy New Year 2027 finale
+cl_start = SCENES[13]["start"]
+for ci, f in enumerate([261.63, 329.63, 392.00, 493.88, 523.25, 659.25]):
+    bl, br = bell(f, 3.8, pan=(ci - 2.5) * 0.22)
+    add_lr(cl_start + 4.4 + ci * 0.14, bl, br, 0.42)
 for f in [130.81, 196.00, 261.63, 329.63, 392.00]:
-    pl, pr = stereo_pad([f], 13.5)
-    add_lr(SCENES[10]["start"] + 0.15, pl, pr, 0.34)
+    pl, pr = stereo_pad([f], 19.5)
+    add_lr(cl_start + 0.15, pl, pr, 0.36)
 
 # Ducking under narration
 duck = np.ones(N, dtype=np.float32)
@@ -218,13 +256,12 @@ for st, a in audio_lines:
         d[-sm:] = np.linspace(0.34, 1.0, sm)
     duck[s0:e0] = np.minimum(duck[s0:e0], d)
 
-# Deliberate hard cut to silence before "One more thing"
-s0 = max(0, int((one_start - 0.85) * SR))
-e0 = min(N, int((one_start + 0.03) * SR))
+# Deliberate hard cut to silence before Scene 09 (ecosystem climax)
+s0 = max(0, int((eco_start - 0.85) * SR))
+e0 = min(N, int((eco_start + 0.03) * SR))
 duck[s0:e0] = 0.0
 
-# Gentle tail fade
-fade = int(1.8 * SR)
+fade = int(2.2 * SR)
 duck[-fade:] *= np.linspace(1.0, 0.0, fade)
 
 mus_l *= duck
@@ -235,9 +272,8 @@ mus_r = np.tanh(mus_r * 1.15) * 0.54
 mix_l = np.tanh(narr * 0.96 + mus_l * 0.72) * 0.88
 mix_r = np.tanh(narr * 0.96 + mus_r * 0.72) * 0.88
 
-# Safety peak normalize to <= -1.2 dBFS (never clip)
 peak = max(float(np.max(np.abs(mix_l))), float(np.max(np.abs(mix_r))), 1e-6)
-ceiling = 0.87  # ~ -1.2 dBFS
+ceiling = 0.87
 if peak > ceiling:
     scale = ceiling / peak
     mix_l *= scale
@@ -264,14 +300,15 @@ with open(os.path.join(ROOT, "timings.js"), "w", encoding="utf-8") as f:
     f.write("window.TIMINGS=" + json.dumps({
         "duration": DUR, "fps": FPS, "totalFrames": TOTAL_FRAMES,
         "slides": [{"id": s["id"], "chapter": s["chapter"], "start": s["start"], "end": s["end"],
-                    "speechStart": round(s["start"] + s["lead"], 3), "text": s["text"]} for s in SCENES]
+                    "speechStart": round(s["start"] + s["lead"], 3), "text": s["text"],
+                    "words": word_map[s["id"]]} for s in SCENES]
     }, ensure_ascii=False, indent=2) + ";\n")
 with open(os.path.join(ROOT, "transcript.txt"), "w", encoding="utf-8") as f:
-    f.write("SIX. ONE FOUNDATION. — 2 January 2027 Launch Film\n")
-    f.write(f"Duration: {DUR:.1f}s | Voice: en-US-AndrewNeural, rate +2%, pitch -2Hz (no pitch-shift stretch)\n\n")
+    f.write("YAMOS RELEASE — 2 JANUARY 2027 & Spid3r Ecosystem Film\n")
+    f.write(f"Duration: {DUR:.1f}s | Voice: {VOICE}, rate {RATE}, pitch {PITCH} (no pitch-shift stretch)\n\n")
     for s in SCENES:
         m, sec = divmod(s["start"] + s["lead"], 60)
         f.write(f"[{int(m):02d}:{sec:05.2f}] ({s['id']}, {s['dur']}s) {s['text']}\n")
 
-print(f"[3/4] Wrote audio/final.wav, assets/audio/final.wav, env.js, timings.js, transcript.txt")
+print(f"[3/4] Wrote audio/final.wav, assets/audio/final.wav, word_timings.json, env.js, timings.js, transcript.txt")
 print(f"[4/4] Duration {DUR:.2f}s, {TOTAL_FRAMES} frames @ {FPS}fps (peak {20*np.log10(max(float(np.max(np.abs(mix_l))),1e-6)):.2f} dBFS)")

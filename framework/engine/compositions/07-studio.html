@@ -1,0 +1,180 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #f5f5f7; }
+    .rv-glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 46% 42% at 24% 22%, rgba(0,200,255,0.20) 0%, rgba(0,140,255,0.05) 38%, rgba(0,0,0,0) 68%),
+        radial-gradient(ellipse 28% 34% at 86% 18%, rgba(0,200,255,0.20) 0%, rgba(0,0,0,0) 65%);
+      pointer-events: none;
+    }
+    .rv-head { position: absolute; left: 140px; top: 72px; width: 1280px; }
+    .rv-role { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 18px; font-weight: 500; letter-spacing: 0.28em; color: #00c8ff; margin-bottom: 10px; }
+    .rv-title { font-size: 112px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.02; color: #f5f5f7; }
+    .rv-tagline { margin-top: 12px; font-size: 35px; font-weight: 300; color: #c4c4d0; }
+    .rv-badge-col { position: absolute; right: 140px; top: 82px; width: 210px; display: flex; flex-direction: column; align-items: center; }
+    .rv-badge {
+      width: 160px; height: 160px; border-radius: 34px; background: #ffffff; padding: 16px;
+      display: flex; align-items: center; justify-content: center;
+      outline: 2px solid rgba(0,200,255,0.9); outline-offset: 8px;
+      box-shadow: 0 0 54px rgba(0,200,255,0.30);
+    }
+    .rv-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .rv-badge-label { margin-top: 24px; font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 14px; letter-spacing: 0.22em; color: #00c8ff; text-align: center; }
+
+    /* 3-Viewport Adaptive Morph Dock */
+    .st-dock {
+      position: absolute; left: 140px; top: 320px; width: 1640px; height: 64px;
+      border-radius: 16px; border: 1.2px solid rgba(0,200,255,0.30);
+      background: rgba(6,16,24,0.92); padding: 6px;
+      display: flex; align-items: center;
+    }
+    .st-pill { will-change: transform, opacity;
+      position: absolute; left: 6px; top: 6px; width: 542px; height: 50px; border-radius: 11px;
+      background: linear-gradient(90deg, rgba(2,132,199,0.52), rgba(0,200,255,0.36));
+      border: 1.2px solid #38e0ff; box-shadow: 0 0 26px rgba(0,200,255,0.38);
+    }
+    .st-tab {
+      position: relative; z-index: 2; flex: 1; height: 50px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 13.5px; letter-spacing: 0.16em; color: #8cb6c8;
+      white-space: nowrap;
+    }
+    .st-tab.is-on { color: #ffffff; font-weight: 500; }
+
+    .rv-stage {
+      position: absolute; left: 140px; top: 404px; width: 1640px; height: 372px;
+      border-radius: 20px; border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.034) 0%, rgba(255,255,255,0.012) 100%);
+      overflow: hidden;
+    }
+    .st-src {
+      position: absolute; left: 72px; top: 92px; width: 370px; height: 188px; border-radius: 16px;
+      border: 1.6px solid rgba(0,200,255,0.72); background: rgba(6,16,28,0.92);
+      box-shadow: 0 0 42px rgba(0,200,255,0.14);
+      display: flex; flex-direction: column; justify-content: center; padding: 0 34px; gap: 12px;
+    }
+    .st-src-k { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 14px; letter-spacing: 0.2em; color: #00c8ff; }
+    .st-src-t { font-size: 32px; font-weight: 500; color: #f5f5f7; }
+    .st-src-s { font-size: 17px; color: #a8c0d0; }
+    .st-svg { position: absolute; inset: 0; width: 1640px; height: 372px; pointer-events: none; }
+    .st-targets { position: absolute; left: 650px; top: 56px; width: 924px; height: 260px; display: flex; gap: 28px; align-items: stretch; }
+    .st-dev {
+      flex: 1; border-radius: 18px; border: 1.4px solid rgba(0,200,255,0.34);
+      background: rgba(0,200,255,0.035); padding: 26px 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .st-dev.is-on { border-color: #38e0ff; background: rgba(0,200,255,0.16); box-shadow: 0 0 36px rgba(0,200,255,0.28); }
+    .st-dev-top { display: flex; justify-content: space-between; align-items: center; }
+    .st-dev-tag { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; letter-spacing: 0.16em; color: #00c8ff; }
+    .st-dev-name { font-size: 30px; font-weight: 500; color: #f5f5f7; }
+    .st-dev-sub { font-size: 17px; color: #b4c6d4; line-height: 1.4; }
+    .st-wire { height: 64px; border-radius: 8px; border: 1px dashed rgba(0,200,255,0.4); background: rgba(0,200,255,0.05); padding: 10px; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+    .st-wl { height: 6px; border-radius: 3px; background: rgba(0,200,255,0.45); }
+
+    .rv-ideas { position: absolute; left: 140px; top: 816px; width: 1640px; display: flex; gap: 36px; }
+    .rv-idea { flex: 1; border-left: 3px solid #00c8ff; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+    .rv-idea-t { font-size: 28px; font-weight: 500; color: #f5f5f7; }
+    .rv-idea-s { font-size: 18px; color: #a8a8b6; }
+  </style>
+  <div id="root" data-composition-id="studio" data-width="1920" data-height="1080">
+    <div id="st-wrap" style="position:absolute;inset:0;">
+      <div class="rv-glow" data-layout-ignore></div>
+      <div id="st-head" class="rv-head">
+        <div class="rv-role">THE APP STUDIO</div>
+        <div class="rv-title">Spid3r Studio</div>
+        <div class="rv-tagline" data-var-text="tagline_studio">One codebase. Every screen. Zero runtime weight.</div>
+      </div>
+      <div id="st-badge" class="rv-badge-col">
+        <div class="rv-badge"><img src="assets/logos/studio_icon.svg" alt="Spid3r Studio" /></div>
+        <div class="rv-badge-label">APP STUDIO</div>
+      </div>
+
+      <div id="st-dock" class="st-dock" data-layout-ignore>
+        <div id="st-pill" class="st-pill"></div>
+        <div id="st-t0" class="st-tab is-on">WEB &amp; BROWSER</div>
+        <div id="st-t1" class="st-tab">DESKTOP APPS</div>
+        <div id="st-t2" class="st-tab">MOBILE DEVICES</div>
+      </div>
+
+      <div id="st-stage" class="rv-stage">
+        <div id="st-src" class="st-src">
+          <div class="st-src-k">SINGLE CODEBASE</div>
+          <div class="st-src-t">Declarative UI</div>
+          <div class="st-src-s">Visual control panel &amp; bundler</div>
+        </div>
+        <svg class="st-svg" viewBox="0 0 1640 372" data-layout-ignore>
+          <path id="st-line" d="M 442 186 L 650 186" fill="none" stroke="rgba(0,200,255,0.65)" stroke-width="2" stroke-dasharray="8 8" />
+          <circle id="st-dot" cx="446" cy="186" r="6" fill="#00C8FF" />
+        </svg>
+        <div class="st-targets">
+          <div id="st-d0" class="st-dev">
+            <div class="st-dev-top"><span class="st-dev-tag">WEB</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#00C8FF" stroke-width="1.8"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="#00C8FF" stroke-width="1.4"/></svg></div>
+            <div class="st-wire"><div class="st-wl" style="width:92%;"></div><div class="st-wl" style="width:65%;opacity:.6;"></div></div>
+            <div><div class="st-dev-name">Browser</div><div class="st-dev-sub">Offline-first web apps</div></div>
+          </div>
+          <div id="st-d1" class="st-dev">
+            <div class="st-dev-top"><span class="st-dev-tag">DESKTOP</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="2" stroke="#00C8FF" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="#00C8FF" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <div class="st-wire"><div class="st-wl" style="width:76%;"></div><div class="st-wl" style="width:94%;opacity:.6;"></div></div>
+            <div><div class="st-dev-name">Desktop</div><div class="st-dev-sub">Three standalone systems</div></div>
+          </div>
+          <div id="st-d2" class="st-dev">
+            <div class="st-dev-top"><span class="st-dev-tag">MOBILE</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="#00C8FF" stroke-width="1.8"/><circle cx="12" cy="18" r="1" fill="#00C8FF"/></svg></div>
+            <div class="st-wire"><div class="st-wl" style="width:48%;"></div><div class="st-wl" style="width:82%;opacity:.6;"></div></div>
+            <div><div class="st-dev-name">Mobile</div><div class="st-dev-sub">Both major phone platforms</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv-ideas">
+        <div id="st-i0" class="rv-idea"><div class="rv-idea-t">Six target platforms</div><div class="rv-idea-s">One source across every screen</div></div>
+        <div id="st-i1" class="rv-idea"><div class="rv-idea-t">Visual control panel</div><div class="rv-idea-s">Offline-first launch &amp; preview</div></div>
+        <div id="st-i2" class="rv-idea"><div class="rv-idea-t">Zero runtime weight</div><div class="rv-idea-s">Dependable apps with no external runtime</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const driver = { p: 0 };
+    const dot = document.getElementById("st-dot"), ln = document.getElementById("st-line");
+    const devs = [0,1,2].map(i => document.getElementById("st-d" + i));
+    const tabs = [0,1,2].map(i => document.getElementById("st-t" + i));
+    // WordBoundary cues: web@9.22, desktop@9.84, mobile@10.82, six@12.05, control panel@14.30, zero extra@18.12
+    const sync = () => {
+      const t = driver.p * 23.0;
+      dot.setAttribute("cx", (442 + ((t * 0.75) % 1) * 208).toFixed(1));
+      ln.setAttribute("stroke-dashoffset", (-t * 44).toFixed(1));
+      let a = 0;
+      if (t < 9.8) a = 0;
+      else if (t < 10.8) a = 1;
+      else if (t < 13.8) a = 2;
+      else a = 2;
+      devs.forEach((d, i) => d.classList.toggle("is-on", i === a));
+      tabs.forEach((tb, i) => tb.classList.toggle("is-on", i === a));
+    };
+    sync();
+
+    tl.fromTo("#st-wrap", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#st-head", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.85, ease: "expo.out" }, 0.15);
+    tl.fromTo("#st-badge", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "back.out(1.2)" }, 0.3);
+    tl.fromTo("#st-dock", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 2.2);
+    tl.fromTo("#st-stage", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 1.0);
+    tl.fromTo("#st-src", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.75, ease: "expo.out" }, 6.8);
+    tl.fromTo("#st-d0", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 9.0);
+    tl.fromTo("#st-d1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 9.7);
+    tl.fromTo("#st-d2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 10.6);
+
+    // Gliding 3-segment dock (1628 / 3 = 542px each)
+    tl.fromTo("#st-pill", { x: 0 }, { x: 543, duration: 0.42, ease: "expo.out" }, 9.75);
+    tl.to("#st-pill", { x: 1086, duration: 0.42, ease: "expo.out" }, 10.75);
+
+    tl.fromTo("#st-i0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 12.0);
+    tl.fromTo("#st-i1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 14.2);
+    tl.fromTo("#st-i2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 18.1);
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 23.0, ease: "none", onUpdate: sync }, 0.0);
+    tl.to("#st-wrap", { opacity: 0, duration: 0.45, ease: "power2.in" }, 23.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["studio"] = tl;
+    tl.seek(0);
+  </script>
+</template>

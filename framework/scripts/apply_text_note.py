@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Apply the work text note to a release build/ (11 VO lines + 6 product taglines).
-Supports both the HyperFrames engine (data-composition-variables + compositions/*.html)
-and the legacy Canvas 2D engine (P[] array in index.html).
+"""Apply the work text note to a release build/ (12 VO lines + 7 product taglines).
+Supports the HyperFrames engine (data-composition-variables + compositions/*.html).
 """
 import argparse
 import html
@@ -10,15 +9,31 @@ import re
 import sys
 from pathlib import Path
 
-EXPECTED_SCENES = ["cold", "thesis", "six", "spid3r", "yamos", "ysbase", "ide", "yconnect", "web", "one", "closing"]
-EXPECTED_PRODUCTS = ["spid3r", "yamos", "ysbase", "ide", "yconnect", "web"]
+EXPECTED_SCENES = [
+    "opening",
+    "origin2020",
+    "turning2024",
+    "spid3r",
+    "yamos",
+    "ysbase",
+    "web",
+    "studio",
+    "ide",
+    "yconnect",
+    "ecosystem",
+    "vision",
+    "download",
+    "closing",
+]
+EXPECTED_PRODUCTS = ["spid3r", "yamos", "ysbase", "web", "studio", "ide", "yconnect"]
 PRODUCT_COMPS = {
     "spid3r": "03-spid3r.html",
     "yamos": "04-yamos.html",
     "ysbase": "05-ysbase.html",
-    "ide": "06-ide.html",
-    "yconnect": "07-yconnect.html",
-    "web": "08-web.html",
+    "web": "06-web.html",
+    "studio": "07-studio.html",
+    "ide": "08-ide.html",
+    "yconnect": "09-yconnect.html",
 }
 
 
@@ -46,7 +61,7 @@ def parse_note(note_text):
     if current:
         vo[current] = " ".join(buf).strip()
     if list(vo) != EXPECTED_SCENES:
-        raise ValueError(f"Expected 11 scenes {EXPECTED_SCENES}, found {list(vo)}")
+        raise ValueError(f"Expected {len(EXPECTED_SCENES)} scenes {EXPECTED_SCENES}, found {list(vo)}")
     if any(not value for value in vo.values()):
         raise ValueError("One or more voiceover scenes are empty")
 
@@ -58,7 +73,7 @@ def parse_note(note_text):
             if m:
                 tags[m.group(1)] = m.group(2)
     if list(tags) != EXPECTED_PRODUCTS:
-        raise ValueError(f"Expected 6 product taglines {EXPECTED_PRODUCTS}, found {list(tags)}")
+        raise ValueError(f"Expected {len(EXPECTED_PRODUCTS)} product taglines {EXPECTED_PRODUCTS}, found {list(tags)}")
     return meta, vo, tags
 
 
@@ -97,65 +112,46 @@ def apply_taglines(build_dir, tags, meta=None):
     path = build_dir / "index.html"
     text = read_text_preserve_newlines(path)
 
-    # HyperFrames engine: data-composition-variables JSON + sub-composition fallbacks
     m_vars = re.search(r"(data-composition-variables=')(.*?)(')", text, re.S)
-    if m_vars:
-        variables = json.loads(m_vars.group(2))
-        updated_vars = []
-        for item in variables:
-            vid = item.get("id", "")
-            if vid.startswith("tagline_"):
-                pid = vid.replace("tagline_", "", 1)
-                if pid in tags:
-                    item["default"] = tags[pid]
-                    updated_vars.append(pid)
-            elif vid == "film_title" and meta and meta.get("title"):
-                item["default"] = meta["title"]
-        if sorted(updated_vars) != sorted(EXPECTED_PRODUCTS):
-            raise ValueError(f"Updated {updated_vars} tagline vars in index.html, expected {EXPECTED_PRODUCTS}")
-        new_json = json.dumps(variables, indent=4, ensure_ascii=False)
-        # Keep single-quoted attribute clean
-        new_json = new_json.replace("'", "&#39;")
-        text = text[:m_vars.start(2)] + new_json + text[m_vars.end(2):]
-        write_text_preserve_newlines(path, text)
+    if not m_vars:
+        raise ValueError("index.html is missing data-composition-variables attribute")
 
-        # Also update fallback text inside each sub-composition HTML
-        comps_dir = build_dir / "compositions"
-        if comps_dir.exists():
-            for pid, fname in PRODUCT_COMPS.items():
-                cpath = comps_dir / fname
-                if not cpath.exists():
-                    continue
-                ctext = read_text_preserve_newlines(cpath)
-                var_name = f"tagline_{pid}"
-                safe = html.escape(tags[pid], quote=False)
-                ctext, n = re.subn(
-                    rf'(data-var-text="{var_name}"[^>]*>)(.*?)(</)',
-                    lambda m: m.group(1) + safe + m.group(3),
-                    ctext,
-                    count=1,
-                    flags=re.S,
-                )
-                if n:
-                    write_text_preserve_newlines(cpath, ctext)
-        return len(updated_vars)
-
-    # Legacy Canvas 2D fallback
-    updated = []
-
-    def repl(m):
-        pid = m.group(2)
-        if pid not in tags:
-            return m.group(0)
-        escaped = tags[pid].replace("\\", "\\\\").replace("'", "\\'")
-        updated.append(pid)
-        return m.group(1) + escaped + m.group(4)
-
-    text = re.sub(r"(\{id:'([a-z0-9_]+)',.*?line:')(.*?)(')", repl, text, flags=re.S)
-    if sorted(updated) != sorted(EXPECTED_PRODUCTS):
-        raise ValueError(f"Updated {updated} taglines in index.html, expected {EXPECTED_PRODUCTS}")
+    variables = json.loads(m_vars.group(2))
+    updated_vars = []
+    for item in variables:
+        vid = item.get("id", "")
+        if vid.startswith("tagline_"):
+            pid = vid.replace("tagline_", "", 1)
+            if pid in tags:
+                item["default"] = tags[pid]
+                updated_vars.append(pid)
+        elif vid == "film_title" and meta and meta.get("title"):
+            item["default"] = meta["title"]
+    if sorted(updated_vars) != sorted(EXPECTED_PRODUCTS):
+        raise ValueError(f"Updated {updated_vars} tagline vars in index.html, expected {EXPECTED_PRODUCTS}")
+    new_json = json.dumps(variables, indent=4, ensure_ascii=False).replace("'", "&#39;")
+    text = text[:m_vars.start(2)] + new_json + text[m_vars.end(2):]
     write_text_preserve_newlines(path, text)
-    return len(updated)
+
+    comps_dir = build_dir / "compositions"
+    if comps_dir.exists():
+        for pid, fname in PRODUCT_COMPS.items():
+            cpath = comps_dir / fname
+            if not cpath.exists():
+                continue
+            ctext = read_text_preserve_newlines(cpath)
+            var_name = f"tagline_{pid}"
+            safe = html.escape(tags[pid], quote=False)
+            ctext, n = re.subn(
+                rf'(data-var-text="{var_name}"[^>]*>)(.*?)(</)',
+                lambda m: m.group(1) + safe + m.group(3),
+                ctext,
+                count=1,
+                flags=re.S,
+            )
+            if n:
+                write_text_preserve_newlines(cpath, ctext)
+    return len(updated_vars)
 
 
 def main():

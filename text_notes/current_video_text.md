@@ -1,107 +1,64 @@
-# WORK TEXT — EDIT THIS FILE TO MAKE A VIDEO
+# Current Video Text Note — YamOS Release Launch Film (Today: January 2, 2027)
 
-This is the single text note for video generation. Edit the voiceover lines and
-product taglines below, save, then run:
+title: YAMOS RELEASE
+slug: YamOS_Release_2027_Film
+event_date: 2 JANUARY 2027
+greeting: Happy New Year 2027
 
-    bash framework/scripts/video_from_text.sh
+## Voice Rules
+- Always collective team voice: **we / our / us** (never singular I / my / me).
+- Always launch-day present tense: **today is January 2, 2027** (we are releasing today).
 
-A new dated video is created at `videos/YYYY-MM-DD/HHMM_<slug>/<slug>.mp4`.
-Keep the `[scene ...]` labels and the 11 scene order unchanged. No technical
-specs, versions, benchmark numbers, or named product comparisons.
+## Product Taglines (on-screen subtitles)
 
-title: SIX. ONE FOUNDATION.
-slug: YamOS_Ecosystem_Keynote_2027_Film
+tagline_spid3r: One language. Four engines. Zero core dependencies.
+tagline_yamos: A clean-slate headless server operating system.
+tagline_ysbase: Fast answers and power-safe records in one home.
+tagline_web: Full-stack web with zero external dependencies.
+tagline_studio: One codebase. Every screen. Zero runtime weight.
+tagline_ide: One private workbench for the whole ecosystem.
+tagline_yconnect: Your devices. Your network. No middleman.
 
-## VOICEOVER
+## Voiceover Script (14 scenes — exact 360.0s / 6:00 timeline)
 
-[cold]
-On the second of January, we are sharing something we have built from the ground up. Six free, open projects. One foundation you can call your own.
+[scene opening]
+Today, January second, twenty twenty seven, we are releasing YamOS — the capstone of a journey that began with one frustration in twenty twenty, and grew into one complete ecosystem built to last.
 
-[thesis]
-Today, most software is built on borrowed ground. You subscribe, you trust someone else's systems, and hope the rules and the price stay the same. What if the whole foundation belonged to the people who use it?
+[scene origin2020]
+It all started in twenty twenty, when we began learning web programming. Countless frameworks, tools, and external dependencies powered every project. Over time, many became deprecated or abandoned, causing software to break, crash, or stop working unexpectedly — leaving developers with little control over the foundation they relied on.
 
-[six]
-Six open projects. Each with one clear job. Together, they make one complete place to create, run, store, connect, and share. Six. One foundation.
+[scene turning2024]
+In twenty twenty four, we started an operating system project to learn from scratch, while new intelligent assistants gave us fresh confidence. Yet building a system exposed the exact same trap — every language fit one corner, demanding more tools, runtimes, and dependencies. That was the turning point. Instead of adapting to limits, we designed our own language: Spid3r.
 
-[spid3r]
-First, Spid3r. It is a language — a way to give instructions to a computer. One set of instructions works for websites, everyday tools, and more. It catches common mistakes early, and it can even build itself. We made it so creating software begins with a tool that belongs to everyone who uses it.
+[scene spid3r]
+Spid3r unites one clear language with four execution engines: an interpreter, a fast bytecode engine, standalone native programs, and a browser target. Switch engines while keeping the exact same code. With zero core dependencies, a rich built-in library, and a compiler that builds itself, Spid3r forms the independent foundation beneath everything we ship.
 
-[yamos]
-Software needs somewhere to live. That is YamOS — the operating system that wakes up a computer and looks after everything on it. It gives your work a private, dependable place to run, protects it from the moment the machine starts, and recovers safely when something goes wrong. We made it so your work stands on a foundation you own, not rent.
+[scene yamos]
+And today, our headline release — January second, twenty twenty seven: YamOS. A clean-slate headless server operating system designed to run on ground you truly own. On top of a minimal pure-integer core, its key kernel subsystems, system services, and command-line tools are built with Spid3r. It ships with a guided six-step installer, encrypted storage by default, strong isolation, and reliable recovery — ready for real server work without bloat.
 
-[ysbase]
-Every organization has information it cannot afford to lose. YSBASE is where that information lives. It keeps answers close at hand when speed matters, and records safe for the long term — in one place, rather than two separate systems. Even if the power fails, your records stay intact. We made it so your data has one honest home that is fast and dependable.
+[scene ysbase]
+Every server needs a dependable home for its data, so YamOS pairs directly with YSBASE — our unified database engine written in Spid3r with zero external runtime dependencies. Instead of splitting your work across separate systems, YSBASE combines fast temporary answers, power-safe long-term records, and compressed analytics inside one single binary. It even includes a visual control panel and a built-in browser manager so anyone can run, inspect, and trust their data effortlessly.
 
-[ide]
-All of it comes together in ANSNEW IDE — one workbench for the whole journey. You start a project, shape it, see it run, and finish it, without juggling separate tools. A helpful assistant runs right on your own computer, so your ideas stay private. We made it so building feels simple.
+[scene web]
+For building on the web, we created Spid3rWeb — a full-stack framework written in Spid3r with zero external dependencies. Routing, data models, validation, sessions, views, and live links all come built in. Five layered entrypoints let you start with a tiny service and grow into a complete platform without ever starting over.
 
-[yconnect]
-Your computer and your phone should work together easily. YConnect connects them directly over your own network. Move files, see your screen, control your computer, manage its power — no online service in the middle. You choose what each device may do. We made it so your devices stay yours.
+[scene studio]
+Next came Spid3r Studio, a cross-platform application builder written in Spid3r. From one codebase, you build interfaces for web, desktop, and mobile devices across six platforms, complete with a visual control panel and offline-first launch. Every built app carries zero extra runtime dependencies, so what you ship today stays dependable tomorrow.
 
-[web]
-When you are ready to share, Spid3rWeb takes your work to the world. It turns an idea into a website or an online service. Start small, add only what you need, and grow without starting over. We made it so going online is simple, and you pay only for what you use.
+[scene ide]
+To bring daily work under one roof, we created ANSNEW IDE — a dedicated workbench for Spid3r, Spid3r Studio, and Spid3rWeb. A five-mode wizard launches mobile, desktop, web, or full ecosystem projects in seconds. Live previews, a multi-engine runner, verified offline updates, local folder picking, and a private local assistant run right on your own computer.
 
-[one]
-One more thing. All six, working together as one. The language gives it shape. The foundation runs it. The memory keeps it. The workbench brings it together. The web shares it with the world. And your devices connect to it. Not six separate tools. One complete foundation, built to be understood, changed, and owned.
+[scene yconnect]
+We also wanted our computer and phone to work together with zero cloud relay. YConnect is built in Spid3r and links your devices directly over your own local network. Transfer files with resume, use remote control, view your screen with sound and consent, or trigger cancelable power actions with strict per-device permissions.
 
-[closing]
-Six free, open projects. One independent foundation. Built in the open, for anyone who wants software they can truly call their own. January the second, 2027. See you there.
+[scene ecosystem]
+Together, all seven projects make the YamOS release more than an operating system. YSBASE holds your data. Spid3r powers the language. Spid3rWeb publishes online. Spid3r Studio reaches every screen. ANSNEW IDE guides every build. YConnect links your devices. And YamOS runs the entire foundation — cutting external dependencies so you stand on ground you own.
 
-## PRODUCT TAGLINES
+[scene vision]
+Our vision is simple: build an ecosystem developers can rely on, where software continues to work long after trends fade, regardless of whether its original creators move on or stop maintaining it.
 
-spid3r: One way to build for everywhere.
-yamos: A private place for your work to live.
-ysbase: Your information. Fast, and safe.
-ide: One place to start, build, and finish.
-yconnect: Your devices. Your network. No middleman.
-web: From your idea to the world.
+[scene download]
+It is live today. Download YamOS and the full ecosystem from GitHub Releases — with Spid3r, YSBASE, and YConnect also packaged for the Microsoft Store. Start with YamOS, then explore Spid3r, YSBASE, Spid3rWeb, Spid3r Studio, ANSNEW IDE, and YConnect — complete with installers, source code, and verified release downloads.
 
-## ON-SCREEN COPY (REFERENCE)
-
-Cold:       2 JANUARY 2027 / A new foundation
-Thesis:     Most software is built on borrowed ground. / Rules change. Prices change. / What if it were yours?
-Six:        SIX. ONE FOUNDATION. / Each with one job. Together, one home for your work.
-One:        One more thing. -> The whole foundation, working as one. -> One complete foundation, built to be understood, changed, and owned.
-Closing:    SIX. ONE FOUNDATION. / 2 JANUARY 2027 / Free and open. Built in the open. Yours to own.
-
-Full on-screen copy for each reveal lives in `framework/engine/index.html` (P[] ideas and diag*() functions).
-
-## CONCEPT CARDS (REFERENCE — NOT GENERATED)
-
-SPID3R — The Language
-  What it is:   A modern programming language — a clear way to give instructions to a computer.
-  Purpose:      One dependable starting point instead of a different approach for every kind of project.
-  Can do:       One set of instructions for websites, everyday apps, tools, and system software;
-                catches common mistakes early; builds itself.
-  Why we made:  Creating software should begin with a clear, reliable, open tool anyone can understand and improve.
-
-YAMOS — The Foundation
-  What it is:   An operating system for online services and business systems.
-  Purpose:      A private, dependable place for work instead of someone else's machines.
-  Can do:       Starts cleanly, keeps parts of a system apart, protects information from boot,
-                recovers safely when something goes wrong.
-  Why we made:  Your most important work deserves a foundation you own, not rent.
-
-YSBASE — The Memory
-  What it is:   A place to store and find an organization's information.
-  Purpose:      Fast answers and long-term safety in one place, not two systems.
-  Can do:       Finds information quickly, keeps records intact through a power failure.
-  Why we made:  Data deserves one honest home that is both fast and dependable.
-
-ANSNEW IDE — The Workbench
-  What it is:   A single workspace to start, write, see, and finish a project.
-  Purpose:      Turn an idea into a working project without juggling separate tools.
-  Can do:       Guides setup, shows live previews, helpful assistant on your own computer.
-  Why we made:  Building should feel welcoming, and help should not expose private ideas.
-
-YCONNECT — Your Devices
-  What it is:   A way for your own computer and phone to work together.
-  Purpose:      Connect directly on your own network, with no service in the middle.
-  Can do:       Move files, view/control your computer, manage power; per-device permission.
-  Why we made:  Your personal devices should talk directly without a middleman.
-
-SPID3RWEB — The Web
-  What it is:   A kit for turning an idea into a website or online service.
-  Purpose:      Make it straightforward to go online and grow with demand.
-  Can do:       Small page to full service; accounts and data; grow without starting over.
-  Why we made:  Sharing work should be simple; pay only for what you actually use.
+[scene closing]
+This is the beginning of something new. Welcome to YamOS and the Spid3r ecosystem — available today, January second, twenty twenty seven. And Happy New Year twenty twenty seven!

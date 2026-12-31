@@ -57,20 +57,23 @@ function loadTimings() {
     }
   }
   return {
-    duration: 250,
+    duration: 360,
     fps: 30,
     slides: [
-      { id: 'cold', start: 0, end: 16 },
-      { id: 'thesis', start: 16, end: 36 },
-      { id: 'six', start: 36, end: 52 },
-      { id: 'spid3r', start: 52, end: 76 },
-      { id: 'yamos', start: 76, end: 102 },
-      { id: 'ysbase', start: 102, end: 130 },
-      { id: 'ide', start: 130, end: 154 },
-      { id: 'yconnect', start: 154, end: 176 },
-      { id: 'web', start: 176, end: 198 },
-      { id: 'one', start: 198, end: 228 },
-      { id: 'closing', start: 228, end: 250 },
+      { id: 'opening', start: 0, end: 18 },
+      { id: 'origin2020', start: 18, end: 44 },
+      { id: 'turning2024', start: 44, end: 72 },
+      { id: 'spid3r', start: 72, end: 98 },
+      { id: 'yamos', start: 98, end: 132 },
+      { id: 'ysbase', start: 132, end: 162 },
+      { id: 'web', start: 162, end: 188 },
+      { id: 'studio', start: 188, end: 212 },
+      { id: 'ide', start: 212, end: 238 },
+      { id: 'yconnect', start: 238, end: 264 },
+      { id: 'ecosystem', start: 264, end: 292 },
+      { id: 'vision', start: 292, end: 312 },
+      { id: 'download', start: 312, end: 340 },
+      { id: 'closing', start: 340, end: 360 },
     ],
   };
 }
@@ -112,7 +115,7 @@ if (PREVIEW) {
 } else if (REVIEW) {
   runHF(['snapshot', ROOT, '--review']);
 } else if (RENDER || process.argv.length <= 2) {
-  const defaultOut = path.join(ROOT, '..', 'YamOS_Ecosystem_Keynote_2027_Film.mp4');
+  const defaultOut = path.join(ROOT, '..', 'YamOS_Release_2027_Film.mp4');
   const target = OUT ? path.resolve(OUT) : defaultOut;
   runHF(['render', ROOT, '--fps', FPS, '--quality', QUALITY, '-o', target]);
   console.log('RENDER DONE:', target);

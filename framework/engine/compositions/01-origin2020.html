@@ -1,0 +1,170 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #f5f5f7; }
+    .o20-glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 48% 42% at 22% 24%, rgba(255,138,117,0.18) 0%, rgba(0,0,0,0) 68%),
+        radial-gradient(ellipse 36% 36% at 80% 56%, rgba(255,90,78,0.16) 0%, rgba(0,0,0,0) 68%);
+      pointer-events: none;
+    }
+    .o20-head { position: absolute; left: 140px; top: 76px; width: 1460px; }
+    .o20-kicker { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 18px; letter-spacing: 0.28em; color: #ff8a75; margin-bottom: 10px; }
+    .o20-title-row { display: flex; align-items: baseline; gap: 30px; }
+    .o20-year { font-size: 104px; font-weight: 300; letter-spacing: -0.04em; color: #f5f5f7; line-height: 1; }
+    .o20-title { font-size: 52px; font-weight: 300; color: #d8d8e4; }
+    .o20-sub { margin-top: 12px; font-size: 29px; font-weight: 300; color: #b4b4c4; }
+
+    /* 3-Stop Dependency Breakdown Stepper */
+    .o20-stepper {
+      position: absolute; left: 140px; top: 312px; width: 1640px; height: 74px;
+      border-radius: 16px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(14,12,16,0.84); padding: 0 38px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .o20-line-wrap { position: absolute; left: 260px; right: 260px; top: 36px; height: 3px; background: rgba(255,255,255,0.12); }
+    .o20-line-fill { will-change: transform, opacity; position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: linear-gradient(90deg, #ff8a75, #ff5a4e); transform-origin: left center; }
+    .o20-step { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; background: #0e0c10; padding: 6px 18px; border-radius: 999px; border: 1.4px solid rgba(255,255,255,0.16); }
+    .o20-step.is-on { border-color: #ff5a4e; background: linear-gradient(rgba(255,90,78,0.20), rgba(255,90,78,0.20)), #0e0c10; box-shadow: 0 0 24px rgba(255,90,78,0.28); }
+    .o20-snum { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; color: #ff8a75; }
+    .o20-step.is-on .o20-snum { background: #ff5a4e; color: #ffffff; }
+    .o20-slbl { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 13px; letter-spacing: 0.14em; color: #d8d8e4; white-space: nowrap; }
+
+    .o20-stage {
+      position: absolute; left: 140px; top: 410px; width: 1640px; height: 368px;
+      border-radius: 20px; border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.032) 0%, rgba(255,255,255,0.01) 100%);
+      overflow: hidden;
+    }
+    .o20-svg { position: absolute; inset: 0; width: 1640px; height: 368px; pointer-events: none; }
+    .o20-root {
+      position: absolute; left: 66px; top: 108px; width: 292px; height: 152px; border-radius: 16px;
+      border: 1.6px solid rgba(255,255,255,0.34); background: rgba(16,14,20,0.94);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .o20-root-t { font-size: 28px; font-weight: 500; color: #f5f5f7; }
+    .o20-root-s { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; letter-spacing: 0.14em; color: #b4b4c4; }
+    .o20-pkg {
+      position: absolute; width: 292px; height: 64px; border-radius: 12px;
+      border: 1.4px solid rgba(255,255,255,0.18); background: rgba(18,16,22,0.92);
+      padding: 0 20px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .o20-pkg-l { display: flex; align-items: center; gap: 10px; font-size: 19px; color: #e8e8f2; white-space: nowrap; }
+    .o20-badge { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 11px; letter-spacing: 0.12em; color: #94a3b8; }
+    .o20-pkg.is-bad { border-color: #ff5a4e; background: rgba(255,90,78,0.14); box-shadow: 0 0 28px rgba(255,90,78,0.24); }
+    .o20-pkg.is-bad .o20-badge { color: #ff8a80; }
+    .o20-pkg.is-bad .o20-pkg-l span { text-decoration: line-through; color: #ffb4ad; }
+    .o20-msg {
+      position: absolute; right: 56px; top: 44px; width: 390px; height: 280px; border-radius: 18px;
+      border: 1.5px solid rgba(255,90,78,0.48); background: rgba(34,12,12,0.52);
+      padding: 34px 32px; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+    }
+    .o20-msg-k { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 13px; letter-spacing: 0.2em; color: #ff8a75; display: flex; align-items: center; gap: 8px; }
+    .o20-msg-t { font-size: 32px; font-weight: 500; line-height: 1.24; color: #f5f5f7; }
+    .o20-msg-s { font-size: 19px; color: #cfb4b2; line-height: 1.45; }
+
+    .o20-ideas { position: absolute; left: 140px; top: 816px; width: 1640px; display: flex; gap: 36px; }
+    .o20-idea { flex: 1; border-left: 3px solid #ff8a75; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+    .o20-idea-t { font-size: 28px; font-weight: 500; color: #f5f5f7; }
+    .o20-idea-s { font-size: 18px; color: #a8a8b6; }
+  </style>
+  <div id="root" data-composition-id="origin2020" data-width="1920" data-height="1080">
+    <div id="o20-wrap" style="position:absolute;inset:0;">
+      <div class="o20-glow" data-layout-ignore></div>
+      <div id="o20-head" class="o20-head">
+        <div class="o20-kicker">WHERE IT BEGAN</div>
+        <div class="o20-title-row"><div class="o20-year">2020</div><div class="o20-title">Learning web programming</div></div>
+        <div class="o20-sub">Countless frameworks, tools, and fragile external dependencies.</div>
+      </div>
+
+      <div id="o20-stepper" class="o20-stepper" data-layout-ignore>
+        <div class="o20-line-wrap"><div id="o20-lfill" class="o20-line-fill"></div></div>
+        <div id="o20-st0" class="o20-step"><div class="o20-snum">01</div><span class="o20-slbl">EXTERNAL STACK</span></div>
+        <div id="o20-st1" class="o20-step"><div class="o20-snum">02</div><span class="o20-slbl">DEPRECATED &amp; ABANDONED</span></div>
+        <div id="o20-st2" class="o20-step"><div class="o20-snum">03</div><span class="o20-slbl">UNEXPECTED BREAKAGE</span></div>
+      </div>
+
+      <div id="o20-stage" class="o20-stage">
+        <svg class="o20-svg" viewBox="0 0 1640 368" data-layout-ignore>
+          <path d="M 358 184 C 420 184, 420 68, 476 68" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="2" />
+          <path id="o20-e1" d="M 358 184 C 420 184, 420 148, 476 148" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="2" />
+          <path d="M 358 184 C 420 184, 420 228, 476 228" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="2" />
+          <path d="M 358 184 C 420 184, 420 308, 476 308" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="2" />
+          <path id="o20-e2" d="M 768 148 L 840 112" fill="none" stroke="rgba(255,90,78,0.45)" stroke-width="2" stroke-dasharray="6 6" />
+          <path d="M 768 228 L 840 248" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="6 6" />
+          <circle id="o20-dot" cx="364" cy="184" r="6" fill="#ff5a4e" />
+        </svg>
+
+        <div id="o20-root" class="o20-root">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><polygon points="12 2 2 7 12 12 22 7 12 2" stroke="#f5f5f7" stroke-width="1.8" stroke-linejoin="round"/><polyline points="2 17 12 22 22 17" stroke="#f5f5f7" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <div class="o20-root-t">Your Project</div>
+          <div class="o20-root-s">OUTSIDE DEPENDENCIES</div>
+        </div>
+
+        <div id="o20-p0" class="o20-pkg" style="left:476px;top:36px;"><div class="o20-pkg-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#cbd5e1" stroke-width="1.8"/></svg><span>Framework A</span></div><span class="o20-badge">OK</span></div>
+        <div id="o20-p1" class="o20-pkg" style="left:476px;top:116px;"><div class="o20-pkg-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#cbd5e1" stroke-width="1.8"/></svg><span>Plugin Layer</span></div><span class="o20-badge" id="o20-b1">OK</span></div>
+        <div id="o20-p2" class="o20-pkg" style="left:476px;top:196px;"><div class="o20-pkg-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="#cbd5e1" stroke-width="1.8"/></svg><span>Build Helper</span></div><span class="o20-badge">OK</span></div>
+        <div id="o20-p3" class="o20-pkg" style="left:476px;top:276px;"><div class="o20-pkg-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" stroke="#cbd5e1" stroke-width="1.8"/></svg><span>Shared Tool</span></div><span class="o20-badge">OK</span></div>
+        <div id="o20-p4" class="o20-pkg" style="left:840px;top:80px;"><div class="o20-pkg-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 18H3L12 3z" stroke="#cbd5e1" stroke-width="1.8"/></svg><span>Deep Dep 1</span></div><span class="o20-badge" id="o20-b4">OK</span></div>
+        <div id="o20-p5" class="o20-pkg" style="left:840px;top:216px;"><div class="o20-pkg-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 18H3L12 3z" stroke="#cbd5e1" stroke-width="1.8"/></svg><span>Deep Dep 2</span></div><span class="o20-badge">OK</span></div>
+
+        <div id="o20-msg" class="o20-msg">
+          <div class="o20-msg-k"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="#ff8a75" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke="#ff8a75" stroke-width="2"/><circle cx="12" cy="17" r="1" fill="#ff8a75"/></svg><span>THE REALITY</span></div>
+          <div class="o20-msg-t">Projects break when dependencies disappear.</div>
+          <div class="o20-msg-s">Deprecated or abandoned packages leave developers with little control.</div>
+        </div>
+      </div>
+
+      <div class="o20-ideas">
+        <div id="o20-i0" class="o20-idea"><div class="o20-idea-t">Heavy external reliance</div><div class="o20-idea-s">Every project stacks layers you did not write</div></div>
+        <div id="o20-i1" class="o20-idea"><div class="o20-idea-t">Silent breakage</div><div class="o20-idea-s">Updates fail when packages are abandoned</div></div>
+        <div id="o20-i2" class="o20-idea"><div class="o20-idea-t">Little control</div><div class="o20-idea-s">Teams depend on strangers to stay running</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const driver = { p: 0 };
+    const dot = document.getElementById("o20-dot");
+    const st = [0,1,2].map(i => document.getElementById("o20-st" + i));
+    const p1 = document.getElementById("o20-p1"), p4 = document.getElementById("o20-p4");
+    const b1 = document.getElementById("o20-b1"), b4 = document.getElementById("o20-b4");
+    // WordBoundary cues: frameworks@5.22, dependencies@7.42, deprecated@11.36, abandoned@12.16, break@13.87, crash@14.41, little control@17.77
+    const sync = () => {
+      const t = driver.p * 25.0;
+      const u = (t * 0.75) % 1;
+      dot.setAttribute("cx", (358 + u * 118).toFixed(1));
+      dot.setAttribute("cy", (184 - u * 36).toFixed(1));
+      st[0].classList.toggle("is-on", t >= 4.8);
+      st[1].classList.toggle("is-on", t >= 11.2);
+      st[2].classList.toggle("is-on", t >= 13.8);
+      const d1 = t >= 11.3, d4 = t >= 12.15;
+      p1.classList.toggle("is-bad", d1);
+      p4.classList.toggle("is-bad", d4);
+      b1.textContent = d1 ? "DEPRECATED" : "OK";
+      b4.textContent = d4 ? "ABANDONED" : "OK";
+    };
+    sync();
+
+    tl.fromTo("#o20-wrap", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#o20-head", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 0.15);
+    tl.fromTo("#o20-stepper", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.2);
+    tl.fromTo("#o20-lfill", { scaleX: 0.04 }, { scaleX: 0.5, duration: 6.2, ease: "power2.inOut" }, 5.0);
+    tl.to("#o20-lfill", { scaleX: 1, duration: 2.8, ease: "expo.out" }, 11.25);
+
+    tl.fromTo("#o20-stage", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 1.0);
+    tl.fromTo("#o20-root", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.3)" }, 2.2);
+    for (let i = 0; i < 6; i++) {
+      tl.fromTo("#o20-p" + i, { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" }, 4.9 + i * 0.45);
+    }
+    tl.fromTo("#o20-msg", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 13.7);
+    tl.fromTo("#o20-i0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 7.3);
+    tl.fromTo("#o20-i1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 13.8);
+    tl.fromTo("#o20-i2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 17.7);
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 25.0, ease: "none", onUpdate: sync }, 0.0);
+    tl.to("#o20-wrap", { opacity: 0, duration: 0.45, ease: "power2.in" }, 25.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["origin2020"] = tl;
+    tl.seek(0);
+  </script>
+</template>

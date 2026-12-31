@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #f5f5f7; }
+    .ec-glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 64% 56% at 50% 48%, rgba(255,90,78,0.16) 0%, rgba(167,139,250,0.14) 36%, rgba(45,212,191,0.06) 58%, rgba(0,0,0,0) 76%);
+      pointer-events: none;
+    }
+    .ec-head { position: absolute; left: 0; right: 0; top: 68px; text-align: center; }
+    .ec-kicker { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 18px; letter-spacing: 0.34em; color: #ff8a80; }
+    .ec-title { margin-top: 10px; font-size: 72px; font-weight: 300; letter-spacing: -0.02em; color: #f5f5f7; }
+    .ec-sub { margin-top: 8px; font-size: 25px; font-weight: 300; color: #b4b4c6; }
+
+    /* Calibrated Vertical 7-Layer Elevation Rail */
+    .ec-vslider { position: absolute; left: 162px; top: 286px; width: 48px; height: 472px; display: flex; flex-direction: column; align-items: center; }
+    .ec-vtrack { position: relative; width: 4px; height: 472px; border-radius: 4px; background: rgba(255,255,255,0.12); }
+    .ec-vfill { will-change: transform, opacity;
+      position: absolute; left: 0; right: 0; bottom: 0; height: 100%; border-radius: 4px;
+      background: linear-gradient(180deg, #ff5a4e 0%, #ff8a75 18%, #38bdf8 38%, #00c8ff 54%, #c084fc 70%, #a78bfa 84%, #2dd4bf 100%);
+      transform-origin: bottom center;
+    }
+    .ec-vthumb { will-change: transform, opacity;
+      position: absolute; left: -9px; bottom: -10px; width: 22px; height: 22px; border-radius: 50%;
+      background: #ffffff; box-shadow: 0 0 24px rgba(255,255,255,0.92);
+    }
+
+    .ec-stack {
+      position: absolute; left: 260px; top: 256px; width: 1400px; height: 540px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .ec-bar {
+      height: 66px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.16);
+      background: rgba(14,14,22,0.88); padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      transform-origin: center center;
+    }
+    .ec-bar-l { display: flex; align-items: center; gap: 18px; }
+    .ec-mini { width: 44px; height: 44px; border-radius: 11px; background: #ffffff; padding: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ec-mini img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
+    .ec-name { font-size: 26px; font-weight: 500; color: #f5f5f7; }
+    .ec-role { font-size: 18px; font-weight: 300; color: #b8b8c8; }
+    .ec-tag { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 13px; letter-spacing: 0.16em; }
+
+    .ec-b0.is-lit { border-color: #2dd4bf; background: rgba(45,212,191,0.14); box-shadow: 0 0 36px rgba(45,212,191,0.28); }
+    .ec-b1.is-lit { border-color: #a78bfa; background: rgba(167,139,250,0.14); box-shadow: 0 0 36px rgba(167,139,250,0.28); }
+    .ec-b2.is-lit { border-color: #c084fc; background: rgba(192,132,252,0.14); box-shadow: 0 0 36px rgba(192,132,252,0.28); }
+    .ec-b3.is-lit { border-color: #00c8ff; background: rgba(0,200,255,0.14); box-shadow: 0 0 36px rgba(0,200,255,0.28); }
+    .ec-b4.is-lit { border-color: #38bdf8; background: rgba(56,189,248,0.14); box-shadow: 0 0 36px rgba(56,189,248,0.28); }
+    .ec-b5.is-lit { border-color: #ff8a75; background: rgba(255,138,117,0.14); box-shadow: 0 0 36px rgba(255,138,117,0.28); }
+    .ec-b6.is-lit { border-color: #ff5a4e; background: rgba(255,90,78,0.16); box-shadow: 0 0 42px rgba(255,90,78,0.34); }
+
+    .ec-foot-line { position: absolute; left: 260px; right: 260px; top: 836px; text-align: center; font-size: 32px; font-weight: 300; color: #e2e2ee; }
+    .ec-foot-line span { color: #ff8a80; font-weight: 400; }
+  </style>
+  <div id="root" data-composition-id="ecosystem" data-width="1920" data-height="1080">
+    <div id="ec-wrap" style="position:absolute;inset:0;">
+      <div class="ec-glow" data-layout-ignore></div>
+      <div id="ec-head" class="ec-head">
+        <div class="ec-kicker">ONE COMPLETE RELEASE</div>
+        <div class="ec-title">YamOS &amp; The Spid3r Ecosystem</div>
+        <div class="ec-sub">Seven projects engineered to stand together</div>
+      </div>
+
+      <div id="ec-vslider" class="ec-vslider" data-layout-ignore>
+        <div class="ec-vtrack">
+          <div id="ec-vfill" class="ec-vfill"></div>
+          <div id="ec-vthumb" class="ec-vthumb"></div>
+        </div>
+      </div>
+
+      <div class="ec-stack">
+        <div id="ec-b6" class="ec-bar ec-b6"><div class="ec-bar-l"><div class="ec-mini"><img src="assets/logos/yamos.png" alt="YamOS" /></div><span class="ec-name">YamOS</span><span class="ec-role">Clean-slate headless server operating system</span></div><span class="ec-tag" style="color:#ff5a4e;">LAYER 07</span></div>
+        <div id="ec-b5" class="ec-bar ec-b5"><div class="ec-bar-l"><div class="ec-mini"><img src="assets/logos/yconnect.png" alt="YConnect" /></div><span class="ec-name">YConnect</span><span class="ec-role">Direct local network link without cloud relay</span></div><span class="ec-tag" style="color:#ff8a75;">LAYER 06</span></div>
+        <div id="ec-b4" class="ec-bar ec-b4"><div class="ec-bar-l"><div class="ec-mini"><img src="assets/logos/ansnew.png" alt="ANSNEW IDE" /></div><span class="ec-name">ANSNEW IDE</span><span class="ec-role">Private workbench for daily creation</span></div><span class="ec-tag" style="color:#38bdf8;">LAYER 05</span></div>
+        <div id="ec-b3" class="ec-bar ec-b3"><div class="ec-bar-l"><div class="ec-mini"><img src="assets/logos/studio_icon.svg" alt="Spid3r Studio" /></div><span class="ec-name">Spid3r Studio</span><span class="ec-role">One codebase across six platforms</span></div><span class="ec-tag" style="color:#00c8ff;">LAYER 04</span></div>
+        <div id="ec-b2" class="ec-bar ec-b2"><div class="ec-bar-l"><div class="ec-mini"><img src="assets/logos/web.svg" alt="Spid3rWeb" /></div><span class="ec-name">Spid3rWeb</span><span class="ec-role">Dependency-free full-stack web framework</span></div><span class="ec-tag" style="color:#c084fc;">LAYER 03</span></div>
+        <div id="ec-b1" class="ec-bar ec-b1"><div class="ec-bar-l"><div class="ec-mini"><img src="assets/logos/spid3r.png" alt="Spid3r" /></div><span class="ec-name">Spid3r</span><span class="ec-role">One language with four execution engines</span></div><span class="ec-tag" style="color:#a78bfa;">LAYER 02</span></div>
+        <div id="ec-b0" class="ec-bar ec-b0"><div class="ec-bar-l"><div class="ec-mini"><img src="assets/logos/ysbase.png" alt="YSBASE" /></div><span class="ec-name">YSBASE</span><span class="ec-role">Fast answers and power-safe records in one home</span></div><span class="ec-tag" style="color:#2dd4bf;">LAYER 01</span></div>
+      </div>
+
+      <div id="ec-foot" class="ec-foot-line">Cut external dependencies. <span>Stand on ground you own.</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Exact WordBoundary cues: YSBASE@6.85, Spid3r@8.44, Spid3rWeb@10.65, Spid3r Studio@13.03, ANSNEW IDE@15.65, YConnect@17.81, YamOS@19.95, cutting external@22.17
+    const cues = [6.82, 8.40, 10.62, 13.00, 15.62, 17.78, 19.92];
+    const bars = cues.map((_, i) => document.getElementById("ec-b" + i));
+    const driver = { p: 0 };
+    let _lastKey = -1;
+    const sync = () => {
+      const t = driver.p * 27.0;
+      const c = cues.filter(ct => t >= ct).length;
+      if (c !== _lastKey) { _lastKey = c; for (let i = 0; i < 7; i++) bars[i].classList.toggle("is-lit", t >= cues[i]); }
+    };
+    sync();
+
+    tl.fromTo("#ec-wrap", { opacity: 0 }, { opacity: 1, duration: 0.85, ease: "power2.out" }, 0);
+    tl.fromTo("#ec-head", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.95, ease: "expo.out" }, 0.6);
+    tl.fromTo("#ec-vslider", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 6.3);
+
+    for (let i = 0; i < 7; i++) {
+      tl.fromTo("#ec-b" + i, { opacity: 0.14, y: 16 }, { opacity: 0.42, y: 0, duration: 0.6, ease: "power2.out" }, 1.6 + i * 0.18);
+      tl.fromTo("#ec-b" + i, { opacity: 0.42, scale: 0.985 }, { opacity: 1, scale: 1.015, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, cues[i]);
+      tl.to("#ec-b" + i, { scale: 1, duration: 0.38, ease: "power2.out" }, cues[i] + 0.48);
+    }
+
+    const vSteps = [0, -79, -158, -236, -315, -394, -472];
+    const sSteps = [0.06, 0.22, 0.37, 0.53, 0.69, 0.84, 1.0];
+    tl.fromTo("#ec-vfill", { scaleY: 0.04 }, { scaleY: sSteps[0], duration: 0.38, ease: "expo.out" }, cues[0]);
+    tl.fromTo("#ec-vthumb", { y: 0 }, { y: vSteps[0], duration: 0.38, ease: "expo.out" }, cues[0]);
+    for (let i = 1; i < 7; i++) {
+      tl.to("#ec-vfill", { scaleY: sSteps[i], duration: 0.42, ease: "expo.out" }, cues[i] - 0.1);
+      tl.to("#ec-vthumb", { y: vSteps[i], duration: 0.42, ease: "expo.out" }, cues[i] - 0.1);
+    }
+
+    tl.fromTo("#ec-foot", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.85, ease: "expo.out" }, 22.1);
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 27.0, ease: "none", onUpdate: sync }, 0.0);
+    tl.to("#ec-wrap", { opacity: 0, duration: 0.45, ease: "power2.in" }, 27.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["ecosystem"] = tl;
+    tl.seek(0);
+  </script>
+</template>

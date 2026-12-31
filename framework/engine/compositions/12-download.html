@@ -1,0 +1,184 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #f5f5f7; }
+    .dl-glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 58% 46% at 50% 24%, rgba(255,90,78,0.16) 0%, rgba(56,189,248,0.10) 42%, rgba(0,0,0,0) 72%),
+        radial-gradient(ellipse 42% 30% at 50% 78%, rgba(45,212,191,0.10) 0%, rgba(0,0,0,0) 70%);
+      pointer-events: none;
+    }
+    .dl-head { position: absolute; left: 120px; right: 120px; top: 60px; text-align: center; }
+    .dl-kicker {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 16px; letter-spacing: 0.24em; color: #38bdf8;
+    }
+    .dl-title { margin-top: 8px; font-size: 66px; font-weight: 300; letter-spacing: -0.02em; color: #f5f5f7; }
+    .dl-sub { margin-top: 8px; font-size: 23px; font-weight: 300; color: #b8b8c8; }
+
+    /* 7-Stop GitHub Releases + Microsoft Store Stepper Rail */
+    .dl-rail-box {
+      position: absolute; left: 140px; top: 242px; width: 1640px; height: 58px;
+      border-radius: 14px; border: 1.2px solid rgba(56,189,248,0.28);
+      background: rgba(10,14,24,0.92); padding: 0 28px;
+      display: flex; align-items: center; gap: 22px;
+    }
+    .dl-rlbl { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; letter-spacing: 0.16em; color: #38bdf8; width: 256px; white-space: nowrap; }
+    .dl-dots { position: relative; flex: 1; display: flex; justify-content: space-between; align-items: center; }
+    .dl-rline { position: absolute; left: 16px; right: 16px; top: 12px; height: 3px; background: rgba(255,255,255,0.12); }
+    .dl-rfill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: linear-gradient(90deg, #ff5a4e, #a78bfa, #2dd4bf, #38bdf8); transform-origin: left center; will-change: transform; }
+    .dl-dot { position: relative; z-index: 2; width: 26px; height: 26px; border-radius: 50%; background: #0c1220; border: 1.5px solid rgba(255,255,255,0.24); display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 10px; color: #94a3b8; }
+    .dl-dot.is-done { background: #38bdf8; border-color: #bae6fd; color: #04101a; font-weight: 700; box-shadow: 0 0 14px rgba(56,189,248,0.68); }
+
+    .dl-row1 { position: absolute; left: 140px; top: 322px; width: 1640px; height: 212px; display: flex; gap: 24px; }
+    .dl-row2 { position: absolute; left: 348px; top: 556px; width: 1224px; height: 212px; display: flex; gap: 24px; }
+    .dl-card {
+      flex: 1; border-radius: 18px; border: 1.5px solid rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, rgba(16,18,28,0.94) 0%, rgba(10,12,20,0.94) 100%);
+      padding: 22px 22px; display: flex; flex-direction: column; justify-content: space-between;
+      will-change: transform, opacity;
+    }
+    .dl-card.is-on { border-color: #7dd3fc; background: rgba(56,189,248,0.14); box-shadow: 0 0 32px rgba(56,189,248,0.26); }
+    .dl-card.is-hero.is-on { border-color: #ff8a80; background: rgba(255,90,78,0.16); box-shadow: 0 0 36px rgba(255,90,78,0.32); }
+    .dl-card.is-store { border-color: rgba(45,212,191,0.45); }
+    .dl-ctop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .dl-mini { width: 54px; height: 54px; border-radius: 14px; background: #ffffff; padding: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .dl-mini img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+    .dl-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .dl-tag { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 10.5px; letter-spacing: 0.12em; color: #7dd3fc; white-space: nowrap; }
+    .dl-ms { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 10px; letter-spacing: 0.08em; color: #5eead4; background: rgba(45,212,191,0.14); border: 1px solid rgba(45,212,191,0.42); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .dl-name { font-size: 27px; font-weight: 500; color: #f5f5f7; }
+    .dl-url { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 13px; color: #a5b4fc; white-space: nowrap; }
+
+    .dl-pills { position: absolute; left: 120px; right: 120px; top: 814px; height: 64px; display: flex; gap: 22px; justify-content: center; }
+    .dl-pill {
+      padding: 0 24px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.42); background: rgba(56,189,248,0.08);
+      display: inline-flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 400; color: #e2e8f0; white-space: nowrap;
+      will-change: transform, opacity;
+    }
+    .dl-pill.is-ms { border-color: rgba(45,212,191,0.55); background: rgba(45,212,191,0.12); color: #ccfbf1; }
+  </style>
+  <div id="root" data-composition-id="download" data-width="1920" data-height="1080">
+    <div id="dl-wrap" style="position:absolute;inset:0;will-change:opacity;">
+      <div class="dl-glow" data-layout-ignore></div>
+      <div id="dl-head" class="dl-head">
+        <div class="dl-kicker">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>LIVE TODAY · GITHUB RELEASES &amp; MICROSOFT STORE · 2 JANUARY 2027</span>
+        </div>
+        <div class="dl-title">Download YamOS &amp; Ecosystem</div>
+        <div class="dl-sub">GitHub Releases for all 7 projects · Microsoft Store packages for Spid3r, YSBASE &amp; YConnect</div>
+      </div>
+
+      <div id="dl-rail" class="dl-rail-box" data-layout-ignore>
+        <div class="dl-rlbl" id="dl-rlbl">RELEASES · 1 / 7 · YAMOS</div>
+        <div class="dl-dots">
+          <div class="dl-rline"><div id="dl-rfill" class="dl-rfill"></div></div>
+          <div id="dl-d0" class="dl-dot">1</div>
+          <div id="dl-d1" class="dl-dot">2</div>
+          <div id="dl-d2" class="dl-dot">3</div>
+          <div id="dl-d3" class="dl-dot">4</div>
+          <div id="dl-d4" class="dl-dot">5</div>
+          <div id="dl-d5" class="dl-dot">6</div>
+          <div id="dl-d6" class="dl-dot">7</div>
+        </div>
+      </div>
+
+      <div class="dl-row1">
+        <div id="dl-c0" class="dl-card is-hero">
+          <div class="dl-ctop"><div class="dl-mini"><img src="assets/logos/yamos.png" alt="YamOS" /></div><div class="dl-badges"><span class="dl-tag" style="color:#ff8a80;">HEADLINE</span><span class="dl-tag" style="color:#94a3b8;">GITHUB</span></div></div>
+          <div><div class="dl-name">YamOS</div><div class="dl-url">github.com/needyamin/YamOS</div></div>
+        </div>
+        <div id="dl-c1" class="dl-card">
+          <div class="dl-ctop"><div class="dl-mini"><img src="assets/logos/spid3r.png" alt="Spid3r" /></div><div class="dl-badges"><span class="dl-tag">GITHUB</span><span class="dl-ms">MS STORE · 9NPH5XX0F6KF</span></div></div>
+          <div><div class="dl-name">Spid3r</div><div class="dl-url">github.com/needyamin/spid3r</div></div>
+        </div>
+        <div id="dl-c2" class="dl-card">
+          <div class="dl-ctop"><div class="dl-mini"><img src="assets/logos/ysbase.png" alt="YSBASE" /></div><div class="dl-badges"><span class="dl-tag">GITHUB</span><span class="dl-ms">MS STORE · 9MV0WR2HPVSB</span></div></div>
+          <div><div class="dl-name">YSBASE</div><div class="dl-url">github.com/needyamin/ysbase</div></div>
+        </div>
+        <div id="dl-c3" class="dl-card">
+          <div class="dl-ctop"><div class="dl-mini"><img src="assets/logos/web.svg" alt="Spid3rWeb" /></div><div class="dl-badges"><span class="dl-tag">GITHUB</span></div></div>
+          <div><div class="dl-name">Spid3rWeb</div><div class="dl-url">github.com/needyamin/spid3r_web</div></div>
+        </div>
+      </div>
+
+      <div class="dl-row2">
+        <div id="dl-c4" class="dl-card">
+          <div class="dl-ctop"><div class="dl-mini"><img src="assets/logos/studio_icon.svg" alt="Spid3r Studio" /></div><div class="dl-badges"><span class="dl-tag">GITHUB</span></div></div>
+          <div><div class="dl-name">Spid3r Studio</div><div class="dl-url">github.com/needyamin/spid3r-studio</div></div>
+        </div>
+        <div id="dl-c5" class="dl-card">
+          <div class="dl-ctop"><div class="dl-mini"><img src="assets/logos/ansnew.png" alt="ANSNEW IDE" /></div><div class="dl-badges"><span class="dl-tag">GITHUB</span></div></div>
+          <div><div class="dl-name">ANSNEW IDE</div><div class="dl-url">github.com/needyamin/ansnew-ide</div></div>
+        </div>
+        <div id="dl-c6" class="dl-card">
+          <div class="dl-ctop"><div class="dl-mini"><img src="assets/logos/yconnect.png" alt="YConnect" /></div><div class="dl-badges"><span class="dl-tag">GITHUB</span><span class="dl-ms">MS STORE · 9PFJSCDWZKQS</span></div></div>
+          <div><div class="dl-name">YConnect</div><div class="dl-url">github.com/needyamin/YConnect</div></div>
+        </div>
+      </div>
+
+      <div class="dl-pills">
+        <div id="dl-p0" class="dl-pill is-ms"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#5eead4" stroke-width="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="#5eead4" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="#5eead4" stroke-width="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke="#5eead4" stroke-width="1.8"/></svg><span>Microsoft Store</span></div>
+        <div id="dl-p1" class="dl-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="#38bdf8" stroke-width="1.9"/><polyline points="7 10 12 15 17 10" stroke="#38bdf8" stroke-width="1.9"/><line x1="12" y1="15" x2="12" y2="3" stroke="#38bdf8" stroke-width="1.9"/></svg><span>Installers &amp; Packages</span></div>
+        <div id="dl-p2" class="dl-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><polyline points="16 18 22 12 16 6" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"/><polyline points="8 6 2 12 8 18" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"/></svg><span>Full Source Code</span></div>
+        <div id="dl-p3" class="dl-pill"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#38bdf8" stroke-width="1.9" stroke-linejoin="round"/><polyline points="9 12 11 14 15 10" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"/></svg><span>Verified Release Downloads</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Exact WordBoundary cues: live today@1.41, GitHub Releases@4.95, Spid3r@6.22, YSBASE@7.46, YConnect@8.40, Microsoft Store@10.03, YamOS@11.79, Spid3r@13.27, YSBASE@14.45, Spid3rWeb@15.25, Studio@16.63, IDE@18.23, YConnect@19.52, installers@20.89, source@21.88, verified@22.90
+    const cues = [11.75, 13.24, 14.42, 15.22, 16.60, 18.20, 19.48];
+    const cards = cues.map((_, i) => document.getElementById("dl-c" + i));
+    const dots = cues.map((_, i) => document.getElementById("dl-d" + i));
+    const lbl = document.getElementById("dl-rlbl");
+    const names = ["YAMOS","SPID3R","YSBASE","SPID3RWEB","SPID3R STUDIO","ANSNEW IDE","YCONNECT"];
+    const driver = { p: 0 };
+    let _lastKey = "";
+    const sync = () => {
+      const t = driver.p * 27.0;
+      const storeWin = t >= 6.10 && t < 11.25;
+      let a = 0;
+      for (let i = 0; i < 7; i++) if (t >= cues[i]) a = i;
+      const doneCount = cues.filter(c => t >= c).length;
+      const k = a + ":" + doneCount + ":" + (storeWin ? 1 : 0);
+      if (k !== _lastKey) {
+        _lastKey = k;
+        cards.forEach((c, i) => {
+          const isStoreMatch = storeWin && (i === 1 || i === 2 || i === 6);
+          c.classList.toggle("is-store", isStoreMatch);
+          c.classList.toggle("is-on", !storeWin && i === a && t >= cues[0]);
+        });
+        dots.forEach((d, i) => {
+          const done = t >= cues[i];
+          d.classList.toggle("is-done", done);
+          d.textContent = done ? "✓" : String(i + 1);
+        });
+        lbl.textContent = storeWin ? "MICROSOFT STORE · 3 APPS" : ("RELEASES · " + (a + 1) + " / 7 · " + names[a]);
+      }
+    };
+    sync();
+
+    tl.fromTo("#dl-wrap", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#dl-head", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.2);
+    tl.fromTo("#dl-rail", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 5.2);
+
+    for (let i = 0; i < 7; i++) {
+      tl.fromTo("#dl-c" + i, { opacity: 0.16, y: 18 }, { opacity: 0.62, y: 0, duration: 0.45, ease: "power2.out" }, 1.6 + i * 0.2);
+      tl.fromTo("#dl-c" + i, { opacity: 0.62, scale: 0.97 }, { opacity: 1, scale: 1.025, duration: 0.35, ease: "power2.out", immediateRender: false }, cues[i]);
+      tl.to("#dl-c" + i, { scale: 1, duration: 0.32, ease: "power2.out" }, cues[i] + 0.38);
+    }
+
+    tl.fromTo("#dl-rfill", { scaleX: 0.02 }, { scaleX: 1, duration: 7.9, ease: "none" }, cues[0]);
+    tl.fromTo("#dl-p0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 9.98);
+    tl.fromTo("#dl-p1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 20.85);
+    tl.fromTo("#dl-p2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 21.85);
+    tl.fromTo("#dl-p3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 22.85);
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 27.0, ease: "none", onUpdate: sync }, 0.0);
+    tl.to("#dl-wrap", { opacity: 0, duration: 0.45, ease: "power2.in" }, 27.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["download"] = tl;
+    tl.seek(0);
+  </script>
+</template>

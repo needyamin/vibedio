@@ -39,7 +39,12 @@ to_py_path() {
 }
 REL_PY="$(to_py_path "$REL")"
 BUILD_PY="$(to_py_path "$BUILD")"
-SLUG="$(python -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["slug"])' "$REL_PY/manifest.json")"
+read -r SLUG TARGET_FRAMES TARGET_DUR TARGET_FPS < <(python -c '
+import json, sys
+m = json.load(open(sys.argv[1], encoding="utf-8"))
+s = m.get("spec", {})
+print(m["slug"], int(s.get("total_frames", 9000)), float(s.get("duration_seconds", 300.0)), int(s.get("fps", 30)))
+' "$REL_PY/manifest.json")
 OUT="$REL/$SLUG.mp4"
 OUT_PY="$(to_py_path "$OUT")"
 
@@ -86,16 +91,16 @@ fi
 echo "=== HYPERFRAMES CHECK ==="
 "$HF_CMD" check "$BUILD_PY"
 
-if [[ "$RESUME" -ne 1 || ! -f "$REL/preview/scene_00_cold.png" ]]; then
+if [[ "$RESUME" -ne 1 || ! -f "$REL/preview/scene_00_opening.png" ]]; then
   echo "=== PREVIEW STILLS ==="
   node "$BUILD_PY/render.mjs" --preview
 fi
 
-echo "=== HYPERFRAMES RENDER (fps=30, quality=$QUALITY) ==="
+echo "=== HYPERFRAMES RENDER (fps=$TARGET_FPS, quality=$QUALITY) ==="
 if [[ "$RESUME" -eq 1 && -s "$OUT" ]]; then
   echo "SKIP RENDER ($OUT already exists)"
 else
-  "$HF_CMD" render "$BUILD_PY" --fps 30 --quality "$QUALITY" -o "$OUT_PY"
+  "$HF_CMD" render "$BUILD_PY" --fps "$TARGET_FPS" --quality "$QUALITY" -o "$OUT_PY"
 fi
 
 # Verify frame count / audio spec / faststart conform
@@ -104,13 +109,13 @@ PIX_FMT="$(ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt -of
 A_SR="$(ffprobe -v error -select_streams a:0 -show_entries stream=sample_rate -of default=nw=1:nk=1 "$OUT" || echo 0)"
 echo "Rendered stats: frames=$NB_FRAMES pix_fmt=$PIX_FMT audio_sr=$A_SR"
 
-if [[ "$NB_FRAMES" != "7500" || "$PIX_FMT" != "yuv420p" || "$A_SR" != "48000" ]]; then
-  echo "=== CONFORM PASS (exact 7500 frames, yuv420p, AAC 48kHz stereo, faststart) ==="
+if [[ "$NB_FRAMES" != "$TARGET_FRAMES" || "$PIX_FMT" != "yuv420p" || "$A_SR" != "48000" ]]; then
+  echo "=== CONFORM PASS (exact $TARGET_FRAMES frames, yuv420p, AAC 48kHz stereo, faststart) ==="
   TMP="$REL/.conform_tmp.mp4"
   ffmpeg -y -loglevel error -i "$OUT" -i "$BUILD/assets/audio/final.wav" \
     -map 0:v:0 -map 1:a:0 \
-    -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 30 -frames:v 7500 \
-    -c:a aac -b:a 192k -ar 48000 -ac 2 -t 250.0 -movflags +faststart "$TMP"
+    -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r "$TARGET_FPS" -frames:v "$TARGET_FRAMES" \
+    -c:a aac -b:a 192k -ar 48000 -ac 2 -t "$TARGET_DUR" -movflags +faststart "$TMP"
   mv -f "$TMP" "$OUT"
 fi
 

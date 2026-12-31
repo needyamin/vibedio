@@ -116,10 +116,12 @@ hyperframes.cmd audio   "videos\YYYY-MM-DD\HHMM_<slug>\<slug>.mp4" --json
 | Item | Value |
 |---|---|
 | Resolution / fps | 1920×1080, 30 fps |
-| Duration / frames | 250.0 s, 7500 frames, 11 scenes |
+| Duration / frames | 360.0 s (6:00), 10,800 frames, 14 scenes (`yamos_release_2027` default profile: YamOS headline, dedicated YSBASE slide, latest ANSNEW IDE logo, GitHub Releases, Happy New Year 2027) |
+| Concept doc | `text_notes/yamos_release_concept_2027.md` |
+| Sync | `edge-tts` `WordBoundary` timestamps (`audio/word_timings.json`, embedded in `timings.js`) |
 | Video | H.264 (`libx264`, `yuv420p`, `+faststart`, HyperFrames `delivery` preset) |
 | Audio | AAC 192 kbps, 48 kHz stereo |
 | Voice | `en-US-AndrewNeural`, rate `+2%`, pitch `-2Hz`, no pitch-shift stretch |
 | Footer | **NONE (Permanent Rule 1):** `y: 980..1080` is pure `#000000` on every frame of every scene |
-| Copy | Plain language only (`text_notes/current_video_text.md`); zero banned specs/benchmarks/comparisons |
-| Logos | 6 official unmodified logos in identical white rounded-square badges (`assets/logos/`) |
+| Copy | Plain language (`text_notes/current_video_text.md`, verbatim founder note in `text_notes/founder_story_note.md`) |
+| Logos | 7 official unmodified logos in identical white rounded-square badges (`assets/logos/`) |

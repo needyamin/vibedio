@@ -1,0 +1,227 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #f5f5f7; }
+    .rv-glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 46% 42% at 24% 22%, rgba(255,138,117,0.22) 0%, rgba(255,138,117,0.05) 38%, rgba(0,0,0,0) 68%),
+        radial-gradient(ellipse 28% 34% at 86% 18%, rgba(255,138,117,0.19) 0%, rgba(0,0,0,0) 65%);
+      pointer-events: none;
+    }
+    .rv-head { position: absolute; left: 140px; top: 72px; width: 1280px; }
+    .rv-role { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 18px; font-weight: 500; letter-spacing: 0.28em; color: #ff8a75; margin-bottom: 10px; }
+    .rv-title { font-size: 112px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.02; color: #f5f5f7; }
+    .rv-tagline { margin-top: 12px; font-size: 35px; font-weight: 300; color: #c4c4d0; }
+    .rv-badge-col { position: absolute; right: 140px; top: 82px; width: 210px; display: flex; flex-direction: column; align-items: center; }
+    .rv-badge {
+      width: 160px; height: 160px; border-radius: 34px; background: #ffffff; padding: 18px;
+      display: flex; align-items: center; justify-content: center;
+      outline: 2px solid rgba(255,138,117,0.92); outline-offset: 8px;
+      box-shadow: 0 0 54px rgba(255,138,117,0.32);
+    }
+    .rv-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .rv-badge-label { margin-top: 24px; font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 14px; letter-spacing: 0.22em; color: #ff8a75; text-align: center; }
+
+    /* 4-Channel LAN Action Console Switcher */
+    .yc-dock {
+      position: absolute; left: 140px; top: 320px; width: 1640px; height: 64px;
+      border-radius: 16px; border: 1.2px solid rgba(255,138,117,0.32);
+      background: rgba(24,12,12,0.92); padding: 6px;
+      display: flex; align-items: center;
+    }
+    .yc-pill { will-change: transform, opacity;
+      position: absolute; left: 6px; top: 6px; width: 407px; height: 50px; border-radius: 11px;
+      background: linear-gradient(90deg, rgba(234,88,12,0.52), rgba(255,138,117,0.36));
+      border: 1.2px solid #ffab9a; box-shadow: 0 0 26px rgba(255,138,117,0.38);
+    }
+    .yc-tab {
+      position: relative; z-index: 2; flex: 1; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 13px; letter-spacing: 0.14em; color: #cca6a0;
+      white-space: nowrap;
+    }
+    .yc-tab.is-on { color: #ffffff; font-weight: 500; }
+
+    .rv-stage {
+      position: absolute; left: 140px; top: 404px; width: 1640px; height: 372px;
+      border-radius: 20px; border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.034) 0%, rgba(255,255,255,0.012) 100%);
+      overflow: hidden;
+    }
+    .yc-lan-box {
+      position: absolute; left: 48px; top: 36px; width: 700px; height: 300px;
+      border-radius: 18px; border: 1.6px dashed rgba(255,138,117,0.48); background: rgba(255,138,117,0.035);
+    }
+    .yc-lan-lbl { position: absolute; left: 24px; top: 18px; font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 13px; letter-spacing: 0.18em; color: #ff8a75; }
+    .yc-cloud { position: absolute; right: 24px; top: 14px; display: flex; align-items: center; gap: 8px; font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; letter-spacing: 0.14em; color: #94a3b8; }
+    .yc-dev {
+      position: absolute; top: 112px; width: 196px; height: 142px; border-radius: 16px;
+      border: 1.5px solid rgba(255,138,117,0.68); background: rgba(24,12,12,0.92);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .yc-dev-t { font-size: 20px; font-weight: 500; color: #f5f5f7; }
+    .yc-dev-s { font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 11px; letter-spacing: 0.14em; color: #ff8a75; }
+    .yc-svg { position: absolute; left: 0; top: 0; width: 700px; height: 300px; pointer-events: none; }
+
+    .yc-actions {
+      position: absolute; left: 790px; top: 36px; width: 802px; height: 300px;
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px;
+    }
+    .yc-card {
+      border-radius: 16px; border: 1.4px solid rgba(255,138,117,0.28);
+      background: rgba(255,138,117,0.03); padding: 20px 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .yc-card.is-on { border-color: #ffab9a; background: rgba(255,138,117,0.16); box-shadow: 0 0 32px rgba(255,138,117,0.24); }
+    .yc-card-top { display: flex; align-items: center; justify-content: space-between; }
+    .yc-card-t { font-size: 24px; font-weight: 500; color: #f5f5f7; }
+    .yc-card-s { font-size: 15px; color: #d6b6b0; }
+    .yc-bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .yc-bar-fill { will-change: transform, opacity; height: 100%; width: 100%; border-radius: 4px; background: linear-gradient(90deg, #ff8a75, #fdba74); transform-origin: left center; }
+    .yc-pad { position: relative; height: 16px; border-radius: 8px; background: rgba(255,255,255,0.08); }
+    .yc-puck { will-change: transform, opacity; position: absolute; left: 8px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: #ffab9a; box-shadow: 0 0 12px rgba(255,138,117,0.9); }
+    .yc-eq { display: flex; align-items: flex-end; gap: 6px; height: 18px; }
+    .yc-eq span { width: 8px; border-radius: 3px; background: #ff8a75; transform-origin: bottom center; }
+    .yc-pwr { display: flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", "Space Mono", monospace; font-size: 12px; letter-spacing: 0.14em; color: #fdba74; }
+
+    .rv-ideas { position: absolute; left: 140px; top: 816px; width: 1640px; display: flex; gap: 36px; }
+    .rv-idea { flex: 1; border-left: 3px solid #ff8a75; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+    .rv-idea-t { font-size: 28px; font-weight: 500; color: #f5f5f7; }
+    .rv-idea-s { font-size: 18px; color: #a8a8b6; }
+  </style>
+  <div id="root" data-composition-id="yconnect" data-width="1920" data-height="1080">
+    <div id="yc-wrap" style="position:absolute;inset:0;">
+      <div class="rv-glow" data-layout-ignore></div>
+      <div id="yc-head" class="rv-head">
+        <div class="rv-role">LOCAL DEVICE LINK</div>
+        <div class="rv-title">YConnect</div>
+        <div class="rv-tagline" data-var-text="tagline_yconnect">Your devices. Your network. No middleman.</div>
+      </div>
+      <div id="yc-badge" class="rv-badge-col">
+        <div class="rv-badge"><img src="assets/logos/yconnect.png" alt="YConnect" /></div>
+        <div class="rv-badge-label">DIRECT LINK</div>
+      </div>
+
+      <div id="yc-dock" class="yc-dock" data-layout-ignore>
+        <div id="yc-pill" class="yc-pill"></div>
+        <div id="yc-t0" class="yc-tab is-on">01 · RESUMABLE FILES</div>
+        <div id="yc-t1" class="yc-tab">02 · REMOTE CONTROL</div>
+        <div id="yc-t2" class="yc-tab">03 · SCREEN &amp; SOUND</div>
+        <div id="yc-t3" class="yc-tab">04 · POWER ACTIONS</div>
+      </div>
+
+      <div id="yc-stage" class="rv-stage">
+        <div class="yc-lan-box">
+          <div class="yc-lan-lbl">YOUR LOCAL NETWORK</div>
+          <div id="yc-cloud" class="yc-cloud">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" stroke="#94a3b8" stroke-width="1.7"/><line x1="3" y1="3" x2="21" y2="21" stroke="#ff5a4e" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>NO CLOUD RELAY</span>
+          </div>
+          <svg class="yc-svg" viewBox="0 0 700 300" data-layout-ignore>
+            <line id="yc-line" x1="254" y1="183" x2="446" y2="183" stroke="rgba(255,138,117,0.85)" stroke-width="2.6" stroke-dasharray="10 8" />
+            <circle id="yc-pkt0" cx="260" cy="183" r="6" fill="#ff8a75" />
+            <circle id="yc-pkt1" cx="440" cy="183" r="6" fill="#fdba74" />
+          </svg>
+          <div id="yc-pc" class="yc-dev" style="left:58px;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="2" stroke="#ff8a75" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="#ff8a75" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <div class="yc-dev-t">Computer</div>
+            <div class="yc-dev-s">VERIFIED PEER</div>
+          </div>
+          <div id="yc-ph" class="yc-dev" style="left:446px;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="#ff8a75" stroke-width="1.8"/><circle cx="12" cy="18" r="1" fill="#ff8a75"/></svg>
+            <div class="yc-dev-t">Phone</div>
+            <div class="yc-dev-s">VERIFIED PEER</div>
+          </div>
+        </div>
+
+        <div class="yc-actions">
+          <div id="yc-a0" class="yc-card">
+            <div class="yc-card-top"><span class="yc-card-t">File Transfer</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="#ff8a75" stroke-width="1.9"/><polyline points="7 10 12 15 17 10" stroke="#ff8a75" stroke-width="1.9"/><line x1="12" y1="15" x2="12" y2="3" stroke="#ff8a75" stroke-width="1.9"/></svg></div>
+            <div class="yc-bar"><div id="yc-filebar" class="yc-bar-fill"></div></div>
+            <div class="yc-card-s">Resumable peer-to-peer delivery</div>
+          </div>
+          <div id="yc-a1" class="yc-card">
+            <div class="yc-card-top"><span class="yc-card-t">Remote Control</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 3l14 8-6 2-2 6-6-16z" stroke="#ff8a75" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <div class="yc-pad"><div id="yc-puck" class="yc-puck"></div></div>
+            <div class="yc-card-s">Smooth pointer &amp; keyboard input</div>
+          </div>
+          <div id="yc-a2" class="yc-card">
+            <div class="yc-card-top"><span class="yc-card-t">Screen &amp; Sound</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke="#ff8a75" stroke-width="1.8"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="#ff8a75" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <div class="yc-eq"><span id="yc-e0" style="height:14px;"></span><span id="yc-e1" style="height:18px;"></span><span id="yc-e2" style="height:10px;"></span><span id="yc-e3" style="height:16px;"></span><span id="yc-e4" style="height:12px;"></span></div>
+            <div class="yc-card-s">Only with explicit on-screen consent</div>
+          </div>
+          <div id="yc-a3" class="yc-card">
+            <div class="yc-card-top"><span class="yc-card-t">Power Actions</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18.36 6.64a9 9 0 1 1-12.73 0" stroke="#ff8a75" stroke-width="1.9" stroke-linecap="round"/><line x1="12" y1="2" x2="12" y2="12" stroke="#ff8a75" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+            <div class="yc-pwr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fdba74" stroke-width="2"/><polyline points="12 7 12 12 15 14" stroke="#fdba74" stroke-width="2" stroke-linecap="round"/></svg><span>CANCELABLE COUNTDOWN</span></div>
+            <div class="yc-card-s">Sleep, restart, or lock safely</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv-ideas">
+        <div id="yc-i0" class="rv-idea"><div class="rv-idea-t">Zero cloud relay</div><div class="rv-idea-s">Stays inside your home or office</div></div>
+        <div id="yc-i1" class="rv-idea"><div class="rv-idea-t">Built in Spid3r</div><div class="rv-idea-s">Compact, dependable peer engine</div></div>
+        <div id="yc-i2" class="rv-idea"><div class="rv-idea-t">Per-device permissions</div><div class="rv-idea-s">Strict consent for every action</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const driver = { p: 0 };
+    const pkt0 = document.getElementById("yc-pkt0"), pkt1 = document.getElementById("yc-pkt1"), ln = document.getElementById("yc-line");
+    const cards = [0,1,2,3].map(i => document.getElementById("yc-a" + i));
+    const tabs = [0,1,2,3].map(i => document.getElementById("yc-t" + i));
+    // WordBoundary cues: Transfer files@11.14, remote control@13.05, screen@14.41, power@17.39, per-device@18.66
+    const sync = () => {
+      const t = driver.p * 25.0;
+      const u = (t * 0.9) % 1;
+      pkt0.setAttribute("cx", (256 + u * 188).toFixed(1));
+      pkt1.setAttribute("cx", (444 - u * 188).toFixed(1));
+      ln.setAttribute("stroke-dashoffset", (-t * 48).toFixed(1));
+      let a = 0;
+      if (t < 13.0) a = 0;
+      else if (t < 14.35) a = 1;
+      else if (t < 16.75) a = 2;
+      else if (t < 19.6) a = 3;
+      else a = 3;
+      cards.forEach((c, i) => c.classList.toggle("is-on", i === a));
+      tabs.forEach((tb, i) => tb.classList.toggle("is-on", i === a));
+    };
+    sync();
+
+    tl.fromTo("#yc-wrap", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#yc-head", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.85, ease: "expo.out" }, 0.15);
+    tl.fromTo("#yc-badge", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "back.out(1.2)" }, 0.3);
+    tl.fromTo("#yc-dock", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 2.2);
+    tl.fromTo("#yc-stage", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 1.0);
+    tl.fromTo("#yc-pc", { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.65, ease: "expo.out" }, 1.8);
+    tl.fromTo("#yc-ph", { opacity: 0, x: 22 }, { opacity: 1, x: 0, duration: 0.65, ease: "expo.out" }, 2.3);
+    tl.fromTo("#yc-cloud", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.55, ease: "expo.out" }, 3.8);
+
+    for (let i = 0; i < 4; i++) {
+      tl.fromTo("#yc-a" + i, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 11.0 + i * 1.65);
+    }
+    // Gliding 4-channel dock (1628 / 4 = 407px each)
+    tl.fromTo("#yc-pill", { x: 0 }, { x: 407, duration: 0.42, ease: "expo.out" }, 12.95);
+    tl.to("#yc-pill", { x: 814, duration: 0.42, ease: "expo.out" }, 14.3);
+    tl.to("#yc-pill", { x: 1221, duration: 0.42, ease: "expo.out" }, 16.7);
+
+    tl.fromTo("#yc-filebar", { scaleX: 0.08 }, { scaleX: 0.58, duration: 0.9, ease: "power2.out" }, 11.2);
+    tl.to("#yc-filebar", { scaleX: 1, duration: 1.0, ease: "expo.out" }, 12.15);
+    tl.fromTo("#yc-puck", { x: 0 }, { x: 295, duration: 1.2, ease: "sine.inOut" }, 13.0);
+    tl.to("#yc-puck", { x: 110, duration: 1.0, ease: "sine.inOut" }, 14.25);
+    for (let i = 0; i < 5; i++) {
+      tl.fromTo("#yc-e" + i, { scaleY: 0.3 }, { scaleY: 1, duration: 0.45, ease: "power2.out" }, 14.4 + i * 0.14);
+      tl.to("#yc-e" + i, { scaleY: 0.45, duration: 0.5, ease: "sine.inOut" }, 15.2 + i * 0.14);
+    }
+
+    tl.fromTo("#yc-i0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 3.9);
+    tl.fromTo("#yc-i1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 5.6);
+    tl.fromTo("#yc-i2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 18.6);
+    tl.fromTo(driver, { p: 0 }, { p: 1, duration: 25.0, ease: "none", onUpdate: sync }, 0.0);
+    tl.to("#yc-wrap", { opacity: 0, duration: 0.45, ease: "power2.in" }, 25.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["yconnect"] = tl;
+    tl.seek(0);
+  </script>
+</template>
